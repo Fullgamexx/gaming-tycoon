@@ -1,0 +1,3050 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; base-uri 'self'; object-src 'none';">
+  <meta name="color-scheme" content="light only">
+  <meta name="supported-color-schemes" content="light">
+  <meta name="theme-color" content="#d97706">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="Gaming Tycoon">
+  <title>Gaming Tycoon</title>
+  <link rel="manifest" href="./manifest.json">
+  <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png">
+  <link rel="apple-touch-icon" href="./icon-512.png">
+  <style>
+    :root {
+      color-scheme: light only;
+      --bg: #f5efe6;
+      --bg-warm: #ede4d6;
+      --card: #fffdf9;
+      --card-border: #e5dacb;
+      --ink: #1c1917;
+      --ink-soft: #57534e;
+      --ink-muted: #78716c;
+      --amber: #d97706;
+      --amber-dark: #b45309;
+      --amber-light: #fef3c7;
+      --gold: #eab308;
+      --blue: #2563eb;
+      --blue-light: #dbeafe;
+      --green: #16a34a;
+      --green-light: #dcfce7;
+      --red: #dc2626;
+      --red-light: #fee2e2;
+      --purple: #7c3aed;
+      --purple-light: #ede9fe;
+      --shadow: 0 4px 14px rgba(41, 37, 36, 0.07);
+      --radius: 16px;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      background-color: #f5efe6 !important;
+      color: #1c1917 !important;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      overflow: hidden;
+      overscroll-behavior: none;
+    }
+
+    #app {
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+      max-width: 540px;
+      margin: 0 auto;
+      background: var(--bg);
+      position: relative;
+      box-shadow: 0 0 30px rgba(0,0,0,0.06);
+    }
+
+    /* TOP HUD */
+    header.hud {
+      background: var(--card);
+      border-bottom: 1px solid var(--card-border);
+      padding: calc(8px + env(safe-area-inset-top)) 12px 8px;
+      z-index: 20;
+      flex-shrink: 0;
+    }
+
+    .hud-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .studio-brand {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-weight: 800;
+      font-size: 0.95rem;
+      color: var(--ink);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      cursor: pointer;
+    }
+
+    .studio-badge {
+      background: var(--amber);
+      color: #ffffff;
+      font-size: 0.65rem;
+      font-weight: 800;
+      padding: 2px 6px;
+      border-radius: 6px;
+      letter-spacing: 0.4px;
+      text-transform: uppercase;
+    }
+
+    .hud-controls {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .date-pill {
+      background: var(--bg-warm);
+      color: var(--ink);
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 4px 8px;
+      border-radius: 999px;
+      border: 1px solid var(--card-border);
+    }
+
+    .icon-btn {
+      background: var(--bg-warm);
+      border: 1px solid var(--card-border);
+      color: var(--ink);
+      border-radius: 8px;
+      padding: 4px 8px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .icon-btn.active {
+      background: var(--amber);
+      color: #ffffff;
+      border-color: var(--amber-dark);
+    }
+
+    .stats-bar {
+      display: grid;
+      grid-template-columns: 1.2fr 1fr 0.85fr;
+      gap: 6px;
+      margin-top: 7px;
+    }
+
+    .stat-chip {
+      background: var(--bg);
+      border: 1px solid var(--card-border);
+      border-radius: 10px;
+      padding: 4px 8px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.78rem;
+    }
+
+    .stat-label {
+      color: var(--ink-muted);
+      font-weight: 600;
+      font-size: 0.68rem;
+      text-transform: uppercase;
+    }
+
+    .stat-val {
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .stat-val.cash { color: #15803d; }
+    .stat-val.cash.neg { color: var(--red); }
+    .stat-val.fans { color: var(--blue); }
+    .stat-val.rp { color: var(--purple); }
+
+    /* MAIN SCROLL AREA */
+    main#viewport {
+      flex: 1;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      padding: 12px 12px 24px;
+    }
+
+    .tab-pane { display: none; }
+    .tab-pane.active { display: block; animation: fadeIn 0.16s ease; }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* CARDS & TYPOGRAPHY */
+    .card {
+      background: var(--card);
+      border: 1px solid var(--card-border);
+      border-radius: var(--radius);
+      padding: 13px;
+      margin-bottom: 12px;
+      box-shadow: var(--shadow);
+    }
+
+    .card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .card-title {
+      font-weight: 800;
+      font-size: 0.96rem;
+      color: var(--ink);
+      margin: 0;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 0.7rem;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: var(--bg-warm);
+      color: var(--ink-soft);
+    }
+
+    .pill.gold { background: #fef08a; color: #854d0e; border: 1px solid #facc15; }
+    .pill.amber { background: var(--amber-light); color: var(--amber-dark); }
+    .pill.green { background: var(--green-light); color: #166534; }
+    .pill.blue { background: var(--blue-light); color: #1e40af; }
+    .pill.purple { background: var(--purple-light); color: #5b21b6; }
+    .pill.red { background: var(--red-light); color: #991b1b; }
+
+    .muted { color: var(--ink-muted); font-size: 0.8rem; }
+    .small { font-size: 0.75rem; }
+
+    /* STUDIO CANVAS */
+    .canvas-wrap {
+      position: relative;
+      border-radius: var(--radius);
+      overflow: hidden;
+      border: 2px solid var(--card-border);
+      background: #efe3cf;
+      margin-bottom: 12px;
+      box-shadow: var(--shadow);
+      touch-action: manipulation;
+    }
+
+    #studioCanvas {
+      display: block;
+      width: 100%;
+      height: 220px;
+      cursor: pointer;
+    }
+
+    .canvas-overlay-top {
+      position: absolute;
+      top: 8px;
+      left: 8px;
+      right: 8px;
+      display: flex;
+      justify-content: space-between;
+      pointer-events: none;
+    }
+
+    .canvas-tag {
+      background: rgba(255, 253, 249, 0.92);
+      border: 1px solid var(--card-border);
+      color: var(--ink);
+      font-size: 0.72rem;
+      font-weight: 800;
+      padding: 4px 9px;
+      border-radius: 999px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+    }
+
+    /* BUTTONS */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      border: none;
+      border-radius: 12px;
+      padding: 10px 14px;
+      font-weight: 800;
+      font-size: 0.86rem;
+      cursor: pointer;
+      transition: transform 0.08s ease, opacity 0.15s ease;
+      font-family: inherit;
+    }
+
+    .btn:active { transform: scale(0.97); }
+    .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+    .btn-block { width: 100%; }
+    .btn-sm { padding: 6px 10px; font-size: 0.76rem; border-radius: 9px; }
+
+    .btn-primary {
+      background: linear-gradient(180deg, #f59e0b 0%, #d97706 100%);
+      color: #ffffff;
+      box-shadow: 0 3px 0 #b45309;
+    }
+
+    .btn-gold {
+      background: linear-gradient(180deg, #fde047 0%, #eab308 100%);
+      color: #422006;
+      box-shadow: 0 3px 0 #a16207;
+    }
+
+    .btn-secondary {
+      background: var(--bg-warm);
+      color: var(--ink);
+      border: 1px solid var(--card-border);
+    }
+
+    .btn-green {
+      background: linear-gradient(180deg, #22c55e 0%, #16a34a 100%);
+      color: #ffffff;
+      box-shadow: 0 3px 0 #15803d;
+    }
+
+    .btn-blue {
+      background: linear-gradient(180deg, #3b82f6 0%, #2563eb 100%);
+      color: #ffffff;
+      box-shadow: 0 3px 0 #1d4ed8;
+    }
+
+    .btn-danger {
+      background: var(--red-light);
+      color: #991b1b;
+      border: 1px solid #fecaca;
+    }
+
+    /* PROGRESS BARS */
+    .progress-track {
+      width: 100%;
+      height: 10px;
+      background: var(--bg-warm);
+      border-radius: 999px;
+      overflow: hidden;
+      border: 1px solid var(--card-border);
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #f59e0b, #d97706);
+      border-radius: 999px;
+      transition: width 0.25s ease;
+    }
+
+    .progress-fill.green { background: linear-gradient(90deg, #22c55e, #16a34a); }
+    .progress-fill.purple { background: linear-gradient(90deg, #a855f7, #7c3aed); }
+
+    /* GRID HELPERS */
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 6px; }
+    .row { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+
+    /* FORMS & CHIPS */
+    .field { margin-bottom: 12px; }
+    .field label {
+      display: block;
+      font-size: 0.76rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+      color: var(--ink-soft);
+      margin-bottom: 5px;
+    }
+
+    input[type="text"], select {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 11px;
+      border: 1.5px solid var(--card-border);
+      background: #ffffff;
+      color: var(--ink);
+      font-size: 0.92rem;
+      font-weight: 600;
+      font-family: inherit;
+    }
+
+    input[type="text"]:focus, select:focus {
+      outline: none;
+      border-color: var(--amber);
+    }
+
+    .chip-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .choice-chip {
+      padding: 7px 10px;
+      border-radius: 10px;
+      border: 1.5px solid var(--card-border);
+      background: var(--card);
+      color: var(--ink);
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .choice-chip.selected {
+      background: var(--amber-light);
+      border-color: var(--amber);
+      color: var(--amber-dark);
+    }
+
+    .choice-chip.locked {
+      opacity: 0.55;
+      background: var(--bg-warm);
+    }
+
+    /* SLIDERS */
+    .slider-row {
+      background: var(--bg);
+      border: 1px solid var(--card-border);
+      border-radius: 12px;
+      padding: 10px 12px;
+      margin-bottom: 9px;
+    }
+
+    .slider-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 6px;
+      font-size: 0.85rem;
+      font-weight: 800;
+    }
+
+    .hint-badge {
+      font-size: 0.72rem;
+      font-weight: 900;
+      padding: 2px 7px;
+      border-radius: 6px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+
+    .hint-ppp { background: #dcfce7; color: #166534; }
+    .hint-pp  { background: #dbeafe; color: #1e40af; }
+    .hint-p   { background: #fef3c7; color: #92400e; }
+    .hint-mm  { background: #fee2e2; color: #991b1b; }
+    .hint-unk { background: var(--bg-warm); color: var(--ink-muted); }
+
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--amber);
+      height: 6px;
+      cursor: pointer;
+    }
+
+    /* LIBRARY & EDITION TREE */
+    .game-tree {
+      background: var(--card);
+      border: 1px solid var(--card-border);
+      border-radius: var(--radius);
+      padding: 13px;
+      margin-bottom: 12px;
+      box-shadow: var(--shadow);
+    }
+
+    .game-tree.goty-winner {
+      border: 2px solid #eab308;
+      background: linear-gradient(180deg, #fffdf4 0%, #fffdf9 100%);
+    }
+
+    .edition-branch {
+      margin-top: 10px;
+      padding-left: 12px;
+      border-left: 3px solid #f59e0b;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .edition-child {
+      background: var(--bg);
+      border: 1px solid var(--card-border);
+      border-radius: 11px;
+      padding: 9px 10px;
+    }
+
+    .edition-option {
+      border: 1.5px solid var(--card-border);
+      background: var(--card);
+      border-radius: 13px;
+      padding: 11px;
+      margin-bottom: 9px;
+    }
+
+    .edition-option.goty-card {
+      border-color: #eab308;
+      background: linear-gradient(135deg, #fefce8 0%, #fffbeb 100%);
+    }
+
+    .edition-option.locked-ed {
+      opacity: 0.62;
+      background: var(--bg);
+    }
+
+    /* BOTTOM NAVIGATION */
+    nav.bottom-nav {
+      background: var(--card);
+      border-top: 1px solid var(--card-border);
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      padding: 6px 6px calc(6px + env(safe-area-inset-bottom));
+      flex-shrink: 0;
+      z-index: 25;
+    }
+
+    .nav-btn {
+      position: relative;
+      background: transparent;
+      border: none;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      padding: 6px 2px;
+      border-radius: 11px;
+      color: var(--ink-muted);
+      font-size: 0.68rem;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: inherit;
+    }
+
+    .nav-btn .nav-ico { font-size: 1.2rem; line-height: 1; }
+    .nav-btn.active {
+      color: var(--amber-dark);
+      background: var(--amber-light);
+    }
+
+    .pulse-dot {
+      position: absolute;
+      top: 4px;
+      right: 14px;
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: #eab308;
+      border: 2px solid #ffffff;
+      box-shadow: 0 0 0 0 rgba(234, 179, 8, 0.75);
+      animation: pulseGold 1.4s infinite;
+    }
+
+    @keyframes pulseGold {
+      0% { box-shadow: 0 0 0 0 rgba(234, 179, 8, 0.75); }
+      70% { box-shadow: 0 0 0 8px rgba(234, 179, 8, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(234, 179, 8, 0); }
+    }
+
+    /* MODALS */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(28, 25, 23, 0.58);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+      z-index: 100;
+    }
+
+    .modal-backdrop.open { display: flex; }
+
+    .modal-sheet {
+      width: 100%;
+      max-width: 480px;
+      max-height: 88vh;
+      overflow-y: auto;
+      background: var(--card);
+      border-radius: 20px;
+      border: 2px solid var(--card-border);
+      padding: 16px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.25);
+      animation: popIn 0.18s ease;
+    }
+
+    @keyframes popIn {
+      from { opacity: 0; transform: scale(0.94); }
+      to { opacity: 1; transform: scale(1); }
+    }
+
+    .critic-card {
+      background: var(--bg);
+      border: 1px solid var(--card-border);
+      border-radius: 12px;
+      padding: 10px;
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      opacity: 0;
+      transform: translateY(6px);
+      transition: all 0.3s ease;
+    }
+
+    .critic-card.shown { opacity: 1; transform: translateY(0); }
+
+    .critic-score {
+      width: 44px;
+      height: 44px;
+      border-radius: 11px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.2rem;
+      font-weight: 900;
+      flex-shrink: 0;
+      background: var(--amber-light);
+      color: var(--amber-dark);
+      border: 2px solid var(--amber);
+    }
+
+    .critic-score.high { background: #dcfce7; color: #166534; border-color: #22c55e; }
+    .critic-score.low  { background: #fee2e2; color: #991b1b; border-color: #ef4444; }
+
+    /* TOAST */
+    #toastBox {
+      position: fixed;
+      top: calc(64px + env(safe-area-inset-top));
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 150;
+      width: calc(100% - 28px);
+      max-width: 440px;
+      pointer-events: none;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .toast {
+      background: #1c1917;
+      color: #fffdf9;
+      padding: 10px 14px;
+      border-radius: 12px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.22);
+      border-left: 4px solid #f59e0b;
+      animation: fadeIn 0.18s ease;
+    }
+
+    .sparkline {
+      width: 100%;
+      height: 46px;
+      background: var(--bg);
+      border-radius: 10px;
+      border: 1px solid var(--card-border);
+      padding: 4px;
+      margin-top: 6px;
+    }
+
+    .divider {
+      height: 1px;
+      background: var(--card-border);
+      margin: 10px 0;
+    }
+
+    .fatigue-banner {
+      background: #fef2f2;
+      border: 1.5px solid #fca5a5;
+      color: #991b1b;
+      border-radius: 11px;
+      padding: 9px 11px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+  </style>
+</head>
+<body>
+<div id="app">
+  <!-- TOP HUD -->
+  <header class="hud">
+    <div class="hud-row">
+      <div class="studio-brand" id="studioNameBtn" title="Tap to rename studio">
+        <span class="studio-badge" id="tierBadge">T1</span>
+        <span id="studioNameText">Gaming Tycoon Studio</span>
+      </div>
+      <div class="hud-controls">
+        <span class="date-pill" id="dateText">Y1 M1 W1</span>
+        <button class="icon-btn" id="pauseBtn" title="Pause / Resume">⏸</button>
+        <button class="icon-btn active" id="speedBtn" title="Game Speed">1x</button>
+        <button class="icon-btn" id="soundBtn" title="Sound On/Off">🔊</button>
+      </div>
+    </div>
+    <div class="stats-bar">
+      <div class="stat-chip">
+        <span class="stat-label">Cash</span>
+        <span class="stat-val cash" id="cashText">$60.0K</span>
+      </div>
+      <div class="stat-chip">
+        <span class="stat-label">Fans</span>
+        <span class="stat-val fans" id="fansText">120</span>
+      </div>
+      <div class="stat-chip">
+        <span class="stat-label">RP</span>
+        <span class="stat-val rp" id="rpText">25</span>
+      </div>
+    </div>
+  </header>
+
+  <div id="toastBox"></div>
+
+  <!-- MAIN VIEWPORT -->
+  <main id="viewport">
+    <!-- TAB 1: STUDIO -->
+    <section id="tab-studio" class="tab-pane active">
+      <div class="canvas-wrap">
+        <canvas id="studioCanvas" width="520" height="220"></canvas>
+        <div class="canvas-overlay-top">
+          <span class="canvas-tag" id="canvasTierLabel">🏠 Garage Studio</span>
+          <span class="canvas-tag" id="canvasTrophyCount">🏆 0 • 📦 0</span>
+        </div>
+      </div>
+
+      <div id="activeProjectCard"></div>
+      <div id="activeSalesCard"></div>
+
+      <div class="card">
+        <div class="card-header">
+          <h3 class="card-title">Studio Operations</h3>
+          <span class="pill amber" id="upkeepPill">Upkeep: $1.8K/mo</span>
+        </div>
+        <div class="grid-2" style="margin-bottom:8px;">
+          <button class="btn btn-primary" onclick="switchTab('develop')">🎮 New Game</button>
+          <button class="btn btn-secondary" onclick="openUpgradeModal()">🏢 Upgrade Studio</button>
+        </div>
+        <div class="grid-3">
+          <button class="btn btn-secondary btn-sm" onclick="openContractsModal()">📋 Contracts</button>
+          <button class="btn btn-secondary btn-sm" onclick="openEngineModal()">⚙️ Engines</button>
+          <button class="btn btn-secondary btn-sm" onclick="openBankModal()">🏦 Loans</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <h3 class="card-title">Studio Snapshot</h3>
+          <span class="pill" id="bestScorePill">Best: --</span>
+        </div>
+        <div class="grid-3 small">
+          <div><div class="muted">Games</div><strong id="snapGames">0</strong></div>
+          <div><div class="muted">Editions</div><strong id="snapEditions">0</strong></div>
+          <div><div class="muted">Total Units</div><strong id="snapUnits">0</strong></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: DEVELOP -->
+    <section id="tab-develop" class="tab-pane">
+      <div id="developContent"></div>
+    </section>
+
+    <!-- TAB 3: LIBRARY -->
+    <section id="tab-library" class="tab-pane">
+      <div id="libraryContent"></div>
+    </section>
+
+    <!-- TAB 4: TEAM -->
+    <section id="tab-team" class="tab-pane">
+      <div id="teamContent"></div>
+    </section>
+
+    <!-- TAB 5: EXPO -->
+    <section id="tab-expo" class="tab-pane">
+      <div id="expoContent"></div>
+    </section>
+  </main>
+
+  <!-- BOTTOM NAV -->
+  <nav class="bottom-nav">
+    <button class="nav-btn active" data-tab="studio" onclick="switchTab('studio')">
+      <span class="nav-ico">🏠</span><span>Studio</span>
+    </button>
+    <button class="nav-btn" data-tab="develop" onclick="switchTab('develop')">
+      <span class="nav-ico">🎮</span><span>Develop</span>
+    </button>
+    <button class="nav-btn" data-tab="library" onclick="switchTab('library')">
+      <span class="nav-ico">📚</span><span>Library</span>
+      <span class="pulse-dot" id="libraryDot" style="display:none;"></span>
+    </button>
+    <button class="nav-btn" data-tab="team" onclick="switchTab('team')">
+      <span class="nav-ico">👥</span><span>Team</span>
+    </button>
+    <button class="nav-btn" data-tab="expo" onclick="switchTab('expo')">
+      <span class="nav-ico">🏆</span><span>Expo</span>
+    </button>
+  </nav>
+</div>
+
+<!-- MODAL BACKDROP -->
+<div class="modal-backdrop" id="modalBackdrop">
+  <div class="modal-sheet" id="modalSheet"></div>
+</div>
+
+<script>
+(() => {
+  'use strict';
+
+  /* =========================================================
+     PLAY STORE / CAPACITOR / TWA BRIDGE STUB
+     ========================================================= */
+  window.GameBridge = {
+    platform: 'web',
+    showRewardedAd(callback) {
+      if (typeof callback === 'function') callback({ rewarded: true, source: 'stub' });
+    },
+    purchaseProduct(sku, callback) {
+      if (typeof callback === 'function') callback({ purchased: false, sku, source: 'stub' });
+    },
+    unlockAchievement(id) {
+      console.log('[GameBridge] Achievement:', id);
+    },
+    submitScore(board, value) {
+      console.log('[GameBridge] Leaderboard:', board, value);
+    }
+  };
+
+  /* =========================================================
+     WEB AUDIO SYNTHESIZER (ZERO EXTERNAL ASSETS)
+     ========================================================= */
+  const SFX = {
+    ctx: null,
+    init() {
+      if (!this.ctx) {
+        const AC = window.AudioContext || window.webkitAudioContext;
+        if (AC) this.ctx = new AC();
+      }
+      if (this.ctx && this.ctx.state === 'suspended') this.ctx.resume();
+    },
+    tone(freq, dur = 0.09, type = 'triangle', vol = 0.08, delay = 0) {
+      if (!state || !state.soundOn) return;
+      try {
+        this.init();
+        if (!this.ctx) return;
+        const now = this.ctx.currentTime + delay;
+        const osc = this.ctx.createOscillator();
+        const gain = this.ctx.createGain();
+        osc.type = type;
+        osc.frequency.setValueAtTime(freq, now);
+        gain.gain.setValueAtTime(vol, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + dur);
+        osc.connect(gain);
+        gain.connect(this.ctx.destination);
+        osc.start(now);
+        osc.stop(now + dur);
+      } catch (_) {}
+    },
+    pop() { this.tone(540, 0.07, 'sine', 0.09); this.tone(760, 0.06, 'sine', 0.06, 0.03); },
+    bug() { this.tone(240, 0.08, 'sawtooth', 0.07); this.tone(420, 0.07, 'triangle', 0.07, 0.04); },
+    coin() { this.tone(880, 0.08, 'sine', 0.08); this.tone(1174, 0.14, 'sine', 0.08, 0.07); },
+    click() { this.tone(420, 0.04, 'triangle', 0.05); },
+    fanfare() {
+      [523, 659, 784, 1046].forEach((f, i) => this.tone(f, 0.18, 'triangle', 0.09, i * 0.09));
+    }
+  };
+
+  /* =========================================================
+     STATIC GAME DATA
+     ========================================================= */
+  const STUDIO_TIERS = [
+    { id: 0, name: 'Garage Studio', short: 'T1', icon: '🏠', maxStaff: 2, rent: 1200, cost: 0, maxSize: 1, wall: '#efe2ce', floor: '#d6bfa3' },
+    { id: 1, name: 'Indie Loft', short: 'T2', icon: '🏢', maxStaff: 4, rent: 5500, cost: 140000, maxSize: 2, wall: '#e8e2d5', floor: '#c5b197' },
+    { id: 2, name: 'Mid-Size Studio', short: 'T3', icon: '🏙️', maxStaff: 6, rent: 16000, cost: 650000, maxSize: 3, wall: '#dfe7eb', floor: '#b8a898' },
+    { id: 3, name: 'AAA Campus', short: 'T4', icon: '🏛️', maxStaff: 8, rent: 42000, cost: 2600000, maxSize: 3, wall: '#e6e4f0', floor: '#c7b8a1' }
+  ];
+
+  const GENRES = [
+    { id: 'action', name: 'Action', icon: '⚔️', weights: [70,90,30, 25,85,80, 50,90,75] },
+    { id: 'rpg', name: 'RPG', icon: '🐉', weights: [55,70,95, 95,65,55, 95,70,70] },
+    { id: 'sim', name: 'Simulation', icon: '🏗️', weights: [90,85,20, 20,75,90, 65,65,55] },
+    { id: 'strategy', name: 'Strategy', icon: '♟️', weights: [80,85,35, 30,80,95, 70,55,50] },
+    { id: 'adventure', name: 'Adventure', icon: '🧭', weights: [40,65,95, 90,75,35, 90,75,80] },
+    { id: 'casual', name: 'Casual', icon: '🧩', weights: [45,95,25, 30,85,45, 50,70,80] }
+  ];
+
+  const TOPICS = [
+    { id: 'fantasy', name: 'Fantasy', rp: 0, best: ['rpg','adventure','strategy'], aud: 'T' },
+    { id: 'scifi', name: 'Sci-Fi', rp: 0, best: ['action','rpg','strategy'], aud: 'T' },
+    { id: 'racing', name: 'Racing', rp: 0, best: ['sim','action','casual'], aud: 'E' },
+    { id: 'sports', name: 'Sports', rp: 0, best: ['sim','casual','action'], aud: 'E' },
+    { id: 'medieval', name: 'Medieval', rp: 0, best: ['rpg','strategy','action'], aud: 'T' },
+    { id: 'mystery', name: 'Mystery', rp: 0, best: ['adventure','rpg'], aud: 'T' },
+    { id: 'city', name: 'City Life', rp: 15, best: ['sim','strategy','casual'], aud: 'E' },
+    { id: 'zombies', name: 'Zombies', rp: 20, best: ['action','adventure','strategy'], aud: 'M' },
+    { id: 'cyberpunk', name: 'Cyberpunk', rp: 25, best: ['rpg','action','adventure'], aud: 'M' },
+    { id: 'pirates', name: 'Pirates', rp: 20, best: ['adventure','action','rpg'], aud: 'T' },
+    { id: 'space', name: 'Space', rp: 25, best: ['strategy','sim','action'], aud: 'T' },
+    { id: 'cooking', name: 'Cooking', rp: 15, best: ['casual','sim'], aud: 'E' },
+    { id: 'horror', name: 'Horror', rp: 30, best: ['adventure','action'], aud: 'M' },
+    { id: 'gamedev', name: 'Game Dev', rp: 35, best: ['sim','strategy','casual'], aud: 'E' },
+    { id: 'mecha', name: 'Mecha', rp: 30, best: ['action','strategy','rpg'], aud: 'T' },
+    { id: 'wildlife', name: 'Wildlife', rp: 20, best: ['sim','adventure','casual'], aud: 'E' }
+  ];
+
+  const AUDIENCES = [
+    { id: 'E', name: 'Everyone', icon: '🌟' },
+    { id: 'T', name: 'Teen', icon: '⚡' },
+    { id: 'M', name: 'Mature', icon: '🔥' }
+  ];
+
+  const SIZES = [
+    { id: 0, name: 'Small', cost: 12000, weeks: 10, targetPts: 42, minTier: 0, mult: 1.0 },
+    { id: 1, name: 'Medium', cost: 45000, weeks: 15, targetPts: 95, minTier: 0, mult: 2.3 },
+    { id: 2, name: 'Large', cost: 160000, weeks: 21, targetPts: 190, minTier: 1, mult: 5.2 },
+    { id: 3, name: 'AAA', cost: 520000, weeks: 27, targetPts: 340, minTier: 2, mult: 12.0 }
+  ];
+
+  const PLATFORMS = [
+    { id: 'pc', name: 'PC Home', license: 0, share: 28, startY: 1, endY: 99, aud: ['E','T','M'], genres: ['sim','strategy','rpg','action'] },
+    { id: 'm64', name: 'MicroBit 64', license: 5000, share: 22, startY: 1, endY: 6, aud: ['E','T'], genres: ['casual','adventure','action'] },
+    { id: 'nesa', name: 'NesaBox', license: 15000, share: 34, startY: 1, endY: 8, aud: ['E','T'], genres: ['action','adventure','casual','rpg'] },
+    { id: 'pocket', name: 'PocketBoy', license: 12000, share: 26, startY: 2, endY: 10, aud: ['E','T'], genres: ['casual','rpg','adventure'] },
+    { id: 'playx', name: 'PlaySphere 1', license: 35000, share: 42, startY: 4, endY: 12, aud: ['T','M'], genres: ['action','rpg','adventure'] },
+    { id: 'vcube', name: 'VortexCube', license: 40000, share: 30, startY: 6, endY: 14, aud: ['E','T'], genres: ['casual','action','adventure'] },
+    { id: 'xboxy', name: 'XCore 360', license: 65000, share: 44, startY: 8, endY: 18, aud: ['T','M'], genres: ['action','sim','sports','strategy'] },
+    { id: 'playx2', name: 'PlaySphere Pro', license: 90000, share: 52, startY: 10, endY: 24, aud: ['T','M'], genres: ['action','rpg','adventure'] },
+    { id: 'swish', name: 'Nesa Swish', license: 75000, share: 48, startY: 11, endY: 99, aud: ['E','T'], genres: ['casual','rpg','adventure','sim'] },
+    { id: 'mobile', name: 'SmartPhone OS', license: 25000, share: 60, startY: 7, endY: 99, aud: ['E','T'], genres: ['casual','sim','strategy'] },
+    { id: 'nova', name: 'NovaStation X', license: 150000, share: 58, startY: 15, endY: 99, aud: ['T','M'], genres: ['action','rpg','sim'] }
+  ];
+
+  const MARKETING = [
+    { id: 'none', name: 'Word of Mouth', cost: 0, hype: 5 },
+    { id: 'social', name: 'Creator Clips', cost: 12000, hype: 22 },
+    { id: 'press', name: 'Press & Demos', cost: 45000, hype: 48 },
+    { id: 'global', name: 'Global Blitz', cost: 160000, hype: 90 }
+  ];
+
+  const SLIDER_STAGES = [
+    { title: 'Stage 1: Core Architecture', items: ['Engine', 'Gameplay', 'Story / Quests'] },
+    { title: 'Stage 2: Systems & Craft', items: ['Dialogues', 'Level Design', 'AI'] },
+    { title: 'Stage 3: Polish & Presentation', items: ['World Design', 'Graphics', 'Sound'] }
+  ];
+
+  const ENGINE_FEATURES = [
+    { id: '2d_hd', name: 'Crisp 2D Art', rp: 0, tech: 10, cost: 5000 },
+    { id: 'save_sys', name: 'Auto-Save Slots', rp: 10, tech: 8, cost: 6000 },
+    { id: '3d_basic', name: '3D Polygons', rp: 25, tech: 22, cost: 22000 },
+    { id: 'physics', name: 'Ragdoll Physics', rp: 30, tech: 26, cost: 30000 },
+    { id: 'coop', name: 'Online Co-Op', rp: 40, tech: 34, cost: 45000 },
+    { id: 'openworld', name: 'Open World Streaming', rp: 55, tech: 48, cost: 75000 },
+    { id: 'raytrace', name: 'Ray-Traced Lighting', rp: 75, tech: 65, cost: 120000 }
+  ];
+
+  const EDITION_DEFS = [
+    {
+      id: 'deluxe',
+      name: 'Deluxe Edition',
+      badge: 'DELUXE',
+      color: '#2563eb',
+      icon: '💎',
+      desc: 'Digital soundtrack, artbook & bonus skins. Fast turnaround.',
+      weeks: 4,
+      costFactor: 0.25,
+      salesMult: 0.42,
+      scoreBoost: 0.15,
+      fanBoost: 0.2,
+      reqText: 'Base score 6.5+',
+      check(g) { return g.score >= 6.5; }
+    },
+    {
+      id: 'directors',
+      name: "Director's Cut",
+      badge: 'DIR CUT',
+      color: '#7c3aed',
+      icon: '🎬',
+      desc: 'Restored chapters, rebalanced mechanics & dev commentary.',
+      weeks: 6,
+      costFactor: 0.35,
+      salesMult: 0.58,
+      scoreBoost: 0.55,
+      fanBoost: 0.35,
+      reqText: '6+ months old, score 7.0+',
+      check(g, nowWeeks) { return (nowWeeks - g.releaseWeek) >= 24 && g.score >= 7.0; }
+    },
+    {
+      id: 'goty',
+      name: 'Game of the Year Edition',
+      badge: 'GOTY',
+      color: '#eab308',
+      icon: '🏆',
+      desc: 'Gold-foil prestige re-release celebrating your GameExpo GOTY triumph!',
+      weeks: 5,
+      costFactor: 0.30,
+      salesMult: 1.15,
+      scoreBoost: 0.65,
+      fanBoost: 0.85,
+      reqText: 'Must win Game of the Year at GameExpo',
+      check(g) { return !!g.wonGOTY; }
+    },
+    {
+      id: 'collectors',
+      name: "Collector's Edition",
+      badge: 'COLLECTOR',
+      color: '#b45309',
+      icon: '📦',
+      desc: 'Limited physical box with statue & steelbook. Choose print run size!',
+      weeks: 5,
+      costFactor: 0.30,
+      salesMult: 0.65,
+      scoreBoost: 0.25,
+      fanBoost: 0.5,
+      hasPrintRun: true,
+      reqText: 'Score 8.0+ & 5,000+ Studio Fans',
+      check(g) { return g.score >= 8.0 && state.fans >= 5000; }
+    },
+    {
+      id: 'complete',
+      name: 'Complete / Definitive Edition',
+      badge: 'COMPLETE',
+      color: '#16a34a',
+      icon: '✨',
+      desc: 'All expansions and patches bundled into one definitive package.',
+      weeks: 6,
+      costFactor: 0.32,
+      salesMult: 0.72,
+      scoreBoost: 0.4,
+      fanBoost: 0.4,
+      reqText: '1+ year old & 80K+ units sold',
+      check(g, nowWeeks) { return (nowWeeks - g.releaseWeek) >= 48 && g.units >= 80000; }
+    },
+    {
+      id: 'remastered',
+      name: 'Remastered Edition',
+      badge: 'REMASTER',
+      color: '#0891b2',
+      icon: '🔧',
+      desc: 'Rebuilt visuals on modern hardware & current-gen platforms.',
+      weeks: 8,
+      costFactor: 0.48,
+      salesMult: 0.95,
+      scoreBoost: 0.6,
+      fanBoost: 0.6,
+      reqText: '3+ years old & score 7.5+',
+      check(g, nowWeeks) { return (nowWeeks - g.releaseWeek) >= 144 && g.score >= 7.5; }
+    },
+    {
+      id: 'anniversary',
+      name: 'Anniversary Edition',
+      badge: 'ANNIV',
+      color: '#db2777',
+      icon: '🎂',
+      desc: 'Nostalgic milestone celebration packed with legacy treasures.',
+      weeks: 6,
+      costFactor: 0.36,
+      salesMult: 1.05,
+      scoreBoost: 0.5,
+      fanBoost: 0.9,
+      reqText: '5+ years old & score 7.5+',
+      check(g, nowWeeks) { return (nowWeeks - g.releaseWeek) >= 240 && g.score >= 7.5; }
+    }
+  ];
+
+  const PRINT_RUNS = [
+    { id: 'small', label: '10K Limited Run', qty: 10000, cost: 35000, marginPerUnit: 14 },
+    { id: 'med', label: '50K Collector Run', qty: 50000, cost: 140000, marginPerUnit: 13 },
+    { id: 'mega', label: '200K Vault Run', qty: 200000, cost: 480000, marginPerUnit: 12 }
+  ];
+
+  const CRITICS = [
+    { name: 'GamePress', role: 'Design Desk' },
+    { name: 'TechByte', role: 'Tech Lab' },
+    { name: 'CriticScore', role: 'Reviews' },
+    { name: 'VibePlay', role: 'Community' }
+  ];
+
+  const TITLE_PARTS_A = ['Star', 'Shadow', 'Chrono', 'Neon', 'Iron', 'Apex', 'Grand', 'Hyper', 'Mythic', 'Turbo', 'Pocket', 'Aether', 'Rogue', 'Solar', 'Cyber'];
+  const TITLE_PARTS_B = ['Quest', 'Drift', 'Horizon', 'Legends', 'Tycoon', 'Odyssey', 'Vanguard', 'Craft', 'Empire', 'Protocol', 'Realms', 'Knights', 'Valley', 'Zero', 'Pulse'];
+
+  const CANDIDATE_NAMES = ['Maya Chen', 'Devon Brooks', 'Sora Tanaka', 'Liam Patel', 'Elena Rossi', 'Kofi Mensah', 'Zoe Kim', 'Lucas Silva', 'Nadia Al-Mansoor', 'Owen Clarke', 'Priya Nair', 'Samir Haddad'];
+  const CANDIDATE_ROLES = ['Lead Designer', 'Engine Coder', 'Game Artist', 'Audio Wizard', 'AI Architect', 'Gameplay Dev'];
+
+  /* =========================================================
+     GAME STATE & PERSISTENCE
+     ========================================================= */
+  const SAVE_KEY = 'gaming_tycoon_save_v1';
+
+  function createDefaultState() {
+    return {
+      studioName: 'Gaming Tycoon Studio',
+      tier: 0,
+      cash: 60000,
+      fans: 120,
+      rp: 25,
+      totalWeeks: 1,
+      paused: false,
+      speed: 1,
+      soundOn: true,
+      lastSavedAt: Date.now(),
+      unlockedTopics: ['fantasy', 'scifi', 'racing', 'sports', 'medieval', 'mystery'],
+      unlockedPlatforms: ['pc', 'm64'],
+      unlockedFeatures: ['2d_hd'],
+      engines: [
+        { id: 'eng_starter', name: 'GameCore 1.0', tech: 12, features: ['2d_hd'] }
+      ],
+      staff: [
+        { id: 'founder', name: 'You (Founder)', role: 'Studio Head', design: 28, tech: 26, speed: 24, research: 22, salary: 0, avatar: '#d97706' }
+      ],
+      candidates: [],
+      loans: [],
+      contracts: [],
+      activeProject: null,
+      activeContract: null,
+      games: [],
+      comboMemory: {},
+      sliderHints: {},
+      trophies: [],
+      expoBooth: null,
+      lastExpoYear: 0,
+      unseenEditionUnlock: false,
+      seenEditionUnlocks: {},
+      form: {
+        title: 'Star Quest',
+        topic: 'fantasy',
+        genre: 'rpg',
+        audience: 'T',
+        size: 0,
+        platform: 'pc',
+        engineId: 'eng_starter',
+        marketing: 'none'
+      }
+    };
+  }
+
+  let state = createDefaultState();
+
+  function loadGame() {
+    try {
+      const raw = localStorage.getItem(SAVE_KEY);
+      if (raw) {
+        const parsed = JSON.parse(raw);
+        state = Object.assign(createDefaultState(), parsed);
+        const now = Date.now();
+        const elapsedSec = Math.min(14400, Math.max(0, Math.floor((now - (state.lastSavedAt || now)) / 1000)));
+        if (elapsedSec > 90 && state.games.length > 0) {
+          const passive = Math.floor((elapsedSec / 60) * (120 + state.fans * 0.15));
+          if (passive > 0) {
+            state.cash += passive;
+            setTimeout(() => showToast(`Welcome back! Catalog royalties earned +${fmtCash(passive)}`), 500);
+          }
+        }
+      }
+    } catch (e) {
+      console.warn('Load failed, using defaults', e);
+    }
+    if (!state.candidates || state.candidates.length < 3) refreshCandidates();
+    if (!state.contracts || state.contracts.length < 3) refreshContracts();
+  }
+
+  function saveGame() {
+    try {
+      state.lastSavedAt = Date.now();
+      localStorage.setItem(SAVE_KEY, JSON.stringify(state));
+    } catch (_) {}
+  }
+
+  /* =========================================================
+     FORMATTERS & HELPERS
+     ========================================================= */
+  function getDateParts(tw = state.totalWeeks) {
+    const idx = Math.max(0, tw - 1);
+    const year = Math.floor(idx / 48) + 1;
+    const month = Math.floor((idx % 48) / 4) + 1;
+    const week = (idx % 4) + 1;
+    return { year, month, week };
+  }
+
+  function fmtDate(tw = state.totalWeeks) {
+    const d = getDateParts(tw);
+    return `Y${d.year} M${d.month} W${d.week}`;
+  }
+
+  function fmtCash(n) {
+    const neg = n < 0;
+    const a = Math.abs(Math.round(n));
+    let s;
+    if (a >= 1e9) s = (a / 1e9).toFixed(2) + 'B';
+    else if (a >= 1e6) s = (a / 1e6).toFixed(2) + 'M';
+    else if (a >= 1e3) s = (a / 1e3).toFixed(1) + 'K';
+    else s = String(a);
+    return (neg ? '-$' : '$') + s;
+  }
+
+  function fmtNum(n) {
+    const a = Math.round(n);
+    if (a >= 1e6) return (a / 1e6).toFixed(2) + 'M';
+    if (a >= 1e3) return (a / 1e3).toFixed(1) + 'K';
+    return String(a);
+  }
+
+  function randTitle() {
+    const a = TITLE_PARTS_A[Math.floor(Math.random() * TITLE_PARTS_A.length)];
+    const b = TITLE_PARTS_B[Math.floor(Math.random() * TITLE_PARTS_B.length)];
+    return `${a} ${b}`;
+  }
+
+  function showToast(msg) {
+    const box = document.getElementById('toastBox');
+    const el = document.createElement('div');
+    el.className = 'toast';
+    el.textContent = msg;
+    box.appendChild(el);
+    setTimeout(() => {
+      el.style.opacity = '0';
+      el.style.transition = 'opacity 0.25s';
+      setTimeout(() => el.remove(), 260);
+    }, 3200);
+  }
+
+  function openModal(html) {
+    const bd = document.getElementById('modalBackdrop');
+    const sheet = document.getElementById('modalSheet');
+    sheet.innerHTML = html;
+    bd.classList.add('open');
+  }
+
+  function closeModal() {
+    document.getElementById('modalBackdrop').classList.remove('open');
+  }
+  window.closeModal = closeModal;
+
+  document.getElementById('modalBackdrop').addEventListener('click', (e) => {
+    if (e.target.id === 'modalBackdrop') {
+      if (state.activeProject && state.activeProject.awaitingSliders) return;
+      closeModal();
+    }
+  });
+
+  function getStudioStats() {
+    let design = 0, tech = 0, speed = 0, research = 0, payroll = 0;
+    state.staff.forEach(s => {
+      design += s.design;
+      tech += s.tech;
+      speed += s.speed;
+      research += s.research;
+      payroll += s.salary;
+    });
+    const rent = STUDIO_TIERS[state.tier].rent;
+    return { design, tech, speed, research, payroll, rent, upkeep: payroll + rent };
+  }
+
+  function getAvailablePlatforms() {
+    const y = getDateParts().year;
+    return PLATFORMS.filter(p => y >= p.startY && y <= p.endY);
+  }
+
+  function getComboMultiplier(topicId, genreId) {
+    const t = TOPICS.find(x => x.id === topicId);
+    if (!t) return { mult: 1.0, label: 'Okay' };
+    const idx = t.best.indexOf(genreId);
+    if (idx === 0) return { mult: 1.25, label: 'Great!' };
+    if (idx === 1) return { mult: 1.12, label: 'Good' };
+    if (idx === 2) return { mult: 1.04, label: 'Okay' };
+    return { mult: 0.85, label: 'Poor' };
+  }
+
+  function getHintTag(weight) {
+    if (weight >= 85) return { text: '+++', cls: 'hint-ppp' };
+    if (weight >= 65) return { text: '++', cls: 'hint-pp' };
+    if (weight >= 40) return { text: '+', cls: 'hint-p' };
+    return { text: '--', cls: 'hint-mm' };
+  }
+
+  /* =========================================================
+     NAVIGATION & RENDER DISPATCH
+     ========================================================= */
+  let currentTab = 'studio';
+
+  window.switchTab = function(tab) {
+    SFX.click();
+    currentTab = tab;
+    document.querySelectorAll('.tab-pane').forEach(p => p.classList.remove('active'));
+    document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+    const pane = document.getElementById('tab-' + tab);
+    if (pane) pane.classList.add('active');
+    const btn = document.querySelector(`.nav-btn[data-tab="${tab}"]`);
+    if (btn) btn.classList.add('active');
+
+    if (tab === 'library') {
+      state.unseenEditionUnlock = false;
+      updateLibraryDot();
+    }
+    renderAll();
+  };
+
+  function updateLibraryDot() {
+    const dot = document.getElementById('libraryDot');
+    if (dot) dot.style.display = state.unseenEditionUnlock ? 'block' : 'none';
+  }
+
+  function renderHUD() {
+    const tier = STUDIO_TIERS[state.tier];
+    document.getElementById('tierBadge').textContent = tier.short;
+    document.getElementById('studioNameText').textContent = state.studioName;
+    document.getElementById('dateText').textContent = fmtDate();
+    const cashEl = document.getElementById('cashText');
+    cashEl.textContent = fmtCash(state.cash);
+    cashEl.className = 'stat-val cash' + (state.cash < 0 ? ' neg' : '');
+    document.getElementById('fansText').textContent = fmtNum(state.fans);
+    document.getElementById('rpText').textContent = fmtNum(state.rp);
+    document.getElementById('pauseBtn').textContent = state.paused ? '▶' : '⏸';
+    document.getElementById('pauseBtn').classList.toggle('active', state.paused);
+    document.getElementById('speedBtn').textContent = state.speed + 'x';
+    document.getElementById('soundBtn').textContent = state.soundOn ? '🔊' : '🔇';
+    updateLibraryDot();
+  }
+
+  function renderAll() {
+    renderHUD();
+    renderStudioTab();
+    if (currentTab === 'develop') renderDevelopTab();
+    if (currentTab === 'library') renderLibraryTab();
+    if (currentTab === 'team') renderTeamTab();
+    if (currentTab === 'expo') renderExpoTab();
+  }
+
+  /* =========================================================
+     TAB 1: STUDIO RENDER
+     ========================================================= */
+  function renderStudioTab() {
+    const tier = STUDIO_TIERS[state.tier];
+    const stats = getStudioStats();
+    const totalEditions = state.games.reduce((a, g) => a + (g.editions ? g.editions.length : 0), 0);
+    const totalUnits = state.games.reduce((a, g) => {
+      const edU = (g.editions || []).reduce((x, e) => x + e.units, 0);
+      return a + g.units + edU;
+    }, 0);
+    const bestScore = state.games.reduce((m, g) => {
+      let best = Math.max(m, g.score);
+      (g.editions || []).forEach(e => { best = Math.max(best, e.score); });
+      return best;
+    }, 0);
+
+    document.getElementById('canvasTierLabel').textContent = `${tier.icon} ${tier.name}`;
+    document.getElementById('canvasTrophyCount').textContent = `🏆 ${state.trophies.length} • 📦 ${totalEditions}`;
+    document.getElementById('upkeepPill').textContent = `Upkeep: ${fmtCash(stats.upkeep)}/mo`;
+    document.getElementById('snapGames').textContent = state.games.length;
+    document.getElementById('snapEditions').textContent = totalEditions;
+    document.getElementById('snapUnits').textContent = fmtNum(totalUnits);
+    document.getElementById('bestScorePill').textContent = bestScore > 0 ? `Best: ${bestScore.toFixed(1)}/10` : 'Best: --';
+
+    const projEl = document.getElementById('activeProjectCard');
+    if (state.activeProject) {
+      const p = state.activeProject;
+      const pct = Math.min(100, Math.round((p.progress / p.totalWeeks) * 100));
+      const stageLabel = p.isEdition
+        ? `Packaging ${p.editionName}`
+        : (p.polishing ? 'Bug Fixing & Final Polish' : `Stage ${p.stage + 1}/3 — ${SLIDER_STAGES[p.stage].title.split(': ')[1]}`);
+      projEl.innerHTML = `
+        <div class="card" style="border-color:#f59e0b;">
+          <div class="card-header">
+            <h3 class="card-title">${p.isEdition ? '✨ ' : '🛠️ '}${escapeHtml(p.title)}</h3>
+            <span class="pill amber">${pct}%</span>
+          </div>
+          <div class="small muted" style="margin-bottom:6px;">${stageLabel} • Hype: <strong>${Math.round(p.hype)}</strong></div>
+          <div class="progress-track" style="margin-bottom:10px;">
+            <div class="progress-fill" style="width:${pct}%"></div>
+          </div>
+          <div class="grid-3 small" style="margin-bottom:10px;">
+            <div class="stat-chip"><span class="stat-label">Des</span><span class="stat-val" style="color:#2563eb">${Math.round(p.designPts)}</span></div>
+            <div class="stat-chip"><span class="stat-label">Tech</span><span class="stat-val" style="color:#d97706">${Math.round(p.techPts)}</span></div>
+            <div class="stat-chip"><span class="stat-label">Bugs</span><span class="stat-val" style="color:#dc2626">${Math.round(p.bugs)}</span></div>
+          </div>
+          ${p.polishing ? `
+            <button class="btn btn-green btn-block" onclick="releaseActiveProject()">
+              🚀 Ship Now! (${Math.round(p.bugs)} bugs left)
+            </button>
+          ` : `<div class="small muted">💡 Tap floating Design, Tech, RP &amp; Bug bubbles in your studio above!</div>`}
+        </div>
+      `;
+    } else if (state.activeContract) {
+      const c = state.activeContract;
+      const pct = Math.min(100, Math.round((c.done / c.weeks) * 100));
+      projEl.innerHTML = `
+        <div class="card" style="border-color:#7c3aed;">
+          <div class="card-header">
+            <h3 class="card-title">📋 Contract: ${escapeHtml(c.title)}</h3>
+            <span class="pill purple">${pct}%</span>
+          </div>
+          <div class="progress-track" style="margin-bottom:6px;">
+            <div class="progress-fill purple" style="width:${pct}%"></div>
+          </div>
+          <div class="small muted">Reward on completion: <strong>${fmtCash(c.pay)}</strong> &amp; <strong>+${c.rp} RP</strong></div>
+        </div>
+      `;
+    } else {
+      projEl.innerHTML = `
+        <div class="card" style="text-align:center;">
+          <div style="font-weight:800;margin-bottom:4px;">Studio Idle — Ready to Build!</div>
+          <div class="muted" style="margin-bottom:10px;">Start a new game, release a special edition of a hit, or take a contract.</div>
+          <button class="btn btn-primary btn-block" onclick="switchTab('develop')">🎮 Start Developing a Game</button>
+        </div>
+      `;
+    }
+
+    const salesEl = document.getElementById('activeSalesCard');
+    const selling = getAllReleases().filter(r => r.onMarket);
+    if (selling.length > 0) {
+      salesEl.innerHTML = selling.slice(0, 2).map(r => `
+        <div class="card">
+          <div class="card-header">
+            <h3 class="card-title">📈 ${escapeHtml(r.title)} ${r.editionBadge ? `<span class="pill gold">${r.editionBadge}</span>` : ''}</h3>
+            <span class="pill green">Wk ${r.weeksOnMarket}</span>
+          </div>
+          <div class="grid-3 small">
+            <div><div class="muted">Units</div><strong>${fmtNum(r.units)}</strong></div>
+            <div><div class="muted">Revenue</div><strong style="color:#15803d">${fmtCash(r.revenue)}</strong></div>
+            <div><div class="muted">Rating</div><strong>${r.score.toFixed(1)}/10</strong></div>
+          </div>
+          ${renderSparkline(r.weeklySales || [])}
+        </div>
+      `).join('');
+    } else {
+      salesEl.innerHTML = '';
+    }
+  }
+
+  function renderSparkline(arr) {
+    if (!arr || arr.length < 2) return '';
+    const max = Math.max(1, ...arr);
+    const w = 300, h = 38;
+    const pts = arr.map((v, i) => {
+      const x = (i / Math.max(1, arr.length - 1)) * (w - 8) + 4;
+      const y = h - 4 - (v / max) * (h - 10);
+      return `${x.toFixed(1)},${y.toFixed(1)}`;
+    }).join(' ');
+    return `<svg class="sparkline" viewBox="0 0 ${w} ${h}" preserveAspectRatio="none">
+      <polyline fill="none" stroke="#16a34a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" points="${pts}" />
+    </svg>`;
+  }
+
+  /* =========================================================
+     TAB 2: DEVELOP RENDER
+     ========================================================= */
+  function renderDevelopTab() {
+    const el = document.getElementById('developContent');
+    if (state.activeProject || state.activeContract) {
+      el.innerHTML = `
+        <div class="card" style="text-align:center;">
+          <h3 class="card-title" style="margin-bottom:6px;">Production In Progress</h3>
+          <p class="muted">Finish your current project in the Studio tab before starting a new game.</p>
+          <button class="btn btn-primary" onclick="switchTab('studio')">Back to Studio</button>
+        </div>
+      `;
+      return;
+    }
+
+    const f = state.form;
+    const availPlats = getAvailablePlatforms();
+    if (!availPlats.some(p => p.id === f.platform)) f.platform = availPlats[0].id;
+    const sizeObj = SIZES[f.size];
+    const mktObj = MARKETING.find(m => m.id === f.marketing) || MARKETING[0];
+    const platObj = PLATFORMS.find(p => p.id === f.platform);
+    const needLicense = !state.unlockedPlatforms.includes(f.platform);
+    const totalCost = sizeObj.cost + mktObj.cost + (needLicense ? platObj.license : 0);
+
+    const comboKey = `${f.topic}_${f.genre}`;
+    const knownCombo = state.comboMemory[comboKey];
+
+    el.innerHTML = `
+      <div class="card">
+        <div class="card-header">
+          <h3 class="card-title">🎮 Pitch New Game</h3>
+          ${knownCombo ? `<span class="pill ${knownCombo === 'Great!' ? 'green' : (knownCombo === 'Poor' ? 'red' : 'amber')}">Combo: ${knownCombo}</span>` : `<span class="pill">Combo: Unknown</span>`}
+        </div>
+
+        <div class="field">
+          <label>Game Title</label>
+          <div class="row">
+            <input type="text" id="inpTitle" value="${escapeHtml(f.title)}" maxlength="28" oninput="setFormTitle(this.value)">
+            <button class="btn btn-secondary btn-sm" onclick="randomizeTitle()">🎲</button>
+          </div>
+        </div>
+
+        <div class="field">
+          <label>Topic (${state.unlockedTopics.length}/${TOPICS.length} unlocked)</label>
+          <div class="chip-grid">
+            ${TOPICS.map(t => {
+              const unlocked = state.unlockedTopics.includes(t.id);
+              const sel = f.topic === t.id;
+              return `<button class="choice-chip ${sel ? 'selected' : ''} ${unlocked ? '' : 'locked'}" onclick="pickTopic('${t.id}')">${unlocked ? t.name : `🔒 ${t.name} (${t.rp} RP)`}</button>`;
+            }).join('')}
+          </div>
+        </div>
+
+        <div class="field">
+          <label>Genre</label>
+          <div class="chip-grid">
+            ${GENRES.map(g => `<button class="choice-chip ${f.genre === g.id ? 'selected' : ''}" onclick="setForm('genre','${g.id}')">${g.icon} ${g.name}</button>`).join('')}
+          </div>
+        </div>
+
+        <div class="field">
+          <label>Target Audience</label>
+          <div class="chip-grid">
+            ${AUDIENCES.map(a => `<button class="choice-chip ${f.audience === a.id ? 'selected' : ''}" onclick="setForm('audience','${a.id}')">${a.icon} ${a.name}</button>`).join('')}
+          </div>
+        </div>
+
+        <div class="field">
+          <label>Project Size</label>
+          <div class="chip-grid">
+            ${SIZES.map(s => {
+              const okTier = state.tier >= s.minTier;
+              return `<button class="choice-chip ${f.size === s.id ? 'selected' : ''} ${okTier ? '' : 'locked'}" onclick="pickSize(${s.id})">${s.name} (${fmtCash(s.cost)})${okTier ? '' : ' 🔒T' + (s.minTier + 1)}</button>`;
+            }).join('')}
+          </div>
+        </div>
+
+        <div class="field">
+          <label>Platform (Active in Year ${getDateParts().year})</label>
+          <div class="chip-grid">
+            ${availPlats.map(p => {
+              const owned = state.unlockedPlatforms.includes(p.id);
+              return `<button class="choice-chip ${f.platform === p.id ? 'selected' : ''}" onclick="setForm('platform','${p.id}')">${p.name} • ${p.share}%${owned ? '' : ` (+${fmtCash(p.license)})`}</button>`;
+            }).join('')}
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="field">
+            <label>Game Engine</label>
+            <select onchange="setForm('engineId', this.value)">
+              ${state.engines.map(en => `<option value="${en.id}" ${f.engineId === en.id ? 'selected' : ''}>${escapeHtml(en.name)} (Tech ${en.tech})</option>`).join('')}
+            </select>
+          </div>
+          <div class="field">
+            <label>Marketing</label>
+            <select onchange="setForm('marketing', this.value)">
+              ${MARKETING.map(m => `<option value="${m.id}" ${f.marketing === m.id ? 'selected' : ''}>${m.name} (${fmtCash(m.cost)})</option>`).join('')}
+            </select>
+          </div>
+        </div>
+
+        <div class="divider"></div>
+        <div class="row" style="margin-bottom:10px;">
+          <span class="muted">Upfront Budget</span>
+          <strong style="font-size:1.05rem;color:${state.cash >= totalCost ? '#15803d' : '#dc2626'}">${fmtCash(totalCost)}</strong>
+        </div>
+        <button class="btn btn-primary btn-block" onclick="beginGameDevelopment()" ${state.cash < totalCost ? 'disabled' : ''}>
+          🚀 Start Development (${sizeObj.weeks} Weeks)
+        </button>
+      </div>
+    `;
+  }
+
+  window.setFormTitle = function(v) {
+    state.form.title = v;
+  };
+
+  window.randomizeTitle = function() {
+    SFX.click();
+    state.form.title = randTitle();
+    renderDevelopTab();
+  };
+
+  window.setForm = function(k, v) {
+    SFX.click();
+    state.form[k] = v;
+    renderDevelopTab();
+  };
+
+  window.pickSize = function(id) {
+    const s = SIZES[id];
+    if (state.tier < s.minTier) {
+      showToast(`Upgrade to ${STUDIO_TIERS[s.minTier].name} to make ${s.name} games!`);
+      return;
+    }
+    SFX.click();
+    state.form.size = id;
+    renderDevelopTab();
+  };
+
+  window.pickTopic = function(id) {
+    if (state.unlockedTopics.includes(id)) {
+      SFX.click();
+      state.form.topic = id;
+      renderDevelopTab();
+      return;
+    }
+    const t = TOPICS.find(x => x.id === id);
+    if (!t) return;
+    if (state.rp < t.rp) {
+      showToast(`Need ${t.rp} RP to research ${t.name}!`);
+      return;
+    }
+    SFX.coin();
+    state.rp -= t.rp;
+    state.unlockedTopics.push(id);
+    state.form.topic = id;
+    showToast(`Researched topic: ${t.name}!`);
+    saveGame();
+    renderAll();
+  };
+
+  window.beginGameDevelopment = function() {
+    const f = state.form;
+    const title = (f.title || '').trim() || randTitle();
+    const sizeObj = SIZES[f.size];
+    const mktObj = MARKETING.find(m => m.id === f.marketing) || MARKETING[0];
+    const platObj = PLATFORMS.find(p => p.id === f.platform);
+    const needLicense = !state.unlockedPlatforms.includes(f.platform);
+    const totalCost = sizeObj.cost + mktObj.cost + (needLicense ? platObj.license : 0);
+
+    if (state.cash < totalCost) {
+      showToast('Not enough cash for this project!');
+      return;
+    }
+
+    state.cash -= totalCost;
+    if (needLicense) {
+      state.unlockedPlatforms.push(f.platform);
+      showToast(`Acquired ${platObj.name} dev license!`);
+    }
+
+    const boothHype = (state.expoBooth && state.expoBooth.year === getDateParts().year) ? state.expoBooth.hype : 0;
+
+    state.activeProject = {
+      id: 'g_' + Date.now(),
+      isEdition: false,
+      title,
+      topic: f.topic,
+      genre: f.genre,
+      audience: f.audience,
+      size: f.size,
+      platform: f.platform,
+      engineId: f.engineId,
+      cost: totalCost,
+      totalWeeks: sizeObj.weeks,
+      progress: 0,
+      stage: 0,
+      sliders: [55, 55, 55, 55, 55, 55, 55, 55, 55],
+      designPts: 0,
+      techPts: 0,
+      bugs: 0,
+      hype: mktObj.hype + Math.min(40, state.fans / 400) + boothHype,
+      polishing: false,
+      awaitingSliders: true
+    };
+
+    SFX.pop();
+    switchTab('studio');
+    openSliderModal(0);
+    saveGame();
+  };
+
+  /* =========================================================
+     3-STAGE DEVELOPMENT SLIDER MATRIX MODAL
+     ========================================================= */
+  function openSliderModal(stageIdx) {
+    const p = state.activeProject;
+    if (!p) return;
+    p.awaitingSliders = true;
+    const stage = SLIDER_STAGES[stageIdx];
+    const genre = GENRES.find(g => g.id === p.genre);
+    const hints = state.sliderHints[p.genre] || [];
+    const baseIdx = stageIdx * 3;
+
+    const rowsHtml = stage.items.map((label, offset) => {
+      const idx = baseIdx + offset;
+      const val = p.sliders[idx];
+      const unlockedHint = hints[idx];
+      const h = unlockedHint ? getHintTag(genre.weights[idx]) : { text: '?', cls: 'hint-unk' };
+      return `
+        <div class="slider-row">
+          <div class="slider-head">
+            <span>${label} <span class="hint-badge ${h.cls}">${h.text}</span></span>
+            <span id="slVal_${idx}">${val}%</span>
+          </div>
+          <input type="range" min="10" max="100" step="5" value="${val}"
+            oninput="updateSlider(${idx}, this.value)">
+        </div>
+      `;
+    }).join('');
+
+    openModal(`
+      <div class="card-header">
+        <h3 class="card-title">${stage.title}</h3>
+        <span class="pill amber">${genre.icon} ${genre.name}</span>
+      </div>
+      <p class="muted" style="margin-top:0;">Allocate focus for <strong>${escapeHtml(p.title)}</strong>. Generate Game Reports in Library to permanently reveal <code>+++</code> / <code>--</code> genre hints.</p>
+      ${rowsHtml}
+      <button class="btn btn-primary btn-block" onclick="confirmSliders(${stageIdx})">
+        ✅ Confirm Stage ${stageIdx + 1} Focus
+      </button>
+    `);
+  }
+
+  window.updateSlider = function(idx, val) {
+    if (!state.activeProject) return;
+    state.activeProject.sliders[idx] = Number(val);
+    const el = document.getElementById('slVal_' + idx);
+    if (el) el.textContent = val + '%';
+  };
+
+  window.confirmSliders = function(stageIdx) {
+    SFX.pop();
+    if (state.activeProject) {
+      state.activeProject.awaitingSliders = false;
+      state.activeProject.stage = stageIdx;
+    }
+    closeModal();
+    renderAll();
+  };
+
+  /* =========================================================
+     RELEASE & 4-CRITIC REVIEW SYSTEM
+     ========================================================= */
+  window.releaseActiveProject = function() {
+    const p = state.activeProject;
+    if (!p) return;
+
+    let score = 5.0;
+    let releaseObj;
+    const nowW = state.totalWeeks;
+
+    if (!p.isEdition) {
+      const genre = GENRES.find(g => g.id === p.genre);
+      const sizeObj = SIZES[p.size];
+      const platObj = PLATFORMS.find(pl => pl.id === p.platform);
+      const topicObj = TOPICS.find(t => t.id === p.topic);
+      const engObj = state.engines.find(e => e.id === p.engineId) || { tech: 10 };
+
+      let diffSum = 0;
+      for (let i = 0; i < 9; i++) {
+        diffSum += Math.abs(p.sliders[i] - genre.weights[i]);
+      }
+      const sliderAccuracy = Math.max(0.35, 1 - diffSum / 600);
+
+      const totalQuality = p.designPts + p.techPts + engObj.tech * 0.6;
+      const qualityRatio = Math.min(1.45, totalQuality / sizeObj.targetPts);
+
+      const combo = getComboMultiplier(p.topic, p.genre);
+      state.comboMemory[`${p.topic}_${p.genre}`] = combo.label;
+
+      const platBonus = platObj.genres.includes(p.genre) ? 1.08 : 0.96;
+      const audBonus = topicObj.aud === p.audience ? 1.07 : 0.97;
+      const bugPenalty = Math.min(2.6, p.bugs * 0.14);
+
+      const raw = (2.8 + qualityRatio * 4.5) * sliderAccuracy * combo.mult * platBonus * audBonus - bugPenalty;
+      score = Math.max(1.5, Math.min(10.0, Number(raw.toFixed(1))));
+
+      const baseUnits = Math.round(
+        (2200 + state.fans * 1.45 + p.hype * 140) *
+        sizeObj.mult *
+        (platObj.share / 30) *
+        Math.pow(score / 6.2, 2.2)
+      );
+
+      releaseObj = {
+        id: p.id,
+        title: p.title,
+        topic: p.topic,
+        genre: p.genre,
+        audience: p.audience,
+        size: p.size,
+        platform: p.platform,
+        score,
+        cost: p.cost,
+        units: 0,
+        revenue: 0,
+        targetUnits: Math.max(800, baseUnits),
+        unitPrice: 12 + p.size * 10,
+        onMarket: true,
+        weeksOnMarket: 0,
+        maxSalesWeeks: 14 + p.size * 2,
+        weeklySales: [],
+        releaseWeek: nowW,
+        releaseYear: getDateParts(nowW).year,
+        reportDone: false,
+        wonGOTY: false,
+        editions: []
+      };
+
+      state.games.unshift(releaseObj);
+      const fanGain = Math.round((score >= 7.5 ? 240 : 40) * (score / 5) * sizeObj.mult);
+      state.fans += fanGain;
+      window.GameBridge.submitScore('top_game_score', Math.round(score * 10));
+    } else {
+      const parent = state.games.find(g => g.id === p.parentId);
+      const edDef = EDITION_DEFS.find(e => e.id === p.editionId);
+      const existingCount = parent ? parent.editions.length : 0;
+      const lastEdWeek = (parent && parent.editions.length > 0)
+        ? Math.max(...parent.editions.map(e => e.releaseWeek))
+        : (parent ? parent.releaseWeek : nowW);
+      const fatiguePenalty = (existingCount >= 2 && (nowW - lastEdWeek) < 36) ? 1.4 : 0;
+      const bugPenalty = Math.min(1.5, p.bugs * 0.12);
+
+      const raw = (parent ? parent.score : 7.5) + edDef.scoreBoost + (p.designPts + p.techPts) / 140 - bugPenalty - fatiguePenalty;
+      score = Math.max(3.0, Math.min(10.0, Number(raw.toFixed(1))));
+
+      let targetUnits = Math.round((parent ? parent.targetUnits : 15000) * edDef.salesMult * (score / 7.5));
+      let unitPrice = 18 + (parent ? parent.size * 9 : 10);
+      if (p.printRun) {
+        targetUnits = Math.min(p.printRun.qty, Math.round(p.printRun.qty * Math.min(1.0, (score / 7.8) * (0.65 + state.fans / 25000))));
+        unitPrice = p.printRun.marginPerUnit + 25;
+      }
+
+      releaseObj = {
+        id: 'ed_' + Date.now(),
+        parentId: p.parentId,
+        editionId: p.editionId,
+        editionBadge: edDef.badge,
+        editionColor: edDef.color,
+        title: p.title,
+        score,
+        cost: p.cost,
+        units: 0,
+        revenue: 0,
+        targetUnits: Math.max(1200, targetUnits),
+        unitPrice,
+        printRunQty: p.printRun ? p.printRun.qty : null,
+        onMarket: true,
+        weeksOnMarket: 0,
+        maxSalesWeeks: 12,
+        weeklySales: [],
+        releaseWeek: nowW,
+        releaseYear: getDateParts(nowW).year
+      };
+
+      if (parent) parent.editions.push(releaseObj);
+      const fanGain = Math.round(350 * edDef.fanBoost * (score / 7));
+      state.fans += fanGain;
+      if (p.editionId === 'goty') window.GameBridge.unlockAchievement('released_goty_edition');
+    }
+
+    state.activeProject = null;
+    SFX.fanfare();
+    saveGame();
+    showReviewModal(releaseObj, p.isEdition);
+    renderAll();
+  };
+
+  function showReviewModal(release, isEdition) {
+    const quotesGood = isEdition
+      ? ['An essential re-release that honors a modern classic!', 'Packed with value—fans will double-dip gladly.', 'Golden polish from start to finish.', 'Sets the gold standard for special editions.']
+      : ['Instant classic—couldn’t put the controller down!', 'Brilliant design synergy and crisp execution.', 'A defining triumph for this studio.', 'Pure magic from opening screen to credits.'];
+    const quotesMid = isEdition
+      ? ['Solid extras for dedicated fans.', 'Nice upgrades, though familiar territory.', 'A worthwhile package if you missed launch.', 'Polished presentation with minor fatigue.']
+      : ['Fun core loop with a few rough edges.', 'A respectable effort with real charm.', 'Good bones—sequel potential is huge.', 'Enjoyable ride despite minor pacing dips.'];
+    const quotesBad = ['Needed more time in the oven.', 'Clashing mechanics hold this back.', 'Buggy launch dampens the fun.', 'Ambitious, but misses the mark.'];
+
+    const scores = CRITICS.map((c, i) => {
+      const jitter = (i % 2 === 0 ? 0.4 : -0.3) + (Math.random() * 0.8 - 0.4);
+      const s = Math.max(1, Math.min(10, Math.round(release.score + jitter)));
+      const pool = s >= 8 ? quotesGood : (s >= 6 ? quotesMid : quotesBad);
+      return { ...c, score: s, quote: pool[i % pool.length] };
+    });
+
+    openModal(`
+      <div style="text-align:center;margin-bottom:10px;">
+        <span class="pill ${isEdition ? 'gold' : 'amber'}">${isEdition ? '✨ EDITION LAUNCH REVIEWS' : '🗞️ LAUNCH REVIEWS'}</span>
+        <h2 style="margin:6px 0 2px;font-size:1.25rem;">${escapeHtml(release.title)}</h2>
+        <div class="muted">Overall Critic Rating: <strong style="color:var(--ink);font-size:1rem;">${release.score.toFixed(1)} / 10</strong></div>
+      </div>
+      <div id="criticList">
+        ${scores.map((c, idx) => `
+          <div class="critic-card" id="crit_${idx}">
+            <div>
+              <div style="font-weight:800;font-size:0.86rem;">${c.name} <span class="muted">• ${c.role}</span></div>
+              <div class="small muted">"${c.quote}"</div>
+            </div>
+            <div class="critic-score ${c.score >= 8 ? 'high' : (c.score <= 5 ? 'low' : '')}">${c.score}</div>
+          </div>
+        `).join('')}
+      </div>
+      <button class="btn btn-primary btn-block" style="margin-top:8px;" onclick="closeModal()">🚀 Launch Sales!</button>
+    `);
+
+    scores.forEach((_, idx) => {
+      setTimeout(() => {
+        const card = document.getElementById('crit_' + idx);
+        if (card) card.classList.add('shown');
+        SFX.pop();
+      }, 180 + idx * 240);
+    });
+  }
+
+  /* =========================================================
+     TAB 3: LIBRARY & 7 GAME EDITIONS SYSTEM
+     ========================================================= */
+  function getAllReleases() {
+    const out = [];
+    state.games.forEach(g => {
+      out.push(g);
+      (g.editions || []).forEach(e => out.push(e));
+    });
+    return out;
+  }
+
+  function checkEditionUnlocks() {
+    const nowW = state.totalWeeks;
+    let newlyUnlocked = false;
+    state.games.forEach(g => {
+      EDITION_DEFS.forEach(ed => {
+        const key = `${g.id}_${ed.id}`;
+        const alreadyReleased = (g.editions || []).some(x => x.editionId === ed.id);
+        if (!alreadyReleased && !state.seenEditionUnlocks[key] && ed.check(g, nowW)) {
+          state.seenEditionUnlocks[key] = true;
+          newlyUnlocked = true;
+        }
+      });
+    });
+    if (newlyUnlocked) {
+      state.unseenEditionUnlock = true;
+      updateLibraryDot();
+      showToast('✨ New Game Edition unlocked in Library!');
+    }
+  }
+
+  function renderLibraryTab() {
+    const el = document.getElementById('libraryContent');
+    if (state.games.length === 0) {
+      el.innerHTML = `
+        <div class="card" style="text-align:center;">
+          <h3 class="card-title" style="margin-bottom:6px;">Your Game Library is Empty</h3>
+          <p class="muted">Ship your first game to unlock Game Reports, franchise stats, and 7 special Game Editions!</p>
+          <button class="btn btn-primary" onclick="switchTab('develop')">🎮 Create Your First Game</button>
+        </div>
+      `;
+      return;
+    }
+
+    const nowW = state.totalWeeks;
+    el.innerHTML = state.games.map(g => {
+      const genre = GENRES.find(x => x.id === g.genre);
+      const topic = TOPICS.find(x => x.id === g.topic);
+      const plat = PLATFORMS.find(x => x.id === g.platform);
+      const eds = g.editions || [];
+      const combUnits = g.units + eds.reduce((a, e) => a + e.units, 0);
+      const combRev = g.revenue + eds.reduce((a, e) => a + e.revenue, 0);
+      const readyEds = EDITION_DEFS.filter(ed => !eds.some(x => x.editionId === ed.id) && ed.check(g, nowW));
+
+      return `
+        <div class="game-tree ${g.wonGOTY ? 'goty-winner' : ''}">
+          <div class="card-header" style="margin-bottom:6px;">
+            <div>
+              <h3 class="card-title">${g.wonGOTY ? '🏆 ' : ''}${escapeHtml(g.title)}</h3>
+              <div class="small muted">${topic ? topic.name : ''} • ${genre ? genre.name : ''} • ${plat ? plat.name : ''} • Y${g.releaseYear}</div>
+            </div>
+            <span class="pill ${g.score >= 8.5 ? 'green' : (g.score >= 7 ? 'amber' : 'red')}">${g.score.toFixed(1)}/10</span>
+          </div>
+
+          <div class="grid-3 small" style="margin-bottom:8px;">
+            <div><div class="muted">Franchise Units</div><strong>${fmtNum(combUnits)}</strong></div>
+            <div><div class="muted">Franchise Rev</div><strong style="color:#15803d">${fmtCash(combRev)}</strong></div>
+            <div><div class="muted">Editions</div><strong>${eds.length}/7</strong></div>
+          </div>
+
+          <div class="grid-2">
+            <button class="btn ${readyEds.some(e => e.id === 'goty') ? 'btn-gold' : 'btn-primary'} btn-sm"
+              onclick="openEditionsModal('${g.id}')">
+              ✨ Editions ${readyEds.length > 0 ? `(${readyEds.length} Ready)` : ''}
+            </button>
+            ${!g.reportDone
+              ? `<button class="btn btn-secondary btn-sm" onclick="generateGameReport('${g.id}')">📊 Game Report (+RP)</button>`
+              : `<button class="btn btn-secondary btn-sm" disabled>✅ Report Logged</button>`}
+          </div>
+
+          ${eds.length > 0 ? `
+            <div class="edition-branch">
+              ${eds.map(e => `
+                <div class="edition-child">
+                  <div class="row">
+                    <strong class="small">${escapeHtml(e.title)}</strong>
+                    <span class="pill" style="background:${e.editionColor}22;color:${e.editionColor};">${e.editionBadge} • ${e.score.toFixed(1)}</span>
+                  </div>
+                  <div class="small muted" style="margin-top:3px;">
+                    Units: <strong>${fmtNum(e.units)}</strong> • Rev: <strong style="color:#15803d">${fmtCash(e.revenue)}</strong>${e.printRunQty ? ` • Print Run: ${fmtNum(e.printRunQty)}` : ''}
+                  </div>
+                </div>
+              `).join('')}
+            </div>
+          ` : ''}
+        </div>
+      `;
+    }).join('');
+  }
+
+  window.generateGameReport = function(gameId) {
+    const g = state.games.find(x => x.id === gameId);
+    if (!g || g.reportDone) return;
+    g.reportDone = true;
+    const rpGain = 14 + g.size * 8;
+    state.rp += rpGain;
+
+    if (!state.sliderHints[g.genre]) state.sliderHints[g.genre] = Array(9).fill(false);
+    const hidden = [];
+    for (let i = 0; i < 9; i++) if (!state.sliderHints[g.genre][i]) hidden.push(i);
+    let revealed = 0;
+    for (let k = 0; k < 3 && hidden.length > 0; k++) {
+      const pick = hidden.splice(Math.floor(Math.random() * hidden.length), 1)[0];
+      state.sliderHints[g.genre][pick] = true;
+      revealed++;
+    }
+
+    SFX.coin();
+    const genreName = (GENRES.find(x => x.id === g.genre) || {}).name || g.genre;
+    showToast(`📊 Report complete! +${rpGain} RP & revealed ${revealed} ${genreName} slider hints!`);
+    saveGame();
+    renderAll();
+  };
+
+  window.openEditionsModal = function(gameId) {
+    const g = state.games.find(x => x.id === gameId);
+    if (!g) return;
+    const nowW = state.totalWeeks;
+    const eds = g.editions || [];
+    const lastEdW = eds.length > 0 ? Math.max(...eds.map(e => e.releaseWeek)) : g.releaseWeek;
+    const hasFatigue = eds.length >= 2 && (nowW - lastEdW) < 36;
+
+    const listHtml = EDITION_DEFS.map(ed => {
+      const owned = eds.some(x => x.editionId === ed.id);
+      const unlocked = ed.check(g, nowW);
+      const baseCost = Math.round(SIZES[g.size].cost * ed.costFactor);
+
+      let actionHtml = '';
+      if (owned) {
+        actionHtml = `<span class="pill green">✅ Released</span>`;
+      } else if (!unlocked) {
+        actionHtml = `<span class="pill">🔒 ${ed.reqText}</span>`;
+      } else if (ed.hasPrintRun) {
+        actionHtml = `
+          <div style="margin-top:8px;">
+            <div class="small" style="font-weight:800;margin-bottom:5px;">Select Physical Print Run:</div>
+            <div class="grid-3">
+              ${PRINT_RUNS.map(pr => `
+                <button class="btn btn-primary btn-sm" onclick="startEditionProject('${g.id}','${ed.id}','${pr.id}')"
+                  ${state.cash < pr.cost || state.activeProject || state.activeContract ? 'disabled' : ''}>
+                  ${pr.label.split(' ')[0]}<br>${fmtCash(pr.cost)}
+                </button>
+              `).join('')}
+            </div>
+          </div>
+        `;
+      } else {
+        actionHtml = `
+          <button class="btn ${ed.id === 'goty' ? 'btn-gold' : 'btn-primary'} btn-sm btn-block" style="margin-top:8px;"
+            onclick="startEditionProject('${g.id}','${ed.id}')"
+            ${state.cash < baseCost || state.activeProject || state.activeContract ? 'disabled' : ''}>
+            🚀 Develop ${ed.name} (${fmtCash(baseCost)} • ${ed.weeks}w)
+          </button>
+        `;
+      }
+
+      return `
+        <div class="edition-option ${ed.id === 'goty' ? 'goty-card' : ''} ${!unlocked && !owned ? 'locked-ed' : ''}">
+          <div class="row">
+            <strong>${ed.icon} ${ed.name}</strong>
+            <span class="pill" style="background:${ed.color}22;color:${ed.color};">${ed.badge}</span>
+          </div>
+          <div class="small muted" style="margin-top:3px;">${ed.desc}</div>
+          ${actionHtml}
+        </div>
+      `;
+    }).join('');
+
+    openModal(`
+      <div class="card-header">
+        <h3 class="card-title">✨ Editions — ${escapeHtml(g.title)}</h3>
+        <button class="icon-btn" onclick="closeModal()">✕</button>
+      </div>
+      ${hasFatigue ? `<div class="fatigue-banner">⚠️ Fan Fatigue Warning: Releasing another edition of ${escapeHtml(g.title)} so soon will reduce critic scores! Wait a few months for full hype.</div>` : ''}
+      ${state.activeProject || state.activeContract ? `<div class="fatigue-banner" style="background:#fef3c7;border-color:#f59e0b;color:#92400e;">Finish your current active project before launching an edition.</div>` : ''}
+      ${listHtml}
+    `);
+  };
+
+  window.startEditionProject = function(gameId, editionId, printRunId = null) {
+    if (state.activeProject || state.activeContract) {
+      showToast('Finish your current active project first!');
+      return;
+    }
+    const g = state.games.find(x => x.id === gameId);
+    const ed = EDITION_DEFS.find(x => x.id === editionId);
+    if (!g || !ed) return;
+
+    const printRun = printRunId ? PRINT_RUNS.find(pr => pr.id === printRunId) : null;
+    const cost = printRun ? printRun.cost : Math.round(SIZES[g.size].cost * ed.costFactor);
+
+    if (state.cash < cost) {
+      showToast(`Need ${fmtCash(cost)} to produce ${ed.name}!`);
+      return;
+    }
+
+    state.cash -= cost;
+    const suffixMap = {
+      deluxe: 'Deluxe Edition',
+      directors: "Director's Cut",
+      goty: 'GOTY Edition',
+      collectors: "Collector's Edition",
+      complete: 'Complete Edition',
+      remastered: 'Remastered',
+      anniversary: 'Anniversary Edition'
+    };
+
+    state.activeProject = {
+      id: 'edp_' + Date.now(),
+      isEdition: true,
+      parentId: g.id,
+      editionId: ed.id,
+      editionName: ed.name,
+      printRun,
+      title: `${g.title}: ${suffixMap[ed.id]}`,
+      topic: g.topic,
+      genre: g.genre,
+      size: g.size,
+      cost,
+      totalWeeks: ed.weeks,
+      progress: 0,
+      stage: 0,
+      designPts: 15,
+      techPts: 15,
+      bugs: 0,
+      hype: 35 + Math.min(55, state.fans / 250) + (ed.id === 'goty' ? 40 : 0),
+      polishing: false,
+      awaitingSliders: false
+    };
+
+    SFX.fanfare();
+    closeModal();
+    switchTab('studio');
+    showToast(`Started ${state.activeProject.title}!`);
+    saveGame();
+  };
+
+  /* =========================================================
+     TAB 4: TEAM & RESEARCH
+     ========================================================= */
+  function refreshCandidates() {
+    const colors = ['#2563eb', '#16a34a', '#7c3aed', '#db2777', '#0891b2', '#ea580c'];
+    const tierMult = 1 + state.tier * 0.45;
+    state.candidates = Array.from({ length: 3 }, (_, i) => {
+      const name = CANDIDATE_NAMES[Math.floor(Math.random() * CANDIDATE_NAMES.length)];
+      const role = CANDIDATE_ROLES[Math.floor(Math.random() * CANDIDATE_ROLES.length)];
+      const design = Math.round((16 + Math.random() * 22) * tierMult);
+      const tech = Math.round((16 + Math.random() * 22) * tierMult);
+      const speed = Math.round((16 + Math.random() * 20) * tierMult);
+      const research = Math.round((14 + Math.random() * 18) * tierMult);
+      const power = design + tech + speed + research;
+      return {
+        id: 'cand_' + Date.now() + '_' + i,
+        name,
+        role,
+        design,
+        tech,
+        speed,
+        research,
+        hireCost: Math.round(power * 180),
+        salary: Math.round(power * 28),
+        avatar: colors[Math.floor(Math.random() * colors.length)]
+      };
+    });
+  }
+
+  function renderTeamTab() {
+    const el = document.getElementById('teamContent');
+    const tier = STUDIO_TIERS[state.tier];
+    const stats = getStudioStats();
+
+    el.innerHTML = `
+      <div class="card">
+        <div class="card-header">
+          <h3 class="card-title">👥 Your Team (${state.staff.length}/${tier.maxStaff})</h3>
+          <span class="pill amber">Payroll: ${fmtCash(stats.payroll)}/mo</span>
+        </div>
+        ${state.staff.map(s => `
+          <div style="background:var(--bg);border:1px solid var(--card-border);border-radius:12px;padding:10px;margin-bottom:8px;">
+            <div class="row">
+              <div>
+                <strong>${escapeHtml(s.name)}</strong>
+                <div class="small muted">${s.role} • ${s.salary > 0 ? fmtCash(s.salary) + '/mo' : 'Founder'}</div>
+              </div>
+              <div class="row">
+                <button class="btn btn-blue btn-sm" onclick="trainStaff('${s.id}')" ${state.rp < 12 ? 'disabled' : ''}>Train (12 RP)</button>
+                ${s.id !== 'founder' ? `<button class="btn btn-danger btn-sm" onclick="fireStaff('${s.id}')">✕</button>` : ''}
+              </div>
+            </div>
+            <div class="grid-3 small" style="margin-top:6px;">
+              <span>Des: <strong>${s.design}</strong></span>
+              <span>Tech: <strong>${s.tech}</strong></span>
+              <span>Spd: <strong>${s.speed}</strong></span>
+            </div>
+          </div>
+        `).join('')}
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <h3 class="card-title">🧑‍💻 Hire Talent</h3>
+          <button class="btn btn-secondary btn-sm" onclick="scoutCandidates()">🔄 Scout ($5K)</button>
+        </div>
+        ${state.candidates.map(c => `
+          <div style="background:var(--bg);border:1px solid var(--card-border);border-radius:12px;padding:10px;margin-bottom:8px;">
+            <div class="row">
+              <div>
+                <strong>${escapeHtml(c.name)}</strong>
+                <div class="small muted">${c.role} • ${fmtCash(c.salary)}/mo</div>
+              </div>
+              <button class="btn btn-primary btn-sm" onclick="hireCandidate('${c.id}')"
+                ${state.staff.length >= tier.maxStaff || state.cash < c.hireCost ? 'disabled' : ''}>
+                Hire ${fmtCash(c.hireCost)}
+              </button>
+            </div>
+            <div class="grid-3 small" style="margin-top:5px;">
+              <span>Des: <strong>${c.design}</strong></span>
+              <span>Tech: <strong>${c.tech}</strong></span>
+              <span>Spd: <strong>${c.speed}</strong></span>
+            </div>
+          </div>
+        `).join('')}
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <h3 class="card-title">🔬 Engine Tech Research</h3>
+          <span class="pill purple">${state.rp} RP</span>
+        </div>
+        <div class="chip-grid">
+          ${ENGINE_FEATURES.map(ef => {
+            const owned = state.unlockedFeatures.includes(ef.id);
+            return `<button class="choice-chip ${owned ? 'selected' : ''}" onclick="researchFeature('${ef.id}')">
+              ${owned ? '✅ ' : '🔬 '}${ef.name}${owned ? '' : ` (${ef.rp} RP)`}
+            </button>`;
+          }).join('')}
+        </div>
+        <button class="btn btn-secondary btn-block" style="margin-top:10px;" onclick="openEngineModal()">⚙️ Build Custom Engine</button>
+      </div>
+    `;
+  }
+
+  window.trainStaff = function(id) {
+    const s = state.staff.find(x => x.id === id);
+    if (!s || state.rp < 12) return;
+    state.rp -= 12;
+    s.design += 5;
+    s.tech += 5;
+    s.speed += 4;
+    s.research += 4;
+    SFX.pop();
+    showToast(`${s.name} leveled up!`);
+    saveGame();
+    renderAll();
+  };
+
+  window.fireStaff = function(id) {
+    state.staff = state.staff.filter(x => x.id !== id);
+    SFX.click();
+    saveGame();
+    renderAll();
+  };
+
+  window.scoutCandidates = function() {
+    if (state.cash < 5000) { showToast('Need $5K to scout new applicants!'); return; }
+    state.cash -= 5000;
+    refreshCandidates();
+    SFX.click();
+    renderAll();
+  };
+
+  window.hireCandidate = function(id) {
+    const tier = STUDIO_TIERS[state.tier];
+    if (state.staff.length >= tier.maxStaff) { showToast('Upgrade your studio for more desks!'); return; }
+    const idx = state.candidates.findIndex(c => c.id === id);
+    if (idx === -1) return;
+    const c = state.candidates[idx];
+    if (state.cash < c.hireCost) return;
+    state.cash -= c.hireCost;
+    state.staff.push({ ...c });
+    state.candidates.splice(idx, 1);
+    if (state.candidates.length < 2) refreshCandidates();
+    SFX.coin();
+    showToast(`Hired ${c.name}!`);
+    saveGame();
+    renderAll();
+  };
+
+  window.researchFeature = function(id) {
+    if (state.unlockedFeatures.includes(id)) return;
+    const ef = ENGINE_FEATURES.find(x => x.id === id);
+    if (!ef) return;
+    if (state.rp < ef.rp) { showToast(`Need ${ef.rp} RP!`); return; }
+    state.rp -= ef.rp;
+    state.unlockedFeatures.push(id);
+    SFX.coin();
+    showToast(`Unlocked ${ef.name} for custom engines!`);
+    saveGame();
+    renderAll();
+  };
+
+  /* =========================================================
+     TAB 5: GAMEEXPO & AWARDS CEREMONY
+     ========================================================= */
+  function renderExpoTab() {
+    const el = document.getElementById('expoContent');
+    const d = getDateParts();
+    const monthsUntil = d.month < 6 ? (6 - d.month) : (d.month === 6 ? 0 : 12 - d.month + 6);
+    const booked = state.expoBooth && state.expoBooth.year === d.year;
+
+    const booths = [
+      { id: 'indie', name: 'Indie Corner Booth', cost: 15000, hype: 25, fans: 400 },
+      { id: 'main', name: 'Main Floor Showcase', cost: 75000, hype: 55, fans: 1800 },
+      { id: 'keynote', name: 'Keynote Mega-Stage', cost: 250000, hype: 110, fans: 6500 }
+    ];
+
+    el.innerHTML = `
+      <div class="card" style="border-color:#eab308;background:linear-gradient(180deg,#fffdf2 0%,#fffdf9 100%);">
+        <div class="card-header">
+          <h3 class="card-title">🏆 Annual GameExpo (Year ${d.year})</h3>
+          <span class="pill gold">${monthsUntil === 0 ? 'THIS MONTH!' : `In ${monthsUntil} mo`}</span>
+        </div>
+        <p class="small muted" style="margin-top:0;">Held every <strong>Month 6</strong>. Book a booth to skyrocket hype &amp; fans, and compete for <strong>Game of the Year</strong> to unlock gold GOTY Editions!</p>
+        ${booked ? `
+          <div class="pill green">✅ Booked: ${state.expoBooth.name} (+${state.expoBooth.hype} Hype)</div>
+        ` : `
+          <div style="display:flex;flex-direction:column;gap:7px;">
+            ${booths.map(b => `
+              <button class="btn btn-secondary btn-sm" style="justify-content:space-between;" onclick="bookExpoBooth('${b.id}', ${b.cost}, ${b.hype}, ${b.fans}, '${b.name}')" ${state.cash < b.cost ? 'disabled' : ''}>
+                <span>🎪 ${b.name} (+${b.hype} Hype)</span>
+                <strong>${fmtCash(b.cost)}</strong>
+              </button>
+            `).join('')}
+          </div>
+        `}
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <h3 class="card-title">🥇 Trophy &amp; Awards Shelf</h3>
+          <span class="pill gold">${state.trophies.length} Trophies</span>
+        </div>
+        ${state.trophies.length === 0 ? `<div class="muted">Win awards at GameExpo (score 8.0+ on a release!) to display gold trophies on your studio shelf.</div>` : `
+          ${state.trophies.map(t => `
+            <div style="background:var(--bg);border:1px solid var(--card-border);border-radius:10px;padding:8px 10px;margin-bottom:6px;" class="row">
+              <div>
+                <strong>🏆 ${escapeHtml(t.award)}</strong>
+                <div class="small muted">${escapeHtml(t.gameTitle)} • Year ${t.year}</div>
+              </div>
+              <span class="pill gold">Y${t.year}</span>
+            </div>
+          `).join('')}
+        `}
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <h3 class="card-title">⚙️ Studio Settings &amp; Save</h3>
+        </div>
+        <div class="grid-2">
+          <button class="btn btn-secondary btn-sm" onclick="renameStudio()">✏️ Rename Studio</button>
+          <button class="btn btn-danger btn-sm" onclick="confirmReset()">🗑️ Reset Save</button>
+        </div>
+      </div>
+    `;
+  }
+
+  window.bookExpoBooth = function(id, cost, hype, fans, name) {
+    if (state.cash < cost) return;
+    state.cash -= cost;
+    state.expoBooth = { year: getDateParts().year, id, cost, hype, fans, name };
+    if (state.activeProject) state.activeProject.hype += hype;
+    SFX.coin();
+    showToast(`Booked ${name} for GameExpo!`);
+    saveGame();
+    renderAll();
+  };
+
+  function runGameExpoCeremony(year) {
+    state.lastExpoYear = year;
+    const prevPaused = state.paused;
+    state.paused = true;
+
+    let boothMsg = '';
+    if (state.expoBooth && state.expoBooth.year === year) {
+      state.fans += state.expoBooth.fans;
+      boothMsg = `<div class="pill green" style="margin-bottom:8px;">🎪 ${state.expoBooth.name} drew +${fmtNum(state.expoBooth.fans)} new fans!</div>`;
+    }
+
+    const eligible = state.games.filter(g => (state.totalWeeks - g.releaseWeek) <= 56 && !g.wonGOTY);
+    eligible.sort((a, b) => b.score - a.score);
+    const best = eligible[0];
+
+    let gotyWinner = null;
+    let bestDesignWinner = null;
+
+    if (best && best.score >= 8.2) {
+      gotyWinner = best;
+      best.wonGOTY = true;
+      state.trophies.unshift({ year, award: 'Game of the Year', gameTitle: best.title, gameId: best.id });
+      state.fans += 2500 + best.size * 2000;
+      state.unseenEditionUnlock = true;
+      window.GameBridge.unlockAchievement('won_goty');
+    } else if (best && best.score >= 7.6) {
+      bestDesignWinner = best;
+      state.trophies.unshift({ year, award: 'Best Indie Craft', gameTitle: best.title, gameId: best.id });
+      state.fans += 900;
+    }
+
+    SFX.fanfare();
+    saveGame();
+
+    const gotyAlreadyEd = gotyWinner && (gotyWinner.editions || []).some(e => e.editionId === 'goty');
+
+    openModal(`
+      <div style="text-align:center;">
+        <div style="font-size:2.4rem;line-height:1;">🏆</div>
+        <h2 style="margin:6px 0 4px;">GameExpo Year ${year} Awards</h2>
+        ${boothMsg}
+      </div>
+      ${gotyWinner ? `
+        <div class="edition-option goty-card" style="text-align:center;margin-top:8px;">
+          <div class="pill gold" style="margin-bottom:6px;">👑 GAME OF THE YEAR WINNER</div>
+          <h3 style="margin:4px 0;font-size:1.2rem;">${escapeHtml(gotyWinner.title)}</h3>
+          <div class="small muted">Rated ${gotyWinner.score.toFixed(1)}/10 • Gold Trophy added to your Studio Shelf!</div>
+          <div class="small" style="font-weight:800;color:#854d0e;margin-top:6px;">
+            ✨ Unlocked: Game of the Year Edition!
+          </div>
+          ${!gotyAlreadyEd ? `
+            <button class="btn btn-gold btn-block" style="margin-top:10px;" onclick="launchGOTYFromCeremony('${gotyWinner.id}')">
+              🏆 Release GOTY Edition Now
+            </button>
+          ` : ''}
+        </div>
+      ` : bestDesignWinner ? `
+        <div class="card" style="text-align:center;margin-top:8px;">
+          <span class="pill amber">🎖️ BEST INDIE CRAFT</span>
+          <h3 style="margin:6px 0 2px;">${escapeHtml(bestDesignWinner.title)}</h3>
+          <div class="small muted">Score 8.2+ next year to take home Game of the Year!</div>
+        </div>
+      ` : `
+        <div class="card" style="text-align:center;margin-top:8px;">
+          <div style="font-weight:800;margin-bottom:4px;">Rival Studio Won GOTY</div>
+          <div class="small muted">Ship a high-scoring hit (8.2+/10) before next Year's Month 6 Expo to claim the golden crown!</div>
+        </div>
+      `}
+      <button class="btn btn-secondary btn-block" style="margin-top:8px;" onclick="closeCeremony(${prevPaused})">Continue</button>
+    `);
+  }
+
+  window.closeCeremony = function(prevPaused) {
+    state.paused = !!prevPaused;
+    closeModal();
+    renderAll();
+  };
+
+  window.launchGOTYFromCeremony = function(gameId) {
+    state.paused = false;
+    closeModal();
+    openEditionsModal(gameId);
+  };
+
+  /* =========================================================
+     AUXILIARY MODALS: UPGRADES, CONTRACTS, ENGINES, LOANS
+     ========================================================= */
+  window.openUpgradeModal = function() {
+    const next = STUDIO_TIERS[state.tier + 1];
+    if (!next) {
+      openModal(`
+        <h3 class="card-title">🏛️ AAA Campus Maxed!</h3>
+        <p class="muted">You already own the ultimate studio headquarters.</p>
+        <button class="btn btn-primary btn-block" onclick="closeModal()">Awesome</button>
+      `);
+      return;
+    }
+    openModal(`
+      <div class="card-header">
+        <h3 class="card-title">🏢 Upgrade Headquarters</h3>
+        <button class="icon-btn" onclick="closeModal()">✕</button>
+      </div>
+      <div class="card" style="background:var(--bg);">
+        <div style="font-size:1.1rem;font-weight:900;">${next.icon} ${next.name}</div>
+        <div class="small muted" style="margin:6px 0;">
+          • Max Staff: <strong>${next.maxStaff} devs</strong><br>
+          • Monthly Rent: <strong>${fmtCash(next.rent)}</strong><br>
+          • Unlocks up to <strong>${SIZES[next.maxSize].name}</strong> games
+        </div>
+        <button class="btn btn-primary btn-block" onclick="buyStudioUpgrade()" ${state.cash < next.cost ? 'disabled' : ''}>
+          Move In (${fmtCash(next.cost)})
+        </button>
+      </div>
+    `);
+  };
+
+  window.buyStudioUpgrade = function() {
+    const next = STUDIO_TIERS[state.tier + 1];
+    if (!next || state.cash < next.cost) return;
+    state.cash -= next.cost;
+    state.tier++;
+    SFX.fanfare();
+    closeModal();
+    showToast(`Moved into ${next.name}!`);
+    saveGame();
+    renderAll();
+  };
+
+  function refreshContracts() {
+    const names = ['Port UI Toolkit', 'Fix Physics Bug', 'Soundtrack Mastering', 'Mobile Shader Pass', 'QA Stress Test', 'Localization Pack'];
+    const mult = 1 + state.tier * 1.4;
+    state.contracts = Array.from({ length: 3 }, (_, i) => ({
+      id: 'con_' + Date.now() + '_' + i,
+      title: names[Math.floor(Math.random() * names.length)],
+      weeks: 3 + Math.floor(Math.random() * 4),
+      pay: Math.round((14000 + Math.random() * 18000) * mult),
+      rp: 8 + Math.floor(Math.random() * 10)
+    }));
+  }
+
+  window.openContractsModal = function() {
+    openModal(`
+      <div class="card-header">
+        <h3 class="card-title">📋 Side Contracts</h3>
+        <button class="icon-btn" onclick="closeModal()">✕</button>
+      </div>
+      <p class="small muted" style="margin-top:0;">Quick freelance work for guaranteed cash and Research Points.</p>
+      ${state.contracts.map(c => `
+        <div class="edition-option">
+          <div class="row">
+            <strong>${escapeHtml(c.title)}</strong>
+            <span class="pill green">${fmtCash(c.pay)}</span>
+          </div>
+          <div class="small muted" style="margin:4px 0 8px;">Duration: ${c.weeks} weeks • Bonus: +${c.rp} RP</div>
+          <button class="btn btn-primary btn-sm btn-block" onclick="takeContract('${c.id}')" ${state.activeProject || state.activeContract ? 'disabled' : ''}>
+            Accept Contract
+          </button>
+        </div>
+      `).join('')}
+    `);
+  };
+
+  window.takeContract = function(id) {
+    if (state.activeProject || state.activeContract) return;
+    const idx = state.contracts.findIndex(c => c.id === id);
+    if (idx === -1) return;
+    const c = state.contracts.splice(idx, 1)[0];
+    state.activeContract = { ...c, done: 0 };
+    if (state.contracts.length < 2) refreshContracts();
+    SFX.pop();
+    closeModal();
+    renderAll();
+  };
+
+  window.openEngineModal = function() {
+    const unlocked = ENGINE_FEATURES.filter(f => state.unlockedFeatures.includes(f.id));
+    openModal(`
+      <div class="card-header">
+        <h3 class="card-title">⚙️ Custom Game Engines</h3>
+        <button class="icon-btn" onclick="closeModal()">✕</button>
+      </div>
+      <div class="small muted" style="margin-bottom:8px;">Active Engines: ${state.engines.map(e => `<strong>${escapeHtml(e.name)}</strong> (Tech ${e.tech})`).join(', ')}</div>
+      <div class="field">
+        <label>New Engine Name</label>
+        <input type="text" id="newEngName" value="GameCore ${state.engines.length + 1}.0" maxlength="22">
+      </div>
+      <div class="field">
+        <label>Select Researched Features</label>
+        <div id="engFeatChecks" style="display:flex;flex-direction:column;gap:6px;">
+          ${unlocked.map(ef => `
+            <label style="display:flex;align-items:center;justify-content:space-between;background:var(--bg);padding:8px 10px;border-radius:10px;text-transform:none;font-size:0.82rem;">
+              <span><input type="checkbox" value="${ef.id}" checked> ${ef.name} (+${ef.tech} Tech)</span>
+              <strong>${fmtCash(ef.cost)}</strong>
+            </label>
+          `).join('')}
+        </div>
+      </div>
+      <button class="btn btn-primary btn-block" onclick="buildCustomEngine()">⚙️ Build Engine</button>
+    `);
+  };
+
+  window.buildCustomEngine = function() {
+    const name = (document.getElementById('newEngName').value || '').trim() || `GameCore ${state.engines.length + 1}.0`;
+    const checked = Array.from(document.querySelectorAll('#engFeatChecks input:checked')).map(i => i.value);
+    if (checked.length === 0) { showToast('Pick at least one feature!'); return; }
+    let cost = 15000, tech = 10;
+    checked.forEach(id => {
+      const f = ENGINE_FEATURES.find(x => x.id === id);
+      if (f) { cost += f.cost; tech += f.tech; }
+    });
+    if (state.cash < cost) { showToast(`Need ${fmtCash(cost)} to build this engine!`); return; }
+    state.cash -= cost;
+    const id = 'eng_' + Date.now();
+    state.engines.push({ id, name, tech, features: checked });
+    state.form.engineId = id;
+    SFX.fanfare();
+    closeModal();
+    showToast(`Built ${name} (Tech ${tech})!`);
+    saveGame();
+    renderAll();
+  };
+
+  window.openBankModal = function() {
+    const offers = [
+      { amt: 50000, repay: 60000, monthly: 5000 },
+      { amt: 200000, repay: 240000, monthly: 20000 }
+    ];
+    openModal(`
+      <div class="card-header">
+        <h3 class="card-title">🏦 Studio Financing</h3>
+        <button class="icon-btn" onclick="closeModal()">✕</button>
+      </div>
+      ${state.loans.length > 0 ? `
+        <div class="card" style="background:var(--bg);">
+          <strong>Active Debt: ${fmtCash(state.loans.reduce((a, l) => a + l.remaining, 0))}</strong>
+          <div class="small muted">Auto-deducted monthly until cleared.</div>
+        </div>
+      ` : ''}
+      ${offers.map(o => `
+        <div class="edition-option">
+          <div class="row">
+            <strong>Borrow ${fmtCash(o.amt)}</strong>
+            <span class="pill amber">${fmtCash(o.monthly)}/mo</span>
+          </div>
+          <div class="small muted" style="margin:4px 0 8px;">Total repayment: ${fmtCash(o.repay)} (12 months)</div>
+          <button class="btn btn-primary btn-sm btn-block" onclick="takeLoan(${o.amt}, ${o.repay}, ${o.monthly})" ${state.loans.length >= 2 ? 'disabled' : ''}>Take Loan</button>
+        </div>
+      `).join('')}
+    `);
+  };
+
+  window.takeLoan = function(amt, repay, monthly) {
+    state.cash += amt;
+    state.loans.push({ remaining: repay, monthly });
+    SFX.coin();
+    closeModal();
+    showToast(`Loan approved: +${fmtCash(amt)}`);
+    saveGame();
+    renderAll();
+  };
+
+  window.renameStudio = function() {
+    const n = prompt('Enter your studio name:', state.studioName);
+    if (n && n.trim()) {
+      state.studioName = n.trim().slice(0, 24);
+      saveGame();
+      renderAll();
+    }
+  };
+
+  window.confirmReset = function() {
+    if (confirm('Reset all Gaming Tycoon progress?')) {
+      localStorage.removeItem(SAVE_KEY);
+      state = createDefaultState();
+      refreshCandidates();
+      refreshContracts();
+      saveGame();
+      renderAll();
+      showToast('Started a fresh studio!');
+    }
+  };
+
+  /* =========================================================
+     MAIN SIMULATION LOOP (WEEKLY TICK)
+     ========================================================= */
+  function tickWeek() {
+    if (state.paused) return;
+    if (state.activeProject && state.activeProject.awaitingSliders) return;
+
+    state.totalWeeks++;
+    const d = getDateParts();
+
+    if (d.week === 1) {
+      const stats = getStudioStats();
+      state.cash -= stats.upkeep;
+      state.loans.forEach(l => {
+        const pay = Math.min(l.remaining, l.monthly);
+        state.cash -= pay;
+        l.remaining -= pay;
+      });
+      state.loans = state.loans.filter(l => l.remaining > 0);
+      if (state.cash < -50000) {
+        showToast('⚠️ Cash critically low! Consider a contract or studio loan.');
+      }
+    }
+
+    if (state.activeProject) {
+      const p = state.activeProject;
+      const stats = getStudioStats();
+      const speedFactor = 0.75 + stats.speed / 120;
+
+      if (!p.polishing) {
+        p.progress += speedFactor;
+        const dGain = (stats.design / 16) * (0.8 + Math.random() * 0.45);
+        const tGain = (stats.tech / 16) * (0.8 + Math.random() * 0.45);
+        p.designPts += dGain;
+        p.techPts += tGain;
+
+        if (Math.random() < 0.42) p.bugs += 1 + Math.floor(Math.random() * 2);
+        if (Math.random() < 0.35) state.rp += Math.max(1, Math.round(stats.research / 30));
+
+        spawnBubble('design', '+' + Math.max(1, Math.round(dGain)));
+        if (Math.random() < 0.75) spawnBubble('tech', '+' + Math.max(1, Math.round(tGain)));
+        if (Math.random() < 0.4) spawnBubble('bug', '🐛');
+        if (Math.random() < 0.3) spawnBubble('rp', '+RP');
+
+        const ratio = p.progress / p.totalWeeks;
+        if (!p.isEdition) {
+          if (p.stage === 0 && ratio >= 0.34) {
+            p.stage = 1;
+            openSliderModal(1);
+          } else if (p.stage === 1 && ratio >= 0.67) {
+            p.stage = 2;
+            openSliderModal(2);
+          }
+        }
+        if (p.progress >= p.totalWeeks) {
+          p.progress = p.totalWeeks;
+          p.polishing = true;
+          SFX.pop();
+          showToast(`✨ ${p.title} ready for bug-squashing & launch!`);
+        }
+      } else {
+        if (p.bugs > 0) {
+          const fixed = Math.min(p.bugs, Math.max(1, Math.ceil(stats.tech / 35)));
+          p.bugs -= fixed;
+          spawnBubble('bug', '✓');
+        }
+      }
+    }
+
+    if (state.activeContract) {
+      state.activeContract.done++;
+      if (state.activeContract.done >= state.activeContract.weeks) {
+        const c = state.activeContract;
+        state.cash += c.pay;
+        state.rp += c.rp;
+        state.activeContract = null;
+        SFX.coin();
+        showToast(`📋 Contract complete! +${fmtCash(c.pay)} & +${c.rp} RP`);
+      }
+    }
+
+    getAllReleases().forEach(r => {
+      if (!r.onMarket) return;
+      r.weeksOnMarket++;
+      const t = r.weeksOnMarket / r.maxSalesWeeks;
+      const curve = Math.exp(-Math.pow((t - 0.28) / 0.32, 2));
+      const wkUnits = Math.max(25, Math.round((r.targetUnits / (r.maxSalesWeeks * 0.56)) * curve * (0.9 + Math.random() * 0.2)));
+      const wkRev = wkUnits * r.unitPrice;
+      r.units += wkUnits;
+      r.revenue += wkRev;
+      r.weeklySales.push(wkUnits);
+      state.cash += wkRev;
+
+      if (r.weeksOnMarket >= r.maxSalesWeeks) {
+        r.onMarket = false;
+        showToast(`📦 ${r.title} wrapped its retail run (${fmtNum(r.units)} units)`);
+      }
+    });
+
+    checkEditionUnlocks();
+
+    if (d.month === 6 && d.week === 1 && state.lastExpoYear < d.year) {
+      runGameExpoCeremony(d.year);
+    }
+
+    saveGame();
+    renderAll();
+  }
+
+  let tickAccum = 0;
+  let lastFrame = performance.now();
+
+  /* =========================================================
+     LIVING STUDIO CANVAS + TROPHY & COLLECTOR SHELF
+     ========================================================= */
+  const canvas = document.getElementById('studioCanvas');
+  const ctx = canvas.getContext('2d');
+  const bubbles = [];
+
+  function spawnBubble(type, label) {
+    if (bubbles.length >= 10) return;
+    const palette = {
+      design: { bg: '#2563eb', text: '#ffffff' },
+      tech: { bg: '#d97706', text: '#ffffff' },
+      rp: { bg: '#7c3aed', text: '#ffffff' },
+      bug: { bg: '#dc2626', text: '#ffffff' }
+    };
+    const p = palette[type] || palette.design;
+    bubbles.push({
+      x: 55 + Math.random() * (canvas.width - 110),
+      y: 135 + Math.random() * 45,
+      vy: -0.25 - Math.random() * 0.25,
+      r: 17,
+      type,
+      label,
+      bg: p.bg,
+      text: p.text,
+      life: 240
+    });
+  }
+
+  canvas.addEventListener('pointerdown', (e) => {
+    const rect = canvas.getBoundingClientRect();
+    const scaleX = canvas.width / rect.width;
+    const scaleY = canvas.height / rect.height;
+    const mx = (e.clientX - rect.left) * scaleX;
+    const my = (e.clientY - rect.top) * scaleY;
+
+    for (let i = bubbles.length - 1; i >= 0; i--) {
+      const b = bubbles[i];
+      const dx = mx - b.x, dy = my - b.y;
+      if (dx * dx + dy * dy <= (b.r + 12) * (b.r + 12)) {
+        bubbles.splice(i, 1);
+        if (b.type === 'bug' && state.activeProject) {
+          state.activeProject.bugs = Math.max(0, state.activeProject.bugs - 1);
+          SFX.bug();
+        } else if (b.type === 'design' && state.activeProject) {
+          state.activeProject.designPts += 2;
+          SFX.pop();
+        } else if (b.type === 'tech' && state.activeProject) {
+          state.activeProject.techPts += 2;
+          SFX.pop();
+        } else if (b.type === 'rp') {
+          state.rp += 2;
+          SFX.coin();
+        }
+        renderHUD();
+        break;
+      }
+    }
+  });
+
+  function drawStudio(now) {
+    const tier = STUDIO_TIERS[state.tier];
+    const W = canvas.width, H = canvas.height;
+    ctx.clearRect(0, 0, W, H);
+
+    ctx.fillStyle = tier.wall;
+    ctx.fillRect(0, 0, W, 118);
+    ctx.fillStyle = tier.floor;
+    ctx.fillRect(0, 118, W, H - 118);
+
+    ctx.strokeStyle = 'rgba(120, 90, 60, 0.14)';
+    ctx.lineWidth = 1;
+    for (let y = 132; y < H; y += 18) {
+      ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W, y); ctx.stroke();
+    }
+
+    ctx.fillStyle = '#bae6fd';
+    ctx.fillRect(22, 34, 78, 56);
+    ctx.strokeStyle = '#92400e';
+    ctx.lineWidth = 4;
+    ctx.strokeRect(22, 34, 78, 56);
+    ctx.beginPath();
+    ctx.moveTo(61, 34); ctx.lineTo(61, 90);
+    ctx.moveTo(22, 62); ctx.lineTo(100, 62);
+    ctx.stroke();
+
+    ctx.fillStyle = 'rgba(254, 240, 138, 0.16)';
+    ctx.beginPath();
+    ctx.moveTo(22, 90); ctx.lineTo(100, 90); ctx.lineTo(145, 190); ctx.lineTo(40, 190);
+    ctx.closePath();
+    ctx.fill();
+
+    // TROPHY & COLLECTOR SHELF
+    const shelfX = 195, shelfW = 300;
+    ctx.fillStyle = '#92400e';
+    ctx.fillRect(shelfX, 58, shelfW, 7);
+    ctx.fillStyle = '#78350f';
+    ctx.fillRect(shelfX + 10, 65, 8, 8);
+    ctx.fillRect(shelfX + shelfW - 18, 65, 8, 8);
+
+    const trophyCap = Math.min(8, state.trophies.length);
+    for (let i = 0; i < trophyCap; i++) {
+      const tx = shelfX + 20 + i * 34;
+      ctx.fillStyle = '#451a03';
+      ctx.fillRect(tx - 6, 52, 12, 6);
+      ctx.fillStyle = '#facc15';
+      ctx.beginPath();
+      ctx.arc(tx, 42, 8, 0, Math.PI, false);
+      ctx.fill();
+      ctx.fillRect(tx - 8, 36, 16, 7);
+      ctx.fillRect(tx - 2, 48, 4, 5);
+      ctx.fillStyle = '#fef9c3';
+      ctx.fillRect(tx - 5, 38, 3, 5);
+    }
+
+    ctx.fillStyle = '#92400e';
+    ctx.fillRect(shelfX, 96, shelfW, 7);
+    const allEds = [];
+    state.games.forEach(g => (g.editions || []).forEach(e => allEds.push(e)));
+    const edCap = Math.min(10, allEds.length);
+    for (let i = 0; i < edCap; i++) {
+      const ed = allEds[i];
+      const bx = shelfX + 14 + i * 27;
+      ctx.fillStyle = ed.editionColor || '#d97706';
+      ctx.fillRect(bx, 71, 20, 25);
+      ctx.strokeStyle = ed.editionId === 'goty' ? '#fef08a' : '#fffdf9';
+      ctx.lineWidth = 2;
+      ctx.strokeRect(bx + 1, 72, 18, 23);
+      ctx.fillStyle = '#ffffff';
+      ctx.fillRect(bx + 4, 76, 12, 4);
+    }
+
+    if (trophyCap === 0 && edCap === 0) {
+      ctx.fillStyle = 'rgba(120, 113, 108, 0.7)';
+      ctx.font = 'bold 10px sans-serif';
+      ctx.fillText('TROPHY & EDITION SHELF', shelfX + 82, 52);
+    }
+
+    const deskSlots = [
+      { x: 75, y: 152 }, { x: 195, y: 152 }, { x: 315, y: 152 }, { x: 430, y: 152 },
+      { x: 115, y: 194 }, { x: 235, y: 194 }, { x: 355, y: 194 }, { x: 455, y: 194 }
+    ];
+    const maxShow = Math.min(STUDIO_TIERS[state.tier].maxStaff, deskSlots.length);
+    const working = !!(state.activeProject || state.activeContract);
+
+    for (let i = 0; i < maxShow; i++) {
+      const slot = deskSlots[i];
+      const dev = state.staff[i];
+      ctx.fillStyle = '#b48a60';
+      ctx.fillRect(slot.x - 32, slot.y, 64, 18);
+      ctx.fillStyle = '#8c6239';
+      ctx.fillRect(slot.x - 32, slot.y + 18, 64, 5);
+
+      ctx.fillStyle = '#292524';
+      ctx.fillRect(slot.x - 14, slot.y - 16, 28, 17);
+      ctx.fillStyle = dev && working ? (Math.sin(now / 180 + i) > 0 ? '#38bdf8' : '#fbbf24') : '#57534e';
+      ctx.fillRect(slot.x - 11, slot.y - 13, 22, 11);
+
+      if (dev) {
+        const bob = working ? Math.sin(now / 140 + i * 1.7) * 2.2 : 0;
+        ctx.fillStyle = dev.avatar || '#d97706';
+        ctx.beginPath();
+        if (ctx.roundRect) {
+          ctx.roundRect(slot.x - 10, slot.y - 24 + bob, 20, 18, 6);
+        } else {
+          ctx.rect(slot.x - 10, slot.y - 24 + bob, 20, 18);
+        }
+        ctx.fill();
+        ctx.fillStyle = '#fde68a';
+        ctx.beginPath();
+        ctx.arc(slot.x, slot.y - 31 + bob, 8.5, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.fillStyle = '#44403c';
+        ctx.beginPath();
+        ctx.arc(slot.x, slot.y - 33 + bob, 8.5, Math.PI, Math.PI * 2);
+        ctx.fill();
+      }
+    }
+
+    for (let i = bubbles.length - 1; i >= 0; i--) {
+      const b = bubbles[i];
+      b.y += b.vy;
+      b.life--;
+      if (b.life <= 0 || b.y < 16) {
+        bubbles.splice(i, 1);
+        continue;
+      }
+      ctx.save();
+      ctx.globalAlpha = Math.min(1, b.life / 35);
+      ctx.fillStyle = b.bg;
+      ctx.beginPath();
+      ctx.arc(b.x, b.y, b.r, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.strokeStyle = '#ffffff';
+      ctx.lineWidth = 2;
+      ctx.stroke();
+      ctx.fillStyle = b.text;
+      ctx.font = 'bold 11px sans-serif';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText(b.label, b.x, b.y + 0.5);
+      ctx.restore();
+    }
+  }
+
+  function mainLoop(now) {
+    const dt = now - lastFrame;
+    lastFrame = now;
+
+    if (!state.paused) {
+      const stepMs = state.speed === 2 ? 560 : 1200;
+      tickAccum += dt;
+      if (tickAccum >= stepMs) {
+        tickAccum = 0;
+        tickWeek();
+      }
+    }
+
+    drawStudio(now);
+    requestAnimationFrame(mainLoop);
+  }
+
+  /* =========================================================
+     HEADER CONTROLS & INIT
+     ========================================================= */
+  function escapeHtml(str) {
+    return String(str || '').replace(/[&<>"']/g, m => ({
+      '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+    }[m]));
+  }
+
+  document.getElementById('pauseBtn').addEventListener('click', () => {
+    SFX.click();
+    state.paused = !state.paused;
+    renderHUD();
+  });
+
+  document.getElementById('speedBtn').addEventListener('click', () => {
+    SFX.click();
+    state.speed = state.speed === 1 ? 2 : 1;
+    renderHUD();
+  });
+
+  document.getElementById('soundBtn').addEventListener('click', () => {
+    state.soundOn = !state.soundOn;
+    if (state.soundOn) SFX.pop();
+    saveGame();
+    renderHUD();
+  });
+
+  document.getElementById('studioNameBtn').addEventListener('click', renameStudio);
+
+  loadGame();
+  renderAll();
+  requestAnimationFrame(mainLoop);
+})();
+</script>
+
+<!-- OFFLINE PWA SERVICE WORKER REGISTRATION -->
+<script>
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', () => {
+      navigator.serviceWorker.register('./sw.js', { scope: './' })
+        .catch(err => console.warn('SW registration failed:', err));
+    });
+  }
+</script>
+</body>
+</html>
