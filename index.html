@@ -83,7 +83,7 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 8px;
+      gap: 6px;
     }
 
     .studio-brand {
@@ -91,12 +91,18 @@
       align-items: center;
       gap: 6px;
       font-weight: 800;
-      font-size: 0.95rem;
+      font-size: 0.92rem;
       color: var(--ink);
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
+      min-width: 0;
       cursor: pointer;
+    }
+
+    .studio-brand #studioNameText {
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
 
     .studio-badge {
@@ -108,20 +114,22 @@
       border-radius: 6px;
       letter-spacing: 0.4px;
       text-transform: uppercase;
+      flex-shrink: 0;
     }
 
     .hud-controls {
       display: flex;
       align-items: center;
       gap: 4px;
+      flex-shrink: 0;
     }
 
     .date-pill {
       background: var(--bg-warm);
       color: var(--ink);
-      font-size: 0.75rem;
+      font-size: 0.74rem;
       font-weight: 700;
-      padding: 4px 8px;
+      padding: 4px 7px;
       border-radius: 999px;
       border: 1px solid var(--card-border);
     }
@@ -271,7 +279,7 @@
     }
 
     .canvas-tag {
-      background: rgba(255, 253, 249, 0.92);
+      background: rgba(255, 253, 249, 0.94);
       border: 1px solid var(--card-border);
       color: var(--ink);
       font-size: 0.72rem;
@@ -694,7 +702,7 @@
     <div class="hud-row">
       <div class="studio-brand" id="studioNameBtn" title="Tap to rename studio">
         <span class="studio-badge" id="tierBadge">T1</span>
-        <span id="studioNameText">Gaming Tycoon Studio</span>
+        <span id="studioNameText">Gaming Tycoon</span>
       </div>
       <div class="hud-controls">
         <span class="date-pill" id="dateText">Y1 M1 W1</span>
@@ -739,7 +747,7 @@
       <div class="card">
         <div class="card-header">
           <h3 class="card-title">Studio Operations</h3>
-          <span class="pill amber" id="upkeepPill">Upkeep: $1.8K/mo</span>
+          <span class="pill amber" id="upkeepPill">Upkeep: $1.2K/mo</span>
         </div>
         <div class="grid-2" style="margin-bottom:8px;">
           <button class="btn btn-primary" onclick="switchTab('develop')">🎮 New Game</button>
@@ -1097,7 +1105,7 @@
 
   function createDefaultState() {
     return {
-      studioName: 'Gaming Tycoon Studio',
+      studioName: 'Gaming Tycoon',
       tier: 0,
       cash: 60000,
       fans: 120,
@@ -2780,11 +2788,41 @@
   let lastFrame = performance.now();
 
   /* =========================================================
-     LIVING STUDIO CANVAS + TROPHY & COLLECTOR SHELF
+     HD LIVING STUDIO CANVAS + TROPHY & COLLECTOR SHELF
      ========================================================= */
   const canvas = document.getElementById('studioCanvas');
   const ctx = canvas.getContext('2d');
   const bubbles = [];
+  let cw = 360, ch = 220, dpr = 1;
+
+  function syncCanvasSize() {
+    const rect = canvas.getBoundingClientRect();
+    if (!rect.width || !rect.height) return false;
+    const nextDpr = Math.min(window.devicePixelRatio || 1, 3);
+    const nextW = Math.round(rect.width);
+    const nextH = Math.round(rect.height);
+    const targetPW = Math.round(nextW * nextDpr);
+    const targetPH = Math.round(nextH * nextDpr);
+    if (canvas.width !== targetPW || canvas.height !== targetPH) {
+      canvas.width = targetPW;
+      canvas.height = targetPH;
+    }
+    cw = nextW;
+    ch = nextH;
+    dpr = nextDpr;
+    return true;
+  }
+
+  function rRect(x, y, w, h, r) {
+    const rad = Math.min(r, w / 2, h / 2);
+    ctx.beginPath();
+    ctx.moveTo(x + rad, y);
+    ctx.arcTo(x + w, y, x + w, y + h, rad);
+    ctx.arcTo(x + w, y + h, x, y + h, rad);
+    ctx.arcTo(x, y + h, x, y, rad);
+    ctx.arcTo(x, y, x + w, y, rad);
+    ctx.closePath();
+  }
 
   function spawnBubble(type, label) {
     if (bubbles.length >= 10) return;
@@ -2796,10 +2834,10 @@
     };
     const p = palette[type] || palette.design;
     bubbles.push({
-      x: 55 + Math.random() * (canvas.width - 110),
-      y: 135 + Math.random() * 45,
-      vy: -0.25 - Math.random() * 0.25,
-      r: 17,
+      x: 42 + Math.random() * Math.max(40, cw - 84),
+      y: ch * 0.62 + Math.random() * 35,
+      vy: -0.3 - Math.random() * 0.25,
+      r: 15,
       type,
       label,
       bg: p.bg,
@@ -2810,15 +2848,13 @@
 
   canvas.addEventListener('pointerdown', (e) => {
     const rect = canvas.getBoundingClientRect();
-    const scaleX = canvas.width / rect.width;
-    const scaleY = canvas.height / rect.height;
-    const mx = (e.clientX - rect.left) * scaleX;
-    const my = (e.clientY - rect.top) * scaleY;
+    const mx = e.clientX - rect.left;
+    const my = e.clientY - rect.top;
 
     for (let i = bubbles.length - 1; i >= 0; i--) {
       const b = bubbles[i];
       const dx = mx - b.x, dy = my - b.y;
-      if (dx * dx + dy * dy <= (b.r + 12) * (b.r + 12)) {
+      if (dx * dx + dy * dy <= (b.r + 14) * (b.r + 14)) {
         bubbles.splice(i, 1);
         if (b.type === 'bug' && state.activeProject) {
           state.activeProject.bugs = Math.max(0, state.activeProject.bugs - 1);
@@ -2840,124 +2876,296 @@
   });
 
   function drawStudio(now) {
+    if (!syncCanvasSize()) return;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
     const tier = STUDIO_TIERS[state.tier];
-    const W = canvas.width, H = canvas.height;
+    const W = cw, H = ch;
+    const splitY = Math.round(H * 0.55);
     ctx.clearRect(0, 0, W, H);
 
-    ctx.fillStyle = tier.wall;
-    ctx.fillRect(0, 0, W, 118);
-    ctx.fillStyle = tier.floor;
-    ctx.fillRect(0, 118, W, H - 118);
+    // 1. WALL GRADIENT & BASEBOARD TRIM
+    const wallGrad = ctx.createLinearGradient(0, 0, 0, splitY);
+    wallGrad.addColorStop(0, tier.wall);
+    wallGrad.addColorStop(1, '#e6d7c3');
+    ctx.fillStyle = wallGrad;
+    ctx.fillRect(0, 0, W, splitY);
 
-    ctx.strokeStyle = 'rgba(120, 90, 60, 0.14)';
+    ctx.fillStyle = 'rgba(120, 90, 60, 0.045)';
+    for (let x = 0; x < W; x += 26) ctx.fillRect(x, 0, 12, splitY);
+
+    ctx.fillStyle = '#c4a886';
+    ctx.fillRect(0, splitY - 6, W, 6);
+    ctx.fillStyle = 'rgba(0,0,0,0.08)';
+    ctx.fillRect(0, splitY, W, 3);
+
+    // 2. WARM HARDWOOD FLOOR & RUG
+    const floorGrad = ctx.createLinearGradient(0, splitY, 0, H);
+    floorGrad.addColorStop(0, tier.floor);
+    floorGrad.addColorStop(1, '#bfa584');
+    ctx.fillStyle = floorGrad;
+    ctx.fillRect(0, splitY, W, H - splitY);
+
+    ctx.strokeStyle = 'rgba(92, 62, 34, 0.14)';
     ctx.lineWidth = 1;
-    for (let y = 132; y < H; y += 18) {
+    for (let y = splitY + 14; y < H; y += 16) {
       ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W, y); ctx.stroke();
     }
 
-    ctx.fillStyle = '#bae6fd';
-    ctx.fillRect(22, 34, 78, 56);
-    ctx.strokeStyle = '#92400e';
-    ctx.lineWidth = 4;
-    ctx.strokeRect(22, 34, 78, 56);
-    ctx.beginPath();
-    ctx.moveTo(61, 34); ctx.lineTo(61, 90);
-    ctx.moveTo(22, 62); ctx.lineTo(100, 62);
+    const rugW = Math.min(W * 0.72, 290);
+    const rugX = (W - rugW) / 2;
+    rRect(rugX, splitY + 18, rugW, H - splitY - 28, 10);
+    ctx.fillStyle = 'rgba(217, 119, 6, 0.14)';
+    ctx.fill();
+    ctx.strokeStyle = 'rgba(180, 83, 9, 0.25)';
+    ctx.lineWidth = 1.5;
     ctx.stroke();
 
-    ctx.fillStyle = 'rgba(254, 240, 138, 0.16)';
+    // 3. DAYLIGHT WINDOW WITH SKY, CLOUDS & SUNBEAM
+    const winX = 16, winY = 34, winW = 68, winH = 54;
+    ctx.fillStyle = 'rgba(0,0,0,0.12)';
+    rRect(winX + 2, winY + 3, winW, winH, 4);
+    ctx.fill();
+
+    const skyGrad = ctx.createLinearGradient(0, winY, 0, winY + winH);
+    skyGrad.addColorStop(0, '#7dd3fc');
+    skyGrad.addColorStop(1, '#e0f2fe');
+    ctx.fillStyle = skyGrad;
+    ctx.fillRect(winX, winY, winW, winH);
+
+    const cloudX = winX + 12 + ((now / 120) % (winW - 24));
+    ctx.fillStyle = 'rgba(255,255,255,0.85)';
     ctx.beginPath();
-    ctx.moveTo(22, 90); ctx.lineTo(100, 90); ctx.lineTo(145, 190); ctx.lineTo(40, 190);
+    ctx.arc(cloudX, winY + 18, 6, 0, Math.PI * 2);
+    ctx.arc(cloudX + 7, winY + 17, 7, 0, Math.PI * 2);
+    ctx.arc(cloudX + 14, winY + 19, 5, 0, Math.PI * 2);
+    ctx.fill();
+
+    ctx.strokeStyle = '#78350f';
+    ctx.lineWidth = 3.5;
+    ctx.strokeRect(winX, winY, winW, winH);
+    ctx.lineWidth = 2.5;
+    ctx.beginPath();
+    ctx.moveTo(winX + winW / 2, winY); ctx.lineTo(winX + winW / 2, winY + winH);
+    ctx.moveTo(winX, winY + winH / 2); ctx.lineTo(winX + winW, winY + winH / 2);
+    ctx.stroke();
+
+    ctx.fillStyle = '#92400e';
+    rRect(winX - 4, winY + winH - 1, winW + 8, 6, 2);
+    ctx.fill();
+
+    const beamGrad = ctx.createLinearGradient(winX, winY + winH, winX + 60, H);
+    beamGrad.addColorStop(0, 'rgba(254, 240, 138, 0.24)');
+    beamGrad.addColorStop(1, 'rgba(254, 240, 138, 0.0)');
+    ctx.fillStyle = beamGrad;
+    ctx.beginPath();
+    ctx.moveTo(winX, winY + winH + 4);
+    ctx.lineTo(winX + winW, winY + winH + 4);
+    ctx.lineTo(winX + winW + 52, H);
+    ctx.lineTo(winX + 10, H);
     ctx.closePath();
     ctx.fill();
 
-    // TROPHY & COLLECTOR SHELF
-    const shelfX = 195, shelfW = 300;
-    ctx.fillStyle = '#92400e';
-    ctx.fillRect(shelfX, 58, shelfW, 7);
-    ctx.fillStyle = '#78350f';
-    ctx.fillRect(shelfX + 10, 65, 8, 8);
-    ctx.fillRect(shelfX + shelfW - 18, 65, 8, 8);
+    // 4. POTTED STUDIO PLANT
+    const plX = 24, plY = splitY + 8;
+    ctx.fillStyle = 'rgba(0,0,0,0.12)';
+    ctx.beginPath(); ctx.ellipse(plX, plY + 10, 12, 4, 0, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = '#b45309';
+    ctx.beginPath();
+    ctx.moveTo(plX - 9, plY - 4); ctx.lineTo(plX + 9, plY - 4);
+    ctx.lineTo(plX + 7, plY + 10); ctx.lineTo(plX - 7, plY + 10);
+    ctx.closePath(); ctx.fill();
+    ctx.fillStyle = '#15803d';
+    ctx.beginPath(); ctx.ellipse(plX - 6, plY - 11, 5, 9, -0.45, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = '#16a34a';
+    ctx.beginPath(); ctx.ellipse(plX + 6, plY - 12, 5, 9, 0.45, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = '#22c55e';
+    ctx.beginPath(); ctx.ellipse(plX, plY - 15, 4.5, 10, 0, 0, Math.PI * 2); ctx.fill();
 
-    const trophyCap = Math.min(8, state.trophies.length);
-    for (let i = 0; i < trophyCap; i++) {
-      const tx = shelfX + 20 + i * 34;
-      ctx.fillStyle = '#451a03';
-      ctx.fillRect(tx - 6, 52, 12, 6);
-      ctx.fillStyle = '#facc15';
-      ctx.beginPath();
-      ctx.arc(tx, 42, 8, 0, Math.PI, false);
+    // 5. TROPHY & COLLECTOR EDITION SHELVES
+    const shelfX = Math.max(106, Math.round(W * 0.34));
+    const shelfW = W - shelfX - 16;
+
+    function drawWoodShelf(y) {
+      ctx.fillStyle = 'rgba(0,0,0,0.12)';
+      rRect(shelfX + 2, y + 3, shelfW, 6, 2);
       ctx.fill();
-      ctx.fillRect(tx - 8, 36, 16, 7);
-      ctx.fillRect(tx - 2, 48, 4, 5);
-      ctx.fillStyle = '#fef9c3';
-      ctx.fillRect(tx - 5, 38, 3, 5);
+      const sg = ctx.createLinearGradient(0, y, 0, y + 7);
+      sg.addColorStop(0, '#b45309');
+      sg.addColorStop(1, '#78350f');
+      ctx.fillStyle = sg;
+      rRect(shelfX, y, shelfW, 7, 2);
+      ctx.fill();
+      ctx.fillStyle = '#57280a';
+      ctx.fillRect(shelfX + 10, y + 7, 6, 7);
+      ctx.fillRect(shelfX + shelfW - 16, y + 7, 6, 7);
     }
 
-    ctx.fillStyle = '#92400e';
-    ctx.fillRect(shelfX, 96, shelfW, 7);
+    drawWoodShelf(56);
+    drawWoodShelf(96);
+
+    // Metallic Gold Trophies on Top Shelf
+    const trophyStep = 28;
+    const trophyCap = Math.min(Math.floor((shelfW - 14) / trophyStep), state.trophies.length);
+    for (let i = 0; i < trophyCap; i++) {
+      const tx = shelfX + 18 + i * trophyStep;
+      ctx.fillStyle = '#451a03';
+      rRect(tx - 6, 51, 12, 5, 1); ctx.fill();
+      ctx.strokeStyle = '#eab308';
+      ctx.lineWidth = 1.8;
+      ctx.beginPath();
+      ctx.arc(tx - 7, 41, 3.5, Math.PI * 0.5, Math.PI * 1.5);
+      ctx.stroke();
+      ctx.beginPath();
+      ctx.arc(tx + 7, 41, 3.5, Math.PI * 1.5, Math.PI * 0.5);
+      ctx.stroke();
+      const cg = ctx.createLinearGradient(tx - 7, 0, tx + 7, 0);
+      cg.addColorStop(0, '#ca8a04');
+      cg.addColorStop(0.45, '#fef08a');
+      cg.addColorStop(1, '#a16207');
+      ctx.fillStyle = cg;
+      ctx.beginPath();
+      ctx.moveTo(tx - 7, 36); ctx.lineTo(tx + 7, 36);
+      ctx.quadraticCurveTo(tx + 6, 46, tx, 47);
+      ctx.quadraticCurveTo(tx - 6, 46, tx - 7, 36);
+      ctx.fill();
+      ctx.fillRect(tx - 2, 46, 4, 5);
+    }
+
+    // Framed Edition Collector Boxes on Lower Shelf
     const allEds = [];
     state.games.forEach(g => (g.editions || []).forEach(e => allEds.push(e)));
-    const edCap = Math.min(10, allEds.length);
+    const boxStep = 24;
+    const edCap = Math.min(Math.floor((shelfW - 12) / boxStep), allEds.length);
     for (let i = 0; i < edCap; i++) {
       const ed = allEds[i];
-      const bx = shelfX + 14 + i * 27;
+      const bx = shelfX + 10 + i * boxStep;
+      ctx.fillStyle = 'rgba(0,0,0,0.15)';
+      rRect(bx + 2, 73, 18, 23, 2); ctx.fill();
       ctx.fillStyle = ed.editionColor || '#d97706';
-      ctx.fillRect(bx, 71, 20, 25);
-      ctx.strokeStyle = ed.editionId === 'goty' ? '#fef08a' : '#fffdf9';
-      ctx.lineWidth = 2;
-      ctx.strokeRect(bx + 1, 72, 18, 23);
-      ctx.fillStyle = '#ffffff';
-      ctx.fillRect(bx + 4, 76, 12, 4);
+      rRect(bx, 71, 18, 25, 2); ctx.fill();
+      ctx.strokeStyle = ed.editionId === 'goty' ? '#fef08a' : 'rgba(255,255,255,0.85)';
+      ctx.lineWidth = 1.5;
+      ctx.stroke();
+      ctx.fillStyle = 'rgba(255,255,255,0.9)';
+      ctx.fillRect(bx + 3, 75, 12, 4);
+      ctx.fillStyle = 'rgba(255,255,255,0.45)';
+      ctx.fillRect(bx + 3, 82, 9, 2);
+      ctx.fillRect(bx + 3, 86, 12, 2);
     }
 
     if (trophyCap === 0 && edCap === 0) {
-      ctx.fillStyle = 'rgba(120, 113, 108, 0.7)';
-      ctx.font = 'bold 10px sans-serif';
-      ctx.fillText('TROPHY & EDITION SHELF', shelfX + 82, 52);
+      ctx.fillStyle = 'rgba(120, 113, 108, 0.72)';
+      ctx.font = '700 9.5px -apple-system, BlinkMacSystemFont, sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText('TROPHY & EDITION SHELF', shelfX + shelfW / 2, 48);
+      ctx.textAlign = 'left';
     }
 
-    const deskSlots = [
-      { x: 75, y: 152 }, { x: 195, y: 152 }, { x: 315, y: 152 }, { x: 430, y: 152 },
-      { x: 115, y: 194 }, { x: 235, y: 194 }, { x: 355, y: 194 }, { x: 455, y: 194 }
-    ];
-    const maxShow = Math.min(STUDIO_TIERS[state.tier].maxStaff, deskSlots.length);
-    const working = !!(state.activeProject || state.activeContract);
+    // 6. RESPONSIVE WORKSTATIONS & DEVELOPERS
+    const maxShow = STUDIO_TIERS[state.tier].maxStaff;
+    const row1Count = Math.min(4, maxShow);
+    const row2Count = Math.max(0, maxShow - 4);
+    const deskSlots = [];
+    const padX = Math.max(54, W * 0.16);
 
-    for (let i = 0; i < maxShow; i++) {
-      const slot = deskSlots[i];
-      const dev = state.staff[i];
-      ctx.fillStyle = '#b48a60';
-      ctx.fillRect(slot.x - 32, slot.y, 64, 18);
-      ctx.fillStyle = '#8c6239';
-      ctx.fillRect(slot.x - 32, slot.y + 18, 64, 5);
-
-      ctx.fillStyle = '#292524';
-      ctx.fillRect(slot.x - 14, slot.y - 16, 28, 17);
-      ctx.fillStyle = dev && working ? (Math.sin(now / 180 + i) > 0 ? '#38bdf8' : '#fbbf24') : '#57534e';
-      ctx.fillRect(slot.x - 11, slot.y - 13, 22, 11);
-
-      if (dev) {
-        const bob = working ? Math.sin(now / 140 + i * 1.7) * 2.2 : 0;
-        ctx.fillStyle = dev.avatar || '#d97706';
-        ctx.beginPath();
-        if (ctx.roundRect) {
-          ctx.roundRect(slot.x - 10, slot.y - 24 + bob, 20, 18, 6);
-        } else {
-          ctx.rect(slot.x - 10, slot.y - 24 + bob, 20, 18);
-        }
-        ctx.fill();
-        ctx.fillStyle = '#fde68a';
-        ctx.beginPath();
-        ctx.arc(slot.x, slot.y - 31 + bob, 8.5, 0, Math.PI * 2);
-        ctx.fill();
-        ctx.fillStyle = '#44403c';
-        ctx.beginPath();
-        ctx.arc(slot.x, slot.y - 33 + bob, 8.5, Math.PI, Math.PI * 2);
-        ctx.fill();
+    function addRow(count, y) {
+      if (count <= 0) return;
+      for (let i = 0; i < count; i++) {
+        const t = count === 1 ? 0.5 : i / (count - 1);
+        const x = count === 2
+          ? (i === 0 ? W * 0.30 : W * 0.70)
+          : padX + t * (W - padX * 2);
+        deskSlots.push({ x, y });
       }
     }
 
+    addRow(row1Count, row2Count > 0 ? Math.round(H * 0.67) : Math.round(H * 0.76));
+    addRow(row2Count, Math.round(H * 0.89));
+
+    const working = !!(state.activeProject || state.activeContract);
+
+    for (let i = 0; i < deskSlots.length; i++) {
+      const slot = deskSlots[i];
+      const dev = state.staff[i];
+      const dx = slot.x, dy = slot.y;
+
+      // Desk floor shadow
+      ctx.fillStyle = 'rgba(41, 37, 36, 0.16)';
+      rRect(dx - 32, dy + 14, 64, 9, 4);
+      ctx.fill();
+
+      // Ergonomic chair behind desk
+      ctx.fillStyle = '#44403c';
+      rRect(dx - 11, dy - 26, 22, 18, 5);
+      ctx.fill();
+
+      // Animated Developer
+      if (dev) {
+        const bob = working ? Math.sin(now / 130 + i * 1.7) * 1.8 : 0;
+        ctx.fillStyle = dev.avatar || '#d97706';
+        rRect(dx - 10, dy - 22 + bob, 20, 19, 6);
+        ctx.fill();
+        ctx.fillStyle = '#fcd39d';
+        ctx.beginPath();
+        ctx.arc(dx, dy - 29 + bob, 8.2, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.fillStyle = '#292524';
+        ctx.beginPath();
+        ctx.arc(dx, dy - 31 + bob, 8.4, Math.PI * 0.95, Math.PI * 2.05);
+        ctx.fill();
+        ctx.strokeStyle = '#1c1917';
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.arc(dx, dy - 30 + bob, 9.2, Math.PI * 1.05, Math.PI * 1.95);
+        ctx.stroke();
+        ctx.fillStyle = '#ef4444';
+        rRect(dx - 10.5, dy - 31 + bob, 3, 6, 1.5); ctx.fill();
+        rRect(dx + 7.5, dy - 31 + bob, 3, 6, 1.5); ctx.fill();
+      }
+
+      // Wood desk surface + front bevel
+      const deskGrad = ctx.createLinearGradient(0, dy - 2, 0, dy + 15);
+      deskGrad.addColorStop(0, '#c6996c');
+      deskGrad.addColorStop(1, '#a6784c');
+      ctx.fillStyle = deskGrad;
+      rRect(dx - 31, dy - 2, 62, 16, 3);
+      ctx.fill();
+      ctx.fillStyle = '#7c5531';
+      ctx.fillRect(dx - 29, dy + 13, 58, 4);
+
+      // Keyboard & coffee mug
+      ctx.fillStyle = '#e7e5e4';
+      rRect(dx - 11, dy + 2, 18, 4.5, 1.5); ctx.fill();
+      ctx.fillStyle = '#fffdf9';
+      rRect(dx + 17, dy - 1, 6, 6, 1.5); ctx.fill();
+
+      // Monitor stand & bezel
+      ctx.fillStyle = '#44403c';
+      ctx.fillRect(dx - 3, dy - 5, 6, 6);
+      ctx.fillStyle = '#1c1917';
+      rRect(dx - 15, dy - 21, 30, 18, 3);
+      ctx.fill();
+
+      // Monitor screen glow
+      if (dev && working) {
+        const sg = ctx.createLinearGradient(dx - 12, dy - 18, dx + 12, dy - 6);
+        sg.addColorStop(0, '#0ea5e9');
+        sg.addColorStop(1, '#38bdf8');
+        ctx.fillStyle = sg;
+        ctx.fillRect(dx - 12, dy - 18, 24, 12);
+        const shift = Math.floor(now / 260 + i) % 3;
+        ctx.fillStyle = '#fef08a';
+        ctx.fillRect(dx - 10, dy - 16 + shift * 3, 12, 1.8);
+        ctx.fillStyle = '#ffffff';
+        ctx.fillRect(dx - 10, dy - 13, 17, 1.5);
+      } else {
+        ctx.fillStyle = '#3f3f46';
+        ctx.fillRect(dx - 12, dy - 18, 24, 12);
+      }
+    }
+
+    // 7. CRISP FLOATING BUBBLES
     for (let i = bubbles.length - 1; i >= 0; i--) {
       const b = bubbles[i];
       b.y += b.vy;
@@ -2968,15 +3176,19 @@
       }
       ctx.save();
       ctx.globalAlpha = Math.min(1, b.life / 35);
+      ctx.shadowColor = 'rgba(0, 0, 0, 0.2)';
+      ctx.shadowBlur = 5;
+      ctx.shadowOffsetY = 2;
       ctx.fillStyle = b.bg;
       ctx.beginPath();
       ctx.arc(b.x, b.y, b.r, 0, Math.PI * 2);
       ctx.fill();
+      ctx.shadowColor = 'transparent';
       ctx.strokeStyle = '#ffffff';
       ctx.lineWidth = 2;
       ctx.stroke();
       ctx.fillStyle = b.text;
-      ctx.font = 'bold 11px sans-serif';
+      ctx.font = '800 10.5px -apple-system, BlinkMacSystemFont, sans-serif';
       ctx.textAlign = 'center';
       ctx.textBaseline = 'middle';
       ctx.fillText(b.label, b.x, b.y + 0.5);
