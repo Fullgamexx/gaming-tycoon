@@ -37,6 +37,8 @@
       --red-light: #fee2e2;
       --purple: #7c3aed;
       --purple-light: #ede9fe;
+      --teal: #0d9488;
+      --teal-light: #ccfbf1;
       --shadow: 0 4px 14px rgba(41, 37, 36, 0.07);
       --radius: 16px;
     }
@@ -91,7 +93,7 @@
       align-items: center;
       gap: 6px;
       font-weight: 800;
-      font-size: 0.92rem;
+      font-size: 0.9rem;
       color: var(--ink);
       white-space: nowrap;
       overflow: hidden;
@@ -108,7 +110,7 @@
     .studio-badge {
       background: var(--amber);
       color: #ffffff;
-      font-size: 0.65rem;
+      font-size: 0.64rem;
       font-weight: 800;
       padding: 2px 6px;
       border-radius: 6px;
@@ -127,11 +129,12 @@
     .date-pill {
       background: var(--bg-warm);
       color: var(--ink);
-      font-size: 0.74rem;
-      font-weight: 700;
+      font-size: 0.72rem;
+      font-weight: 800;
       padding: 4px 7px;
       border-radius: 999px;
       border: 1px solid var(--card-border);
+      font-variant-numeric: tabular-nums;
     }
 
     .icon-btn {
@@ -139,8 +142,8 @@
       border: 1px solid var(--card-border);
       color: var(--ink);
       border-radius: 8px;
-      padding: 4px 8px;
-      font-size: 0.78rem;
+      padding: 4px 7px;
+      font-size: 0.76rem;
       font-weight: 700;
       cursor: pointer;
     }
@@ -153,7 +156,7 @@
 
     .stats-bar {
       display: grid;
-      grid-template-columns: 1.2fr 1fr 0.85fr;
+      grid-template-columns: 1.25fr 1fr 0.85fr;
       gap: 6px;
       margin-top: 7px;
     }
@@ -172,7 +175,7 @@
     .stat-label {
       color: var(--ink-muted);
       font-weight: 600;
-      font-size: 0.68rem;
+      font-size: 0.66rem;
       text-transform: uppercase;
     }
 
@@ -191,7 +194,7 @@
       flex: 1;
       overflow-y: auto;
       -webkit-overflow-scrolling: touch;
-      padding: 12px 12px 24px;
+      padding: 12px 12px 26px;
     }
 
     .tab-pane { display: none; }
@@ -200,6 +203,36 @@
     @keyframes fadeIn {
       from { opacity: 0; transform: translateY(4px); }
       to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* SEGMENTED SUB-TABS */
+    .sub-tabs {
+      display: flex;
+      background: var(--bg-warm);
+      border: 1px solid var(--card-border);
+      border-radius: 12px;
+      padding: 3px;
+      gap: 4px;
+      margin-bottom: 12px;
+    }
+
+    .sub-tab-btn {
+      flex: 1;
+      border: none;
+      background: transparent;
+      color: var(--ink-soft);
+      font-weight: 800;
+      font-size: 0.78rem;
+      padding: 8px 6px;
+      border-radius: 9px;
+      cursor: pointer;
+      font-family: inherit;
+    }
+
+    .sub-tab-btn.active {
+      background: var(--card);
+      color: var(--amber-dark);
+      box-shadow: 0 2px 6px rgba(0,0,0,0.08);
     }
 
     /* CARDS & TYPOGRAPHY */
@@ -231,7 +264,7 @@
       display: inline-flex;
       align-items: center;
       gap: 4px;
-      font-size: 0.7rem;
+      font-size: 0.69rem;
       font-weight: 700;
       padding: 3px 8px;
       border-radius: 999px;
@@ -244,6 +277,7 @@
     .pill.green { background: var(--green-light); color: #166534; }
     .pill.blue { background: var(--blue-light); color: #1e40af; }
     .pill.purple { background: var(--purple-light); color: #5b21b6; }
+    .pill.teal { background: var(--teal-light); color: #115e59; }
     .pill.red { background: var(--red-light); color: #991b1b; }
 
     .muted { color: var(--ink-muted); font-size: 0.8rem; }
@@ -264,7 +298,7 @@
     #studioCanvas {
       display: block;
       width: 100%;
-      height: 220px;
+      height: 224px;
       cursor: pointer;
     }
 
@@ -282,9 +316,9 @@
       background: rgba(255, 253, 249, 0.94);
       border: 1px solid var(--card-border);
       color: var(--ink);
-      font-size: 0.72rem;
+      font-size: 0.7rem;
       font-weight: 800;
-      padding: 4px 9px;
+      padding: 4px 8px;
       border-radius: 999px;
       box-shadow: 0 2px 6px rgba(0,0,0,0.08);
     }
@@ -299,7 +333,7 @@
       border-radius: 12px;
       padding: 10px 14px;
       font-weight: 800;
-      font-size: 0.86rem;
+      font-size: 0.85rem;
       cursor: pointer;
       transition: transform 0.08s ease, opacity 0.15s ease;
       font-family: inherit;
@@ -308,7 +342,7 @@
     .btn:active { transform: scale(0.97); }
     .btn:disabled { opacity: 0.45; cursor: not-allowed; }
     .btn-block { width: 100%; }
-    .btn-sm { padding: 6px 10px; font-size: 0.76rem; border-radius: 9px; }
+    .btn-sm { padding: 6px 10px; font-size: 0.75rem; border-radius: 9px; }
 
     .btn-primary {
       background: linear-gradient(180deg, #f59e0b 0%, #d97706 100%);
@@ -340,6 +374,12 @@
       box-shadow: 0 3px 0 #1d4ed8;
     }
 
+    .btn-teal {
+      background: linear-gradient(180deg, #14b8a6 0%, #0d9488 100%);
+      color: #ffffff;
+      box-shadow: 0 3px 0 #0f766e;
+    }
+
     .btn-danger {
       background: var(--red-light);
       color: #991b1b;
@@ -365,6 +405,7 @@
 
     .progress-fill.green { background: linear-gradient(90deg, #22c55e, #16a34a); }
     .progress-fill.purple { background: linear-gradient(90deg, #a855f7, #7c3aed); }
+    .progress-fill.teal { background: linear-gradient(90deg, #2dd4bf, #0d9488); }
 
     /* GRID HELPERS */
     .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
@@ -375,7 +416,7 @@
     .field { margin-bottom: 12px; }
     .field label {
       display: block;
-      font-size: 0.76rem;
+      font-size: 0.74rem;
       font-weight: 800;
       text-transform: uppercase;
       letter-spacing: 0.4px;
@@ -385,12 +426,12 @@
 
     input[type="text"], select {
       width: 100%;
-      padding: 10px 12px;
+      padding: 9px 12px;
       border-radius: 11px;
       border: 1.5px solid var(--card-border);
       background: #ffffff;
       color: var(--ink);
-      font-size: 0.92rem;
+      font-size: 0.9rem;
       font-weight: 600;
       font-family: inherit;
     }
@@ -412,7 +453,7 @@
       border: 1.5px solid var(--card-border);
       background: var(--card);
       color: var(--ink);
-      font-size: 0.78rem;
+      font-size: 0.76rem;
       font-weight: 700;
       cursor: pointer;
       display: inline-flex;
@@ -426,8 +467,19 @@
       color: var(--amber-dark);
     }
 
+    .choice-chip.own-console {
+      border-color: #eab308;
+      background: #fefce8;
+    }
+
+    .choice-chip.own-console.selected {
+      background: #fef08a;
+      border-color: #ca8a04;
+      color: #713f12;
+    }
+
     .choice-chip.locked {
-      opacity: 0.55;
+      opacity: 0.52;
       background: var(--bg-warm);
     }
 
@@ -445,7 +497,7 @@
       justify-content: space-between;
       align-items: center;
       margin-bottom: 6px;
-      font-size: 0.85rem;
+      font-size: 0.84rem;
       font-weight: 800;
     }
 
@@ -470,7 +522,7 @@
       cursor: pointer;
     }
 
-    /* LIBRARY & EDITION TREE */
+    /* LIBRARY, EDITIONS, CONSOLES & PUBLISHERS */
     .game-tree {
       background: var(--card);
       border: 1px solid var(--card-border);
@@ -515,8 +567,33 @@
     }
 
     .edition-option.locked-ed {
-      opacity: 0.62;
+      opacity: 0.6;
       background: var(--bg);
+    }
+
+    .color-dot {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      border: 2.5px solid transparent;
+      cursor: pointer;
+      display: inline-block;
+    }
+
+    .color-dot.selected {
+      border-color: #1c1917;
+      transform: scale(1.12);
+    }
+
+    .console-preview-box {
+      border-radius: 14px;
+      padding: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      color: #ffffff;
+      margin-bottom: 12px;
+      box-shadow: inset 0 2px 10px rgba(255,255,255,0.2), 0 4px 12px rgba(0,0,0,0.12);
     }
 
     /* BOTTOM NAVIGATION */
@@ -542,13 +619,13 @@
       padding: 6px 2px;
       border-radius: 11px;
       color: var(--ink-muted);
-      font-size: 0.68rem;
+      font-size: 0.67rem;
       font-weight: 700;
       cursor: pointer;
       font-family: inherit;
     }
 
-    .nav-btn .nav-ico { font-size: 1.2rem; line-height: 1; }
+    .nav-btn .nav-ico { font-size: 1.18rem; line-height: 1; }
     .nav-btn.active {
       color: var(--amber-dark);
       background: var(--amber-light);
@@ -669,7 +746,7 @@
 
     .sparkline {
       width: 100%;
-      height: 46px;
+      height: 44px;
       background: var(--bg);
       border-radius: 10px;
       border: 1px solid var(--card-border);
@@ -693,6 +770,17 @@
       font-weight: 700;
       margin-bottom: 10px;
     }
+
+    .info-banner {
+      background: #eff6ff;
+      border: 1.5px solid #93c5fd;
+      color: #1e40af;
+      border-radius: 11px;
+      padding: 8px 10px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
   </style>
 </head>
 <body>
@@ -705,7 +793,7 @@
         <span id="studioNameText">Gaming Tycoon</span>
       </div>
       <div class="hud-controls">
-        <span class="date-pill" id="dateText">Y1 M1 W1</span>
+        <span class="date-pill" id="dateText">Jan 1980 W1</span>
         <button class="icon-btn" id="pauseBtn" title="Pause / Resume">⏸</button>
         <button class="icon-btn active" id="speedBtn" title="Game Speed">1x</button>
         <button class="icon-btn" id="soundBtn" title="Sound On/Off">🔊</button>
@@ -714,15 +802,15 @@
     <div class="stats-bar">
       <div class="stat-chip">
         <span class="stat-label">Cash</span>
-        <span class="stat-val cash" id="cashText">$60.0K</span>
+        <span class="stat-val cash" id="cashText">$65.0K</span>
       </div>
       <div class="stat-chip">
         <span class="stat-label">Fans</span>
-        <span class="stat-val fans" id="fansText">120</span>
+        <span class="stat-val fans" id="fansText">150</span>
       </div>
       <div class="stat-chip">
         <span class="stat-label">RP</span>
-        <span class="stat-val rp" id="rpText">25</span>
+        <span class="stat-val rp" id="rpText">30</span>
       </div>
     </div>
   </header>
@@ -734,10 +822,10 @@
     <!-- TAB 1: STUDIO -->
     <section id="tab-studio" class="tab-pane active">
       <div class="canvas-wrap">
-        <canvas id="studioCanvas" width="520" height="220"></canvas>
+        <canvas id="studioCanvas" width="520" height="224"></canvas>
         <div class="canvas-overlay-top">
-          <span class="canvas-tag" id="canvasTierLabel">🏠 Garage Studio</span>
-          <span class="canvas-tag" id="canvasTrophyCount">🏆 0 • 📦 0</span>
+          <span class="canvas-tag" id="canvasTierLabel">🏠 Garage Studio • 8-Bit Era</span>
+          <span class="canvas-tag" id="canvasTrophyCount">🏆 0 • 🕹️ 0</span>
         </div>
       </div>
 
@@ -747,11 +835,15 @@
       <div class="card">
         <div class="card-header">
           <h3 class="card-title">Studio Operations</h3>
-          <span class="pill amber" id="upkeepPill">Upkeep: $1.2K/mo</span>
+          <span class="pill amber" id="upkeepPill">Net: -$1.2K/mo</span>
         </div>
         <div class="grid-2" style="margin-bottom:8px;">
-          <button class="btn btn-primary" onclick="switchTab('develop')">🎮 New Game</button>
-          <button class="btn btn-secondary" onclick="openUpgradeModal()">🏢 Upgrade Studio</button>
+          <button class="btn btn-primary" onclick="openDevelopSub('game')">🎮 New Game</button>
+          <button class="btn btn-teal" onclick="openDevelopSub('console')">🕹️ Build Console</button>
+        </div>
+        <div class="grid-2" style="margin-bottom:8px;">
+          <button class="btn btn-secondary btn-sm" onclick="openEmpireSub('upgrades')">🔧 Office &amp; Upgrades</button>
+          <button class="btn btn-secondary btn-sm" onclick="openEmpireSub('publishers')">🏢 Buy Publishers</button>
         </div>
         <div class="grid-3">
           <button class="btn btn-secondary btn-sm" onclick="openContractsModal()">📋 Contracts</button>
@@ -762,30 +854,44 @@
 
       <div class="card">
         <div class="card-header">
-          <h3 class="card-title">Studio Snapshot</h3>
+          <h3 class="card-title">Empire Snapshot</h3>
           <span class="pill" id="bestScorePill">Best: --</span>
         </div>
         <div class="grid-3 small">
-          <div><div class="muted">Games</div><strong id="snapGames">0</strong></div>
-          <div><div class="muted">Editions</div><strong id="snapEditions">0</strong></div>
-          <div><div class="muted">Total Units</div><strong id="snapUnits">0</strong></div>
+          <div><div class="muted">Games / Eds</div><strong id="snapGames">0 / 0</strong></div>
+          <div><div class="muted">Consoles / IPs</div><strong id="snapHardware">0 / 0</strong></div>
+          <div><div class="muted">Units Sold</div><strong id="snapUnits">0</strong></div>
         </div>
       </div>
     </section>
 
-    <!-- TAB 2: DEVELOP -->
+    <!-- TAB 2: DEVELOP (GAMES + CONSOLES) -->
     <section id="tab-develop" class="tab-pane">
+      <div class="sub-tabs">
+        <button class="sub-tab-btn active" id="subDevGame" onclick="setDevelopSub('game')">🎮 Make Game</button>
+        <button class="sub-tab-btn" id="subDevConsole" onclick="setDevelopSub('console')">🕹️ Build Console</button>
+      </div>
       <div id="developContent"></div>
     </section>
 
-    <!-- TAB 3: LIBRARY -->
+    <!-- TAB 3: LIBRARY (GAMES + CONSOLES + IPS) -->
     <section id="tab-library" class="tab-pane">
+      <div class="sub-tabs">
+        <button class="sub-tab-btn active" id="subLibGames" onclick="setLibrarySub('games')">📚 Games</button>
+        <button class="sub-tab-btn" id="subLibConsoles" onclick="setLibrarySub('consoles')">🕹️ Consoles</button>
+        <button class="sub-tab-btn" id="subLibIPs" onclick="setLibrarySub('ips')">💎 Owned IPs</button>
+      </div>
       <div id="libraryContent"></div>
     </section>
 
-    <!-- TAB 4: TEAM -->
-    <section id="tab-team" class="tab-pane">
-      <div id="teamContent"></div>
+    <!-- TAB 4: EMPIRE (UPGRADES + PUBLISHERS + TEAM) -->
+    <section id="tab-empire" class="tab-pane">
+      <div class="sub-tabs">
+        <button class="sub-tab-btn active" id="subEmpUpgrades" onclick="setEmpireSub('upgrades')">🔧 Upgrades</button>
+        <button class="sub-tab-btn" id="subEmpPublishers" onclick="setEmpireSub('publishers')">🏢 Publishers</button>
+        <button class="sub-tab-btn" id="subEmpTeam" onclick="setEmpireSub('team')">👥 Team</button>
+      </div>
+      <div id="empireContent"></div>
     </section>
 
     <!-- TAB 5: EXPO -->
@@ -806,8 +912,8 @@
       <span class="nav-ico">📚</span><span>Library</span>
       <span class="pulse-dot" id="libraryDot" style="display:none;"></span>
     </button>
-    <button class="nav-btn" data-tab="team" onclick="switchTab('team')">
-      <span class="nav-ico">👥</span><span>Team</span>
+    <button class="nav-btn" data-tab="empire" onclick="switchTab('empire')">
+      <span class="nav-ico">🏢</span><span>Empire</span>
     </button>
     <button class="nav-btn" data-tab="expo" onclick="switchTab('expo')">
       <span class="nav-ico">🏆</span><span>Expo</span>
@@ -883,13 +989,33 @@
   };
 
   /* =========================================================
-     STATIC GAME DATA
+     HISTORICAL CALENDAR & STATIC DATA (CONSOLE TYCOON STYLE)
      ========================================================= */
+  const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+
+  const ERAS = [
+    { startY: 1980, name: '8-Bit Dawn', techStd: 18 },
+    { startY: 1988, name: '16-Bit Golden Age', techStd: 34 },
+    { startY: 1994, name: '3D CD-ROM Era', techStd: 52 },
+    { startY: 2000, name: '128-Bit Online', techStd: 70 },
+    { startY: 2006, name: 'HD & Mobile Boom', techStd: 88 },
+    { startY: 2013, name: 'Hybrid & VR Era', techStd: 108 },
+    { startY: 2020, name: 'Next-Gen 4K Era', techStd: 132 }
+  ];
+
   const STUDIO_TIERS = [
-    { id: 0, name: 'Garage Studio', short: 'T1', icon: '🏠', maxStaff: 2, rent: 1200, cost: 0, maxSize: 1, wall: '#efe2ce', floor: '#d6bfa3' },
-    { id: 1, name: 'Indie Loft', short: 'T2', icon: '🏢', maxStaff: 4, rent: 5500, cost: 140000, maxSize: 2, wall: '#e8e2d5', floor: '#c5b197' },
-    { id: 2, name: 'Mid-Size Studio', short: 'T3', icon: '🏙️', maxStaff: 6, rent: 16000, cost: 650000, maxSize: 3, wall: '#dfe7eb', floor: '#b8a898' },
-    { id: 3, name: 'AAA Campus', short: 'T4', icon: '🏛️', maxStaff: 8, rent: 42000, cost: 2600000, maxSize: 3, wall: '#e6e4f0', floor: '#c7b8a1' }
+    { id: 0, name: 'Garage Studio', short: 'T1', icon: '🏠', baseStaff: 2, maxExpand: 2, expandCost: 22000, rent: 1200, cost: 0, maxSize: 1, wall: '#efe2ce', floor: '#d6bfa3' },
+    { id: 1, name: 'Indie Loft', short: 'T2', icon: '🏢', baseStaff: 4, maxExpand: 2, expandCost: 65000, rent: 5500, cost: 140000, maxSize: 2, wall: '#e8e2d5', floor: '#c5b197' },
+    { id: 2, name: 'Publisher HQ', short: 'T3', icon: '🏙️', baseStaff: 6, maxExpand: 2, expandCost: 180000, rent: 16000, cost: 650000, maxSize: 3, wall: '#dfe7eb', floor: '#b8a898' },
+    { id: 3, name: 'Mega Campus', short: 'T4', icon: '🏛️', baseStaff: 8, maxExpand: 4, expandCost: 420000, rent: 42000, cost: 2600000, maxSize: 3, wall: '#e6e4f0', floor: '#c7b8a1' }
+  ];
+
+  const DEPT_UPGRADES = [
+    { id: 'workstations', name: 'Dev Workstations', icon: '🖥️', desc: '+14% Design & Tech output per level', baseCost: 25000, mult: 2.3, maxLv: 5 },
+    { id: 'qalab', name: 'QA & Debug Lab', icon: '🪲', desc: '-15% bugs created & faster bug fixing', baseCost: 22000, mult: 2.2, maxLv: 5 },
+    { id: 'hardwarelab', name: 'Hardware R&D Lab', icon: '🔌', desc: '+12% custom console rating & faster R&D', baseCost: 45000, mult: 2.4, maxLv: 5 },
+    { id: 'marketing', name: 'Marketing Suite', icon: '📣', desc: '+16% launch hype & longer retail legs', baseCost: 30000, mult: 2.3, maxLv: 5 },
+    { id: 'digitalstore', name: 'Online Game Store', icon: '🛒', desc: '+9% revenue margin on games & consoles', baseCost: 60000, mult: 2.5, maxLv: 5 }
   ];
 
   const GENRES = [
@@ -933,25 +1059,188 @@
     { id: 3, name: 'AAA', cost: 520000, weeks: 27, targetPts: 340, minTier: 2, mult: 12.0 }
   ];
 
+  /* Historical 3rd-party platforms aligned to 1980–2050 timeline */
   const PLATFORMS = [
-    { id: 'pc', name: 'PC Home', license: 0, share: 28, startY: 1, endY: 99, aud: ['E','T','M'], genres: ['sim','strategy','rpg','action'] },
-    { id: 'm64', name: 'MicroBit 64', license: 5000, share: 22, startY: 1, endY: 6, aud: ['E','T'], genres: ['casual','adventure','action'] },
-    { id: 'nesa', name: 'NesaBox', license: 15000, share: 34, startY: 1, endY: 8, aud: ['E','T'], genres: ['action','adventure','casual','rpg'] },
-    { id: 'pocket', name: 'PocketBoy', license: 12000, share: 26, startY: 2, endY: 10, aud: ['E','T'], genres: ['casual','rpg','adventure'] },
-    { id: 'playx', name: 'PlaySphere 1', license: 35000, share: 42, startY: 4, endY: 12, aud: ['T','M'], genres: ['action','rpg','adventure'] },
-    { id: 'vcube', name: 'VortexCube', license: 40000, share: 30, startY: 6, endY: 14, aud: ['E','T'], genres: ['casual','action','adventure'] },
-    { id: 'xboxy', name: 'XCore 360', license: 65000, share: 44, startY: 8, endY: 18, aud: ['T','M'], genres: ['action','sim','sports','strategy'] },
-    { id: 'playx2', name: 'PlaySphere Pro', license: 90000, share: 52, startY: 10, endY: 24, aud: ['T','M'], genres: ['action','rpg','adventure'] },
-    { id: 'swish', name: 'Nesa Swish', license: 75000, share: 48, startY: 11, endY: 99, aud: ['E','T'], genres: ['casual','rpg','adventure','sim'] },
-    { id: 'mobile', name: 'SmartPhone OS', license: 25000, share: 60, startY: 7, endY: 99, aud: ['E','T'], genres: ['casual','sim','strategy'] },
-    { id: 'nova', name: 'NovaStation X', license: 150000, share: 58, startY: 15, endY: 99, aud: ['T','M'], genres: ['action','rpg','sim'] }
+    { id: 'pc', name: 'PC Home', license: 0, share: 26, startY: 1980, endY: 2099, aud: ['E','T','M'], genres: ['sim','strategy','rpg','action'] },
+    { id: 'atarix', name: 'Atarix 2600', license: 4000, share: 24, startY: 1980, endY: 1986, aud: ['E','T'], genres: ['action','casual','adventure'] },
+    { id: 'm64', name: 'MicroBit 64', license: 6000, share: 26, startY: 1982, endY: 1991, aud: ['E','T'], genres: ['casual','adventure','action','sim'] },
+    { id: 'nesa', name: 'NesaBox 8-Bit', license: 15000, share: 38, startY: 1985, endY: 1994, aud: ['E','T'], genres: ['action','adventure','casual','rpg'] },
+    { id: 'pocket', name: 'PocketBoy', license: 14000, share: 32, startY: 1989, endY: 1999, aud: ['E','T'], genres: ['casual','rpg','adventure'] },
+    { id: 'mega16', name: 'MegaDrive 16', license: 22000, share: 34, startY: 1989, endY: 1997, aud: ['E','T'], genres: ['action','sports','racing','rpg'] },
+    { id: 'playx', name: 'PlaySphere 1', license: 40000, share: 46, startY: 1995, endY: 2004, aud: ['T','M'], genres: ['action','rpg','adventure'] },
+    { id: 'n64x', name: 'Nesa 64', license: 38000, share: 36, startY: 1996, endY: 2003, aud: ['E','T'], genres: ['adventure','action','casual'] },
+    { id: 'playx2', name: 'PlaySphere 2', license: 65000, share: 54, startY: 2000, endY: 2011, aud: ['T','M'], genres: ['action','rpg','adventure','sim'] },
+    { id: 'xboxy', name: 'XCore 360', license: 75000, share: 46, startY: 2005, endY: 2016, aud: ['T','M'], genres: ['action','sim','strategy'] },
+    { id: 'mobile', name: 'SmartPhone OS', license: 28000, share: 62, startY: 2008, endY: 2099, aud: ['E','T'], genres: ['casual','sim','strategy'] },
+    { id: 'playx4', name: 'PlaySphere 4', license: 110000, share: 56, startY: 2013, endY: 2024, aud: ['T','M'], genres: ['action','rpg','adventure'] },
+    { id: 'swish', name: 'Nesa Swish', license: 85000, share: 52, startY: 2017, endY: 2099, aud: ['E','T'], genres: ['casual','rpg','adventure','sim'] },
+    { id: 'nova', name: 'NovaStation 5', license: 160000, share: 58, startY: 2020, endY: 2099, aud: ['T','M'], genres: ['action','rpg','sim'] }
+  ];
+
+  /* CUSTOM CONSOLE HARDWARE SPECS */
+  const CONSOLE_TYPES = [
+    { id: 'home', name: 'Home Console', icon: '🕹️', unlockY: 1980, baseRD: 75000, unitOverhead: 45, shareMult: 1.0 },
+    { id: 'handheld', name: 'Handheld', icon: '📱', unlockY: 1989, baseRD: 95000, unitOverhead: 38, shareMult: 0.92 },
+    { id: 'hybrid', name: 'Hybrid / VR', icon: '🥽', unlockY: 2016, baseRD: 220000, unitOverhead: 85, shareMult: 1.18 }
+  ];
+
+  const CONSOLE_CPUS = [
+    { id: 'cpu1', name: '8-Bit 1.8MHz', year: 1980, rp: 0, power: 10, rd: 15000, unitCost: 18 },
+    { id: 'cpu2', name: '16-Bit 7.6MHz', year: 1987, rp: 15, power: 22, rd: 45000, unitCost: 34 },
+    { id: 'cpu3', name: '32-Bit RISC', year: 1993, rp: 25, power: 38, rd: 110000, unitCost: 58 },
+    { id: 'cpu4', name: '128-Bit Emotion', year: 1999, rp: 35, power: 54, rd: 220000, unitCost: 84 },
+    { id: 'cpu5', name: 'Multi-Core HD', year: 2006, rp: 45, power: 72, rd: 420000, unitCost: 115 },
+    { id: 'cpu6', name: '8-Core Zen APU', year: 2014, rp: 60, power: 95, rd: 780000, unitCost: 150 },
+    { id: 'cpu7', name: 'Quantum X-Core', year: 2021, rp: 80, power: 120, rd: 1400000, unitCost: 190 }
+  ];
+
+  const CONSOLE_GPUS = [
+    { id: 'gpu1', name: '2D Sprite Chip', year: 1980, rp: 0, power: 10, rd: 14000, unitCost: 16 },
+    { id: 'gpu2', name: 'Parallax 16-Bit', year: 1988, rp: 15, power: 22, rd: 42000, unitCost: 32 },
+    { id: 'gpu3', name: 'Early 3D Polygons', year: 1994, rp: 25, power: 38, rd: 120000, unitCost: 60 },
+    { id: 'gpu4', name: 'Pixel Shader GPU', year: 2001, rp: 35, power: 56, rd: 240000, unitCost: 88 },
+    { id: 'gpu5', name: '1080p HD Core', year: 2007, rp: 45, power: 74, rd: 460000, unitCost: 125 },
+    { id: 'gpu6', name: '4K Ray-Tracing', year: 2018, rp: 70, power: 108, rd: 980000, unitCost: 185 }
+  ];
+
+  const CONSOLE_MEDIA = [
+    { id: 'med1', name: 'ROM Cartridge', year: 1980, rp: 0, power: 8, rd: 10000, unitCost: 12 },
+    { id: 'med2', name: 'CD-ROM Drive', year: 1991, rp: 18, power: 24, rd: 55000, unitCost: 26 },
+    { id: 'med3', name: 'DVD Optical', year: 1999, rp: 25, power: 38, rd: 110000, unitCost: 36 },
+    { id: 'med4', name: 'Blu-Ray + HDD', year: 2006, rp: 35, power: 54, rd: 220000, unitCost: 58 },
+    { id: 'med5', name: 'Ultra NVMe SSD', year: 2019, rp: 55, power: 82, rd: 480000, unitCost: 85 }
+  ];
+
+  const CONSOLE_COLORS = [
+    { id: '#292524', name: 'Obsidian' },
+    { id: '#d97706', name: 'Amber Gold' },
+    { id: '#2563eb', name: 'Cobalt' },
+    { id: '#dc2626', name: 'Crimson' },
+    { id: '#0d9488', name: 'Teal' },
+    { id: '#7c3aed', name: 'Royal Purple' }
+  ];
+
+  /* RIVAL PUBLISHERS & ACQUIRABLE IPS */
+  const INITIAL_PUBLISHERS = [
+    {
+      id: 'pub_atarix',
+      name: 'Atarix Interactive',
+      founded: 1980,
+      basePrice: 165000,
+      monthlyRoyalty: 4800,
+      fansBonus: 1800,
+      rpBonus: 20,
+      color: '#dc2626',
+      ips: [
+        { id: 'ip_astro', name: 'Astro Blaster', topic: 'space', genre: 'action', audience: 'E', legacyScore: 8.1, hypeBonus: 24, seqNum: 1 },
+        { id: 'ip_dungeon', name: 'Dungeon Crawl', topic: 'fantasy', genre: 'rpg', audience: 'T', legacyScore: 7.9, hypeBonus: 20, seqNum: 1 }
+      ]
+    },
+    {
+      id: 'pub_pixelcraft',
+      name: 'PixelCraft Publishing',
+      founded: 1980,
+      basePrice: 320000,
+      monthlyRoyalty: 9200,
+      fansBonus: 3600,
+      rpBonus: 30,
+      color: '#2563eb',
+      ips: [
+        { id: 'ip_kingdom', name: 'Kingdom Blade', topic: 'medieval', genre: 'rpg', audience: 'T', legacyScore: 8.5, hypeBonus: 30, seqNum: 1 },
+        { id: 'ip_turbo', name: 'Turbo Rally', topic: 'racing', genre: 'sim', audience: 'E', legacyScore: 8.2, hypeBonus: 26, seqNum: 1 }
+      ]
+    },
+    {
+      id: 'pub_segawave',
+      name: 'SegaWave Corp',
+      founded: 1983,
+      basePrice: 680000,
+      monthlyRoyalty: 19000,
+      fansBonus: 7500,
+      rpBonus: 45,
+      color: '#0891b2',
+      ips: [
+        { id: 'ip_bolt', name: 'Hyper Bolt', topic: 'scifi', genre: 'action', audience: 'E', legacyScore: 8.8, hypeBonus: 38, seqNum: 1 },
+        { id: 'ip_brawler', name: 'Streets of Fury', topic: 'city', genre: 'action', audience: 'T', legacyScore: 8.4, hypeBonus: 32, seqNum: 1 }
+      ]
+    },
+    {
+      id: 'pub_nesasoft',
+      name: 'NesaSoft Holdings',
+      founded: 1985,
+      basePrice: 1450000,
+      monthlyRoyalty: 42000,
+      fansBonus: 16000,
+      rpBonus: 65,
+      color: '#d97706',
+      ips: [
+        { id: 'ip_crystal', name: 'Legend of Aether', topic: 'fantasy', genre: 'adventure', audience: 'E', legacyScore: 9.3, hypeBonus: 52, seqNum: 1 },
+        { id: 'ip_pocketmon', name: 'Pocket Beasts', topic: 'wildlife', genre: 'rpg', audience: 'E', legacyScore: 9.1, hypeBonus: 50, seqNum: 1 }
+      ]
+    },
+    {
+      id: 'pub_ironclad',
+      name: 'Ironclad Games',
+      founded: 1991,
+      basePrice: 2400000,
+      monthlyRoyalty: 68000,
+      fansBonus: 25000,
+      rpBonus: 80,
+      color: '#57534e',
+      ips: [
+        { id: 'ip_tactical', name: 'Tactical Zero', topic: 'scifi', genre: 'strategy', audience: 'M', legacyScore: 8.7, hypeBonus: 44, seqNum: 1 },
+        { id: 'ip_wasteland', name: 'Dead Horizon', topic: 'zombies', genre: 'action', audience: 'M', legacyScore: 8.6, hypeBonus: 42, seqNum: 1 }
+      ]
+    },
+    {
+      id: 'pub_valkyrie',
+      name: 'Valkyrie Studios',
+      founded: 1995,
+      basePrice: 4100000,
+      monthlyRoyalty: 115000,
+      fansBonus: 42000,
+      rpBonus: 100,
+      color: '#7c3aed',
+      ips: [
+        { id: 'ip_elder', name: 'Elder Crown', topic: 'fantasy', genre: 'rpg', audience: 'M', legacyScore: 9.4, hypeBonus: 60, seqNum: 1 },
+        { id: 'ip_valk', name: 'Mecha Valkyrie', topic: 'mecha', genre: 'action', audience: 'T', legacyScore: 8.8, hypeBonus: 45, seqNum: 1 }
+      ]
+    },
+    {
+      id: 'pub_viceworks',
+      name: 'ViceWorks Interactive',
+      founded: 1998,
+      basePrice: 7200000,
+      monthlyRoyalty: 195000,
+      fansBonus: 78000,
+      rpBonus: 130,
+      color: '#db2777',
+      ips: [
+        { id: 'ip_metro', name: 'Grand Metro', topic: 'city', genre: 'action', audience: 'M', legacyScore: 9.6, hypeBonus: 75, seqNum: 1 },
+        { id: 'ip_outlaw', name: 'Red Frontier', topic: 'pirates', genre: 'adventure', audience: 'M', legacyScore: 9.3, hypeBonus: 62, seqNum: 1 }
+      ]
+    },
+    {
+      id: 'pub_novacorp',
+      name: 'NovaCorp Entertainment',
+      founded: 2004,
+      basePrice: 11000000,
+      monthlyRoyalty: 290000,
+      fansBonus: 115000,
+      rpBonus: 160,
+      color: '#16a34a',
+      ips: [
+        { id: 'ip_cyber', name: 'Cyber Reign 2099', topic: 'cyberpunk', genre: 'rpg', audience: 'M', legacyScore: 9.2, hypeBonus: 68, seqNum: 1 },
+        { id: 'ip_nightmare', name: 'Silent Ward', topic: 'horror', genre: 'adventure', audience: 'M', legacyScore: 9.0, hypeBonus: 58, seqNum: 1 }
+      ]
+    }
   ];
 
   const MARKETING = [
     { id: 'none', name: 'Word of Mouth', cost: 0, hype: 5 },
-    { id: 'social', name: 'Creator Clips', cost: 12000, hype: 22 },
+    { id: 'social', name: 'Magazine & Clips', cost: 12000, hype: 22 },
     { id: 'press', name: 'Press & Demos', cost: 45000, hype: 48 },
-    { id: 'global', name: 'Global Blitz', cost: 160000, hype: 90 }
+    { id: 'global', name: 'Global Blitz', cost: 160000, hype: 92 }
   ];
 
   const SLIDER_STAGES = [
@@ -972,110 +1261,47 @@
 
   const EDITION_DEFS = [
     {
-      id: 'deluxe',
-      name: 'Deluxe Edition',
-      badge: 'DELUXE',
-      color: '#2563eb',
-      icon: '💎',
+      id: 'deluxe', name: 'Deluxe Edition', badge: 'DELUXE', color: '#2563eb', icon: '💎',
       desc: 'Digital soundtrack, artbook & bonus skins. Fast turnaround.',
-      weeks: 4,
-      costFactor: 0.25,
-      salesMult: 0.42,
-      scoreBoost: 0.15,
-      fanBoost: 0.2,
-      reqText: 'Base score 6.5+',
-      check(g) { return g.score >= 6.5; }
+      weeks: 4, costFactor: 0.25, salesMult: 0.42, scoreBoost: 0.15, fanBoost: 0.2,
+      reqText: 'Base score 6.5+', check(g) { return g.score >= 6.5; }
     },
     {
-      id: 'directors',
-      name: "Director's Cut",
-      badge: 'DIR CUT',
-      color: '#7c3aed',
-      icon: '🎬',
+      id: 'directors', name: "Director's Cut", badge: 'DIR CUT', color: '#7c3aed', icon: '🎬',
       desc: 'Restored chapters, rebalanced mechanics & dev commentary.',
-      weeks: 6,
-      costFactor: 0.35,
-      salesMult: 0.58,
-      scoreBoost: 0.55,
-      fanBoost: 0.35,
-      reqText: '6+ months old, score 7.0+',
-      check(g, nowWeeks) { return (nowWeeks - g.releaseWeek) >= 24 && g.score >= 7.0; }
+      weeks: 6, costFactor: 0.35, salesMult: 0.58, scoreBoost: 0.55, fanBoost: 0.35,
+      reqText: '6+ months old, score 7.0+', check(g, nowW) { return (nowW - g.releaseWeek) >= 24 && g.score >= 7.0; }
     },
     {
-      id: 'goty',
-      name: 'Game of the Year Edition',
-      badge: 'GOTY',
-      color: '#eab308',
-      icon: '🏆',
+      id: 'goty', name: 'Game of the Year Edition', badge: 'GOTY', color: '#eab308', icon: '🏆',
       desc: 'Gold-foil prestige re-release celebrating your GameExpo GOTY triumph!',
-      weeks: 5,
-      costFactor: 0.30,
-      salesMult: 1.15,
-      scoreBoost: 0.65,
-      fanBoost: 0.85,
-      reqText: 'Must win Game of the Year at GameExpo',
-      check(g) { return !!g.wonGOTY; }
+      weeks: 5, costFactor: 0.30, salesMult: 1.15, scoreBoost: 0.65, fanBoost: 0.85,
+      reqText: 'Must win Game of the Year at GameExpo', check(g) { return !!g.wonGOTY; }
     },
     {
-      id: 'collectors',
-      name: "Collector's Edition",
-      badge: 'COLLECTOR',
-      color: '#b45309',
-      icon: '📦',
+      id: 'collectors', name: "Collector's Edition", badge: 'COLLECTOR', color: '#b45309', icon: '📦',
       desc: 'Limited physical box with statue & steelbook. Choose print run size!',
-      weeks: 5,
-      costFactor: 0.30,
-      salesMult: 0.65,
-      scoreBoost: 0.25,
-      fanBoost: 0.5,
-      hasPrintRun: true,
-      reqText: 'Score 8.0+ & 5,000+ Studio Fans',
+      weeks: 5, costFactor: 0.30, salesMult: 0.65, scoreBoost: 0.25, fanBoost: 0.5,
+      hasPrintRun: true, reqText: 'Score 8.0+ & 5,000+ Studio Fans',
       check(g) { return g.score >= 8.0 && state.fans >= 5000; }
     },
     {
-      id: 'complete',
-      name: 'Complete / Definitive Edition',
-      badge: 'COMPLETE',
-      color: '#16a34a',
-      icon: '✨',
+      id: 'complete', name: 'Complete / Definitive Edition', badge: 'COMPLETE', color: '#16a34a', icon: '✨',
       desc: 'All expansions and patches bundled into one definitive package.',
-      weeks: 6,
-      costFactor: 0.32,
-      salesMult: 0.72,
-      scoreBoost: 0.4,
-      fanBoost: 0.4,
-      reqText: '1+ year old & 80K+ units sold',
-      check(g, nowWeeks) { return (nowWeeks - g.releaseWeek) >= 48 && g.units >= 80000; }
+      weeks: 6, costFactor: 0.32, salesMult: 0.72, scoreBoost: 0.4, fanBoost: 0.4,
+      reqText: '1+ year old & 80K+ units sold', check(g, nowW) { return (nowW - g.releaseWeek) >= 48 && g.units >= 80000; }
     },
     {
-      id: 'remastered',
-      name: 'Remastered Edition',
-      badge: 'REMASTER',
-      color: '#0891b2',
-      icon: '🔧',
+      id: 'remastered', name: 'Remastered Edition', badge: 'REMASTER', color: '#0891b2', icon: '🔧',
       desc: 'Rebuilt visuals on modern hardware & current-gen platforms.',
-      weeks: 8,
-      costFactor: 0.48,
-      salesMult: 0.95,
-      scoreBoost: 0.6,
-      fanBoost: 0.6,
-      reqText: '3+ years old & score 7.5+',
-      check(g, nowWeeks) { return (nowWeeks - g.releaseWeek) >= 144 && g.score >= 7.5; }
+      weeks: 8, costFactor: 0.48, salesMult: 0.95, scoreBoost: 0.6, fanBoost: 0.6,
+      reqText: '3+ years old & score 7.5+', check(g, nowW) { return (nowW - g.releaseWeek) >= 144 && g.score >= 7.5; }
     },
     {
-      id: 'anniversary',
-      name: 'Anniversary Edition',
-      badge: 'ANNIV',
-      color: '#db2777',
-      icon: '🎂',
+      id: 'anniversary', name: 'Anniversary Edition', badge: 'ANNIV', color: '#db2777', icon: '🎂',
       desc: 'Nostalgic milestone celebration packed with legacy treasures.',
-      weeks: 6,
-      costFactor: 0.36,
-      salesMult: 1.05,
-      scoreBoost: 0.5,
-      fanBoost: 0.9,
-      reqText: '5+ years old & score 7.5+',
-      check(g, nowWeeks) { return (nowWeeks - g.releaseWeek) >= 240 && g.score >= 7.5; }
+      weeks: 6, costFactor: 0.36, salesMult: 1.05, scoreBoost: 0.5, fanBoost: 0.9,
+      reqText: '5+ years old & score 7.5+', check(g, nowW) { return (nowW - g.releaseWeek) >= 240 && g.score >= 7.5; }
     }
   ];
 
@@ -1087,42 +1313,59 @@
 
   const CRITICS = [
     { name: 'GamePress', role: 'Design Desk' },
-    { name: 'TechByte', role: 'Tech Lab' },
+    { name: 'TechByte', role: 'Hardware & Tech' },
     { name: 'CriticScore', role: 'Reviews' },
     { name: 'VibePlay', role: 'Community' }
   ];
 
   const TITLE_PARTS_A = ['Star', 'Shadow', 'Chrono', 'Neon', 'Iron', 'Apex', 'Grand', 'Hyper', 'Mythic', 'Turbo', 'Pocket', 'Aether', 'Rogue', 'Solar', 'Cyber'];
   const TITLE_PARTS_B = ['Quest', 'Drift', 'Horizon', 'Legends', 'Tycoon', 'Odyssey', 'Vanguard', 'Craft', 'Empire', 'Protocol', 'Realms', 'Knights', 'Valley', 'Zero', 'Pulse'];
+  const CONSOLE_PARTS_A = ['Forge', 'Nova', 'Apex', 'Hyper', 'Vortex', 'Solar', 'Pulse', 'Aero', 'Titan', 'Omni'];
+  const CONSOLE_PARTS_B = ['Box', 'Station', 'Cube', 'Deck', 'Go', 'Core', 'X', 'Pro', '64', 'One'];
 
   const CANDIDATE_NAMES = ['Maya Chen', 'Devon Brooks', 'Sora Tanaka', 'Liam Patel', 'Elena Rossi', 'Kofi Mensah', 'Zoe Kim', 'Lucas Silva', 'Nadia Al-Mansoor', 'Owen Clarke', 'Priya Nair', 'Samir Haddad'];
-  const CANDIDATE_ROLES = ['Lead Designer', 'Engine Coder', 'Game Artist', 'Audio Wizard', 'AI Architect', 'Gameplay Dev'];
+  const CANDIDATE_ROLES = ['Lead Designer', 'Engine Coder', 'Hardware Eng', 'Game Artist', 'Audio Wizard', 'AI Architect'];
 
   /* =========================================================
-     GAME STATE & PERSISTENCE
+     GAME STATE & PERSISTENCE (WITH AUTO-MIGRATION)
      ========================================================= */
   const SAVE_KEY = 'gaming_tycoon_save_v1';
 
-  function createDefaultState() {
+  function createDefaultState(startYear = 1980) {
+    const startWeeks = Math.max(1, (startYear - 1980) * 48 + 1);
+    const isModern = startYear >= 2010;
+    const isMid = startYear >= 1995;
+
+    const unlockedPlats = ['pc'];
+    if (startYear <= 1986) unlockedPlats.push('atarix');
+    else if (startYear <= 1999) unlockedPlats.push('playx');
+    else unlockedPlats.push('mobile');
+
     return {
+      saveVersion: 2,
       studioName: 'Gaming Tycoon',
-      tier: 0,
-      cash: 60000,
-      fans: 120,
-      rp: 25,
-      totalWeeks: 1,
+      tier: isModern ? 1 : 0,
+      extraDesks: 0,
+      upgrades: { workstations: 1, qalab: 1, hardwarelab: 1, marketing: 1, digitalstore: 1 },
+      cash: isModern ? 380000 : (isMid ? 160000 : 65000),
+      fans: isModern ? 2400 : (isMid ? 650 : 150),
+      rp: isModern ? 120 : (isMid ? 65 : 30),
+      totalWeeks: startWeeks,
       paused: false,
       speed: 1,
       soundOn: true,
       lastSavedAt: Date.now(),
       unlockedTopics: ['fantasy', 'scifi', 'racing', 'sports', 'medieval', 'mystery'],
-      unlockedPlatforms: ['pc', 'm64'],
-      unlockedFeatures: ['2d_hd'],
+      unlockedPlatforms: unlockedPlats,
+      unlockedFeatures: isModern ? ['2d_hd', 'save_sys', '3d_basic', 'physics'] : (isMid ? ['2d_hd', 'save_sys', '3d_basic'] : ['2d_hd']),
+      unlockedHwParts: isModern
+        ? ['cpu1','cpu2','cpu3','cpu4','cpu5','gpu1','gpu2','gpu3','gpu4','gpu5','med1','med2','med3','med4']
+        : (isMid ? ['cpu1','cpu2','cpu3','gpu1','gpu2','gpu3','med1','med2'] : ['cpu1','gpu1','med1']),
       engines: [
-        { id: 'eng_starter', name: 'GameCore 1.0', tech: 12, features: ['2d_hd'] }
+        { id: 'eng_starter', name: 'GameCore 1.0', tech: isModern ? 42 : (isMid ? 24 : 12), features: ['2d_hd'] }
       ],
       staff: [
-        { id: 'founder', name: 'You (Founder)', role: 'Studio Head', design: 28, tech: 26, speed: 24, research: 22, salary: 0, avatar: '#d97706' }
+        { id: 'founder', name: 'You (Founder)', role: 'Studio Head', design: 30, tech: 28, speed: 26, research: 24, salary: 0, avatar: '#d97706' }
       ],
       candidates: [],
       loans: [],
@@ -1130,48 +1373,85 @@
       activeProject: null,
       activeContract: null,
       games: [],
+      customConsoles: [],
+      acquiredPublishers: [],
+      ownedIPs: [],
       comboMemory: {},
       sliderHints: {},
       trophies: [],
       expoBooth: null,
-      lastExpoYear: 0,
+      lastExpoYear: startYear - 1,
       unseenEditionUnlock: false,
       seenEditionUnlocks: {},
       form: {
         title: 'Star Quest',
+        ipId: '',
         topic: 'fantasy',
         genre: 'rpg',
         audience: 'T',
         size: 0,
-        platform: 'pc',
+        platforms: ['pc'],
         engineId: 'eng_starter',
         marketing: 'none'
+      },
+      consoleForm: {
+        name: 'ForgeBox 1',
+        type: 'home',
+        color: '#292524',
+        cpu: 'cpu1',
+        gpu: 'gpu1',
+        media: 'med1',
+        price: 199
       }
     };
   }
 
-  let state = createDefaultState();
+  let state = createDefaultState(1980);
 
   function loadGame() {
     try {
       const raw = localStorage.getItem(SAVE_KEY);
       if (raw) {
         const parsed = JSON.parse(raw);
-        state = Object.assign(createDefaultState(), parsed);
+        const base = createDefaultState(1980);
+        state = Object.assign(base, parsed);
+        state.upgrades = Object.assign(base.upgrades, parsed.upgrades || {});
+        state.form = Object.assign(base.form, parsed.form || {});
+        state.consoleForm = Object.assign(base.consoleForm, parsed.consoleForm || {});
+        if (!Array.isArray(state.form.platforms) || state.form.platforms.length === 0) {
+          state.form.platforms = [state.form.platform || 'pc'];
+        }
+        if (!Array.isArray(state.customConsoles)) state.customConsoles = [];
+        if (!Array.isArray(state.acquiredPublishers)) state.acquiredPublishers = [];
+        if (!Array.isArray(state.ownedIPs)) state.ownedIPs = [];
+        if (!Array.isArray(state.unlockedHwParts)) state.unlockedHwParts = ['cpu1', 'gpu1', 'med1'];
+        if (typeof state.extraDesks !== 'number') state.extraDesks = 0;
+
+        // Migrate older game records cleanly
+        state.games.forEach(g => {
+          if (!Array.isArray(g.platforms)) g.platforms = [g.platform || 'pc'];
+          if (g.releaseYear && g.releaseYear < 1900) g.releaseYear = 1979 + g.releaseYear;
+        });
+        if (state.lastExpoYear > 0 && state.lastExpoYear < 1900) {
+          state.lastExpoYear = 1979 + state.lastExpoYear;
+        }
+        state.saveVersion = 2;
+
+        // Offline royalties (capped 4 hrs)
         const now = Date.now();
         const elapsedSec = Math.min(14400, Math.max(0, Math.floor((now - (state.lastSavedAt || now)) / 1000)));
-        if (elapsedSec > 90 && state.games.length > 0) {
-          const passive = Math.floor((elapsedSec / 60) * (120 + state.fans * 0.15));
+        if (elapsedSec > 90 && (state.games.length > 0 || state.customConsoles.length > 0)) {
+          const passive = Math.floor((elapsedSec / 60) * (140 + state.fans * 0.16 + state.customConsoles.length * 400));
           if (passive > 0) {
             state.cash += passive;
-            setTimeout(() => showToast(`Welcome back! Catalog royalties earned +${fmtCash(passive)}`), 500);
+            setTimeout(() => showToast(`Welcome back! Catalog & hardware royalties +${fmtCash(passive)}`), 500);
           }
         }
       }
     } catch (e) {
       console.warn('Load failed, using defaults', e);
     }
-    if (!state.candidates || state.candidates.length < 3) refreshCandidates();
+    if (!state.candidates || state.candidates.length < 3) refreshCandidates(1);
     if (!state.contracts || state.contracts.length < 3) refreshContracts();
   }
 
@@ -1183,19 +1463,24 @@
   }
 
   /* =========================================================
-     FORMATTERS & HELPERS
+     FORMATTERS, DATE & HELPERS
      ========================================================= */
   function getDateParts(tw = state.totalWeeks) {
     const idx = Math.max(0, tw - 1);
-    const year = Math.floor(idx / 48) + 1;
-    const month = Math.floor((idx % 48) / 4) + 1;
+    const yearOffset = Math.floor(idx / 48);
+    const year = 1980 + yearOffset;
+    const monthIdx = Math.floor((idx % 48) / 4);
     const week = (idx % 4) + 1;
-    return { year, month, week };
+    let era = ERAS[0];
+    for (let i = 0; i < ERAS.length; i++) {
+      if (year >= ERAS[i].startY) era = ERAS[i];
+    }
+    return { year, monthIdx, month: monthIdx + 1, monthName: MONTHS[monthIdx], week, era };
   }
 
   function fmtDate(tw = state.totalWeeks) {
     const d = getDateParts(tw);
-    return `Y${d.year} M${d.month} W${d.week}`;
+    return `${d.monthName} ${d.year} W${d.week}`;
   }
 
   function fmtCash(n) {
@@ -1220,6 +1505,19 @@
     const a = TITLE_PARTS_A[Math.floor(Math.random() * TITLE_PARTS_A.length)];
     const b = TITLE_PARTS_B[Math.floor(Math.random() * TITLE_PARTS_B.length)];
     return `${a} ${b}`;
+  }
+
+  function randConsoleName() {
+    const a = CONSOLE_PARTS_A[Math.floor(Math.random() * CONSOLE_PARTS_A.length)];
+    const b = CONSOLE_PARTS_B[Math.floor(Math.random() * CONSOLE_PARTS_B.length)];
+    return `${a}${b}`;
+  }
+
+  function toRoman(num) {
+    const map = [[10,'X'],[9,'IX'],[5,'V'],[4,'IV'],[1,'I']];
+    let n = Math.max(1, num), out = '';
+    for (const [v, sym] of map) { while (n >= v) { out += sym; n -= v; } }
+    return out;
   }
 
   function showToast(msg) {
@@ -1254,6 +1552,11 @@
     }
   });
 
+  function getMaxStaff() {
+    const tier = STUDIO_TIERS[state.tier];
+    return tier.baseStaff + Math.min(tier.maxExpand, state.extraDesks || 0);
+  }
+
   function getStudioStats() {
     let design = 0, tech = 0, speed = 0, research = 0, payroll = 0;
     state.staff.forEach(s => {
@@ -1263,13 +1566,49 @@
       research += s.research;
       payroll += s.salary;
     });
-    const rent = STUDIO_TIERS[state.tier].rent;
-    return { design, tech, speed, research, payroll, rent, upkeep: payroll + rent };
+    const wsMult = 1 + ((state.upgrades.workstations || 1) - 1) * 0.14;
+    const rent = STUDIO_TIERS[state.tier].rent + (state.extraDesks || 0) * 650;
+    let subRoyalties = 0;
+    state.acquiredPublishers.forEach(pid => {
+      const p = INITIAL_PUBLISHERS.find(x => x.id === pid);
+      if (p) subRoyalties += p.monthlyRoyalty;
+    });
+    return {
+      design: design * wsMult,
+      tech: tech * wsMult,
+      speed,
+      research,
+      payroll,
+      rent,
+      upkeep: payroll + rent,
+      subRoyalties,
+      netMonthly: subRoyalties - (payroll + rent)
+    };
   }
 
   function getAvailablePlatforms() {
     const y = getDateParts().year;
-    return PLATFORMS.filter(p => y >= p.startY && y <= p.endY);
+    const thirdParty = PLATFORMS.filter(p => y >= p.startY && y <= p.endY).map(p => ({ ...p, isCustom: false }));
+    const custom = state.customConsoles.filter(c => !c.retired).map(c => ({
+      id: c.id,
+      name: c.name,
+      license: 0,
+      share: Math.max(12, Math.min(68, Math.round(12 + c.units / 85000 + c.score * 2.1))),
+      startY: c.releaseYear,
+      endY: 2099,
+      aud: ['E', 'T', 'M'],
+      genres: ['action', 'rpg', 'sim', 'strategy', 'adventure', 'casual'],
+      isCustom: true,
+      color: c.color
+    }));
+    return [...custom, ...thirdParty];
+  }
+
+  function getPlatformName(id) {
+    const c = state.customConsoles.find(x => x.id === id);
+    if (c) return c.name;
+    const p = PLATFORMS.find(x => x.id === id);
+    return p ? p.name : id;
   }
 
   function getComboMultiplier(topicId, genreId) {
@@ -1289,10 +1628,23 @@
     return { text: '--', cls: 'hint-mm' };
   }
 
+  function getDeptUpgradeCost(def, currentLv) {
+    return Math.round(def.baseCost * Math.pow(def.mult, currentLv - 1));
+  }
+
+  function getPublisherValuation(pub) {
+    const y = getDateParts().year;
+    const age = Math.max(0, y - pub.founded);
+    return Math.round(pub.basePrice * (1 + Math.min(2.2, age * 0.06)));
+  }
+
   /* =========================================================
-     NAVIGATION & RENDER DISPATCH
+     NAVIGATION & SUB-TAB ROUTING
      ========================================================= */
   let currentTab = 'studio';
+  let devSub = 'game';
+  let libSub = 'games';
+  let empSub = 'upgrades';
 
   window.switchTab = function(tab) {
     SFX.click();
@@ -1309,6 +1661,47 @@
       updateLibraryDot();
     }
     renderAll();
+  };
+
+  window.setDevelopSub = function(sub) {
+    SFX.click();
+    devSub = sub;
+    document.getElementById('subDevGame').classList.toggle('active', sub === 'game');
+    document.getElementById('subDevConsole').classList.toggle('active', sub === 'console');
+    renderDevelopTab();
+  };
+
+  window.openDevelopSub = function(sub) {
+    devSub = sub;
+    document.getElementById('subDevGame').classList.toggle('active', sub === 'game');
+    document.getElementById('subDevConsole').classList.toggle('active', sub === 'console');
+    switchTab('develop');
+  };
+
+  window.setLibrarySub = function(sub) {
+    SFX.click();
+    libSub = sub;
+    document.getElementById('subLibGames').classList.toggle('active', sub === 'games');
+    document.getElementById('subLibConsoles').classList.toggle('active', sub === 'consoles');
+    document.getElementById('subLibIPs').classList.toggle('active', sub === 'ips');
+    renderLibraryTab();
+  };
+
+  window.setEmpireSub = function(sub) {
+    SFX.click();
+    empSub = sub;
+    document.getElementById('subEmpUpgrades').classList.toggle('active', sub === 'upgrades');
+    document.getElementById('subEmpPublishers').classList.toggle('active', sub === 'publishers');
+    document.getElementById('subEmpTeam').classList.toggle('active', sub === 'team');
+    renderEmpireTab();
+  };
+
+  window.openEmpireSub = function(sub) {
+    empSub = sub;
+    document.getElementById('subEmpUpgrades').classList.toggle('active', sub === 'upgrades');
+    document.getElementById('subEmpPublishers').classList.toggle('active', sub === 'publishers');
+    document.getElementById('subEmpTeam').classList.toggle('active', sub === 'team');
+    switchTab('empire');
   };
 
   function updateLibraryDot() {
@@ -1338,7 +1731,7 @@
     renderStudioTab();
     if (currentTab === 'develop') renderDevelopTab();
     if (currentTab === 'library') renderLibraryTab();
-    if (currentTab === 'team') renderTeamTab();
+    if (currentTab === 'empire') renderEmpireTab();
     if (currentTab === 'expo') renderExpoTab();
   }
 
@@ -1347,42 +1740,58 @@
      ========================================================= */
   function renderStudioTab() {
     const tier = STUDIO_TIERS[state.tier];
+    const d = getDateParts();
     const stats = getStudioStats();
     const totalEditions = state.games.reduce((a, g) => a + (g.editions ? g.editions.length : 0), 0);
-    const totalUnits = state.games.reduce((a, g) => {
-      const edU = (g.editions || []).reduce((x, e) => x + e.units, 0);
-      return a + g.units + edU;
-    }, 0);
+    const totalGameUnits = state.games.reduce((a, g) => a + g.units + (g.editions || []).reduce((x, e) => x + e.units, 0), 0);
+    const totalConUnits = state.customConsoles.reduce((a, c) => a + c.units, 0);
     const bestScore = state.games.reduce((m, g) => {
       let best = Math.max(m, g.score);
       (g.editions || []).forEach(e => { best = Math.max(best, e.score); });
       return best;
     }, 0);
 
-    document.getElementById('canvasTierLabel').textContent = `${tier.icon} ${tier.name}`;
-    document.getElementById('canvasTrophyCount').textContent = `🏆 ${state.trophies.length} • 📦 ${totalEditions}`;
-    document.getElementById('upkeepPill').textContent = `Upkeep: ${fmtCash(stats.upkeep)}/mo`;
-    document.getElementById('snapGames').textContent = state.games.length;
-    document.getElementById('snapEditions').textContent = totalEditions;
-    document.getElementById('snapUnits').textContent = fmtNum(totalUnits);
+    document.getElementById('canvasTierLabel').textContent = `${tier.icon} ${tier.name} • ${d.era.name}`;
+    document.getElementById('canvasTrophyCount').textContent = `🏆 ${state.trophies.length} • 🕹️ ${state.customConsoles.length}`;
+    const upkeepEl = document.getElementById('upkeepPill');
+    if (stats.netMonthly >= 0) {
+      upkeepEl.textContent = `Net: +${fmtCash(stats.netMonthly)}/mo`;
+      upkeepEl.className = 'pill green';
+    } else {
+      upkeepEl.textContent = `Net: ${fmtCash(stats.netMonthly)}/mo`;
+      upkeepEl.className = 'pill amber';
+    }
+
+    document.getElementById('snapGames').textContent = `${state.games.length} / ${totalEditions}`;
+    document.getElementById('snapHardware').textContent = `${state.customConsoles.length} / ${state.ownedIPs.length}`;
+    document.getElementById('snapUnits').textContent = fmtNum(totalGameUnits + totalConUnits);
     document.getElementById('bestScorePill').textContent = bestScore > 0 ? `Best: ${bestScore.toFixed(1)}/10` : 'Best: --';
 
+    // Active project card
     const projEl = document.getElementById('activeProjectCard');
     if (state.activeProject) {
       const p = state.activeProject;
       const pct = Math.min(100, Math.round((p.progress / p.totalWeeks) * 100));
-      const stageLabel = p.isEdition
-        ? `Packaging ${p.editionName}`
-        : (p.polishing ? 'Bug Fixing & Final Polish' : `Stage ${p.stage + 1}/3 — ${SLIDER_STAGES[p.stage].title.split(': ')[1]}`);
+      let stageLabel = '';
+      if (p.isConsole) {
+        stageLabel = p.polishing ? 'Hardware Certification & QA' : `Console R&D (${p.typeName}) • Retail $${p.price}`;
+      } else if (p.isEdition) {
+        stageLabel = p.polishing ? 'Final Packaging & Polish' : `Packaging ${p.editionName}`;
+      } else {
+        stageLabel = p.polishing
+          ? 'Bug Fixing & Final Polish'
+          : `Stage ${p.stage + 1}/3 — ${SLIDER_STAGES[p.stage].title.split(': ')[1]} • ${p.platforms.length} plat${p.platforms.length > 1 ? 's' : ''}`;
+      }
+
       projEl.innerHTML = `
-        <div class="card" style="border-color:#f59e0b;">
+        <div class="card" style="border-color:${p.isConsole ? '#0d9488' : '#f59e0b'};">
           <div class="card-header">
-            <h3 class="card-title">${p.isEdition ? '✨ ' : '🛠️ '}${escapeHtml(p.title)}</h3>
-            <span class="pill amber">${pct}%</span>
+            <h3 class="card-title">${p.isConsole ? '🕹️ ' : (p.isEdition ? '✨ ' : '🛠️ ')}${escapeHtml(p.title)}</h3>
+            <span class="pill ${p.isConsole ? 'teal' : 'amber'}">${pct}%</span>
           </div>
           <div class="small muted" style="margin-bottom:6px;">${stageLabel} • Hype: <strong>${Math.round(p.hype)}</strong></div>
           <div class="progress-track" style="margin-bottom:10px;">
-            <div class="progress-fill" style="width:${pct}%"></div>
+            <div class="progress-fill ${p.isConsole ? 'teal' : ''}" style="width:${pct}%"></div>
           </div>
           <div class="grid-3 small" style="margin-bottom:10px;">
             <div class="stat-chip"><span class="stat-label">Des</span><span class="stat-val" style="color:#2563eb">${Math.round(p.designPts)}</span></div>
@@ -1391,7 +1800,7 @@
           </div>
           ${p.polishing ? `
             <button class="btn btn-green btn-block" onclick="releaseActiveProject()">
-              🚀 Ship Now! (${Math.round(p.bugs)} bugs left)
+              🚀 ${p.isConsole ? 'Launch Console!' : 'Ship Now!'} (${Math.round(p.bugs)} bugs left)
             </button>
           ` : `<div class="small muted">💡 Tap floating Design, Tech, RP &amp; Bug bubbles in your studio above!</div>`}
         </div>
@@ -1414,17 +1823,24 @@
     } else {
       projEl.innerHTML = `
         <div class="card" style="text-align:center;">
-          <div style="font-weight:800;margin-bottom:4px;">Studio Idle — Ready to Build!</div>
-          <div class="muted" style="margin-bottom:10px;">Start a new game, release a special edition of a hit, or take a contract.</div>
-          <button class="btn btn-primary btn-block" onclick="switchTab('develop')">🎮 Start Developing a Game</button>
+          <div style="font-weight:800;margin-bottom:4px;">Studio Ready — ${d.era.name}</div>
+          <div class="muted" style="margin-bottom:10px;">Build a multi-platform game, engineer your own console, or acquire a rival publisher.</div>
+          <div class="grid-2">
+            <button class="btn btn-primary btn-sm" onclick="openDevelopSub('game')">🎮 New Game</button>
+            <button class="btn btn-teal btn-sm" onclick="openDevelopSub('console')">🕹️ New Console</button>
+          </div>
         </div>
       `;
     }
 
+    // Active market sales (games + active custom consoles)
     const salesEl = document.getElementById('activeSalesCard');
-    const selling = getAllReleases().filter(r => r.onMarket);
-    if (selling.length > 0) {
-      salesEl.innerHTML = selling.slice(0, 2).map(r => `
+    const sellingGames = getAllReleases().filter(r => r.onMarket);
+    const sellingConsoles = state.customConsoles.filter(c => c.onMarket);
+
+    let salesHtml = '';
+    sellingGames.slice(0, 2).forEach(r => {
+      salesHtml += `
         <div class="card">
           <div class="card-header">
             <h3 class="card-title">📈 ${escapeHtml(r.title)} ${r.editionBadge ? `<span class="pill gold">${r.editionBadge}</span>` : ''}</h3>
@@ -1435,30 +1851,45 @@
             <div><div class="muted">Revenue</div><strong style="color:#15803d">${fmtCash(r.revenue)}</strong></div>
             <div><div class="muted">Rating</div><strong>${r.score.toFixed(1)}/10</strong></div>
           </div>
-          ${renderSparkline(r.weeklySales || [])}
+          ${renderSparkline(r.weeklySales || [], '#16a34a')}
         </div>
-      `).join('');
-    } else {
-      salesEl.innerHTML = '';
-    }
+      `;
+    });
+    sellingConsoles.slice(0, 1).forEach(c => {
+      salesHtml += `
+        <div class="card" style="border-color:#14b8a6;">
+          <div class="card-header">
+            <h3 class="card-title">🕹️ ${escapeHtml(c.name)} <span class="pill teal">CONSOLE</span></h3>
+            <span class="pill teal">Pop: ${Math.round(c.popularity)}%</span>
+          </div>
+          <div class="grid-3 small">
+            <div><div class="muted">Sold</div><strong>${fmtNum(c.units)}</strong></div>
+            <div><div class="muted">Net Profit</div><strong style="color:${c.profit >= 0 ? '#15803d' : '#dc2626'}">${fmtCash(c.profit)}</strong></div>
+            <div><div class="muted">Rating</div><strong>${c.score.toFixed(1)}/10</strong></div>
+          </div>
+          ${renderSparkline(c.weeklySales.slice(-24), '#0d9488')}
+        </div>
+      `;
+    });
+    salesEl.innerHTML = salesHtml;
   }
 
-  function renderSparkline(arr) {
+  function renderSparkline(arr, stroke = '#16a34a') {
     if (!arr || arr.length < 2) return '';
     const max = Math.max(1, ...arr);
-    const w = 300, h = 38;
+    const w = 300, h = 36;
     const pts = arr.map((v, i) => {
       const x = (i / Math.max(1, arr.length - 1)) * (w - 8) + 4;
       const y = h - 4 - (v / max) * (h - 10);
       return `${x.toFixed(1)},${y.toFixed(1)}`;
     }).join(' ');
     return `<svg class="sparkline" viewBox="0 0 ${w} ${h}" preserveAspectRatio="none">
-      <polyline fill="none" stroke="#16a34a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" points="${pts}" />
+      <polyline fill="none" stroke="${stroke}" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" points="${pts}" />
     </svg>`;
   }
 
   /* =========================================================
-     TAB 2: DEVELOP RENDER
+     TAB 2: DEVELOP (MULTI-PLATFORM GAME + CUSTOM CONSOLE)
      ========================================================= */
   function renderDevelopTab() {
     const el = document.getElementById('developContent');
@@ -1466,24 +1897,62 @@
       el.innerHTML = `
         <div class="card" style="text-align:center;">
           <h3 class="card-title" style="margin-bottom:6px;">Production In Progress</h3>
-          <p class="muted">Finish your current project in the Studio tab before starting a new game.</p>
+          <p class="muted">Finish your current project in the Studio tab before starting a new release.</p>
           <button class="btn btn-primary" onclick="switchTab('studio')">Back to Studio</button>
         </div>
       `;
       return;
     }
 
+    if (devSub === 'console') {
+      renderConsoleBuilder(el);
+    } else {
+      renderGameBuilder(el);
+    }
+  }
+
+  function renderGameBuilder(el) {
     const f = state.form;
     const availPlats = getAvailablePlatforms();
-    if (!availPlats.some(p => p.id === f.platform)) f.platform = availPlats[0].id;
+    const availIds = availPlats.map(p => p.id);
+    f.platforms = (f.platforms || []).filter(id => availIds.includes(id));
+    if (f.platforms.length === 0 && availPlats.length > 0) f.platforms = [availPlats[0].id];
+
     const sizeObj = SIZES[f.size];
     const mktObj = MARKETING.find(m => m.id === f.marketing) || MARKETING[0];
-    const platObj = PLATFORMS.find(p => p.id === f.platform);
-    const needLicense = !state.unlockedPlatforms.includes(f.platform);
-    const totalCost = sizeObj.cost + mktObj.cost + (needLicense ? platObj.license : 0);
 
+    let licenseCost = 0;
+    let combinedShare = 0;
+    const selectedPlats = f.platforms.map(id => availPlats.find(p => p.id === id)).filter(Boolean);
+    selectedPlats.sort((a, b) => b.share - a.share);
+    selectedPlats.forEach((p, idx) => {
+      if (!p.isCustom && !state.unlockedPlatforms.includes(p.id)) licenseCost += p.license;
+      // Combine market share with mild diminishing overlap across extra platforms
+      combinedShare += p.share * (idx === 0 ? 1.0 : (idx === 1 ? 0.8 : (idx === 2 ? 0.65 : 0.55)));
+    });
+
+    const extraPlats = Math.max(0, selectedPlats.length - 1);
+    const portCost = Math.round(sizeObj.cost * 0.25 * extraPlats);
+    const totalWeeks = sizeObj.weeks + extraPlats * 2;
+    const totalCost = sizeObj.cost + portCost + mktObj.cost + licenseCost;
+
+    const isOwnExclusive = selectedPlats.length === 1 && selectedPlats[0].isCustom;
     const comboKey = `${f.topic}_${f.genre}`;
     const knownCombo = state.comboMemory[comboKey];
+
+    // Build selectable IP list (acquired publisher IPs + your own hit base games rated 7.5+)
+    const franchiseOptions = [
+      ...state.ownedIPs.map(ip => ({
+        id: ip.id,
+        label: `💎 ${ip.name} ${toRoman((ip.seqNum || 1) + 1)} (Acquired IP • +${ip.hypeBonus} Hype)`,
+        topic: ip.topic, genre: ip.genre, audience: ip.audience, hype: ip.hypeBonus, baseName: ip.name, nextNum: (ip.seqNum || 1) + 1
+      })),
+      ...state.games.filter(g => g.score >= 7.5).slice(0, 8).map(g => ({
+        id: 'orig_' + g.id,
+        label: `⭐ ${g.title} ${toRoman((g.seqCount || 1) + 1)} (Your Hit • +28 Hype)`,
+        topic: g.topic, genre: g.genre, audience: g.audience, hype: 28, baseName: g.title, nextNum: (g.seqCount || 1) + 1
+      }))
+    ];
 
     el.innerHTML = `
       <div class="card">
@@ -1492,10 +1961,20 @@
           ${knownCombo ? `<span class="pill ${knownCombo === 'Great!' ? 'green' : (knownCombo === 'Poor' ? 'red' : 'amber')}">Combo: ${knownCombo}</span>` : `<span class="pill">Combo: Unknown</span>`}
         </div>
 
+        ${franchiseOptions.length > 0 ? `
+          <div class="field">
+            <label>Franchise / IP (Optional Sequel)</label>
+            <select onchange="pickFranchiseIP(this.value)">
+              <option value="">✨ New Original IP</option>
+              ${franchiseOptions.map(opt => `<option value="${opt.id}" ${f.ipId === opt.id ? 'selected' : ''}>${escapeHtml(opt.label)}</option>`).join('')}
+            </select>
+          </div>
+        ` : ''}
+
         <div class="field">
           <label>Game Title</label>
           <div class="row">
-            <input type="text" id="inpTitle" value="${escapeHtml(f.title)}" maxlength="28" oninput="setFormTitle(this.value)">
+            <input type="text" id="inpTitle" value="${escapeHtml(f.title)}" maxlength="30" oninput="setFormTitle(this.value)">
             <button class="btn btn-secondary btn-sm" onclick="randomizeTitle()">🎲</button>
           </div>
         </div>
@@ -1536,13 +2015,20 @@
         </div>
 
         <div class="field">
-          <label>Platform (Active in Year ${getDateParts().year})</label>
+          <label>Target Consoles — Select 1 to 4 (${getDateParts().year} Market)</label>
           <div class="chip-grid">
             ${availPlats.map(p => {
-              const owned = state.unlockedPlatforms.includes(p.id);
-              return `<button class="choice-chip ${f.platform === p.id ? 'selected' : ''}" onclick="setForm('platform','${p.id}')">${p.name} • ${p.share}%${owned ? '' : ` (+${fmtCash(p.license)})`}</button>`;
+              const sel = f.platforms.includes(p.id);
+              const owned = p.isCustom || state.unlockedPlatforms.includes(p.id);
+              return `<button class="choice-chip ${sel ? 'selected' : ''} ${p.isCustom ? 'own-console' : ''}" onclick="togglePlatform('${p.id}')">
+                ${p.isCustom ? '★ ' : ''}${escapeHtml(p.name)} • ${p.share}%${owned ? '' : ` (+${fmtCash(p.license)})`}
+              </button>`;
             }).join('')}
           </div>
+          <div class="small muted" style="margin-top:5px;">
+            Selected: <strong>${selectedPlats.length}/4</strong> • Combined Reach: <strong>${Math.round(combinedShare)}%</strong>${extraPlats > 0 ? ` • Multi-Plat Porting: +${fmtCash(portCost)} &amp; +${extraPlats * 2}w` : ''}
+          </div>
+          ${isOwnExclusive ? `<div class="info-banner" style="margin-top:6px;margin-bottom:0;">🔥 Exclusive to your <strong>${escapeHtml(selectedPlats[0].name)}</strong>! Shipping a hit will surge your console's hardware sales!</div>` : ''}
         </div>
 
         <div class="grid-2">
@@ -1566,25 +2052,248 @@
           <strong style="font-size:1.05rem;color:${state.cash >= totalCost ? '#15803d' : '#dc2626'}">${fmtCash(totalCost)}</strong>
         </div>
         <button class="btn btn-primary btn-block" onclick="beginGameDevelopment()" ${state.cash < totalCost ? 'disabled' : ''}>
-          🚀 Start Development (${sizeObj.weeks} Weeks)
+          🚀 Start Development (${totalWeeks} Weeks)
         </button>
       </div>
     `;
   }
 
-  window.setFormTitle = function(v) {
-    state.form.title = v;
-  };
+  function renderConsoleBuilder(el) {
+    const cf = state.consoleForm;
+    const d = getDateParts();
+    const typeObj = CONSOLE_TYPES.find(t => t.id === cf.type) || CONSOLE_TYPES[0];
+    const cpuObj = CONSOLE_CPUS.find(c => c.id === cf.cpu) || CONSOLE_CPUS[0];
+    const gpuObj = CONSOLE_GPUS.find(g => g.id === cf.gpu) || CONSOLE_GPUS[0];
+    const medObj = CONSOLE_MEDIA.find(m => m.id === cf.media) || CONSOLE_MEDIA[0];
+
+    const totalPower = cpuObj.power + gpuObj.power + medObj.power;
+    const unitCost = typeObj.unitOverhead + cpuObj.unitCost + gpuObj.unitCost + medObj.unitCost;
+    const unitMargin = cf.price - unitCost;
+    const rdCost = typeObj.baseRD + cpuObj.rd + gpuObj.rd + medObj.rd;
+    const rdWeeks = Math.max(10, Math.round(18 - ((state.upgrades.hardwarelab || 1) - 1) * 1.5));
+
+    const minPrice = Math.max(79, Math.round(unitCost * 0.75));
+    const maxPrice = Math.round(unitCost * 2.4);
+    if (cf.price < minPrice) cf.price = Math.round(unitCost * 1.25);
+    if (cf.price > maxPrice) cf.price = Math.round(unitCost * 1.5);
+
+    el.innerHTML = `
+      <div class="card">
+        <div class="card-header">
+          <h3 class="card-title">🕹️ Design Custom Console</h3>
+          <span class="pill teal">${d.era.name} Target: ${d.era.techStd} Pwr</span>
+        </div>
+
+        <div class="console-preview-box" style="background:linear-gradient(135deg, ${cf.color} 0%, #1c1917 100%);">
+          <div>
+            <div class="small" style="opacity:0.85;text-transform:uppercase;font-weight:800;">${typeObj.icon} ${typeObj.name}</div>
+            <div style="font-size:1.18rem;font-weight:900;">${escapeHtml(cf.name || 'My Console')}</div>
+            <div class="small" style="opacity:0.9;">Hardware Power: <strong>${totalPower}</strong> • Retail: <strong>$${cf.price}</strong></div>
+          </div>
+          <div style="font-size:2.1rem;">${typeObj.icon}</div>
+        </div>
+
+        <div class="field">
+          <label>Console Name</label>
+          <div class="row">
+            <input type="text" value="${escapeHtml(cf.name)}" maxlength="24" oninput="setConsoleName(this.value)">
+            <button class="btn btn-secondary btn-sm" onclick="randomizeConsoleName()">🎲</button>
+          </div>
+        </div>
+
+        <div class="field">
+          <label>Form Factor</label>
+          <div class="chip-grid">
+            ${CONSOLE_TYPES.map(t => {
+              const unlocked = d.year >= t.unlockY;
+              return `<button class="choice-chip ${cf.type === t.id ? 'selected' : ''} ${unlocked ? '' : 'locked'}" onclick="pickConsoleType('${t.id}')">
+                ${t.icon} ${t.name}${unlocked ? '' : ` (🔒 ${t.unlockY})`}
+              </button>`;
+            }).join('')}
+          </div>
+        </div>
+
+        <div class="field">
+          <label>Shell Color</label>
+          <div style="display:flex;gap:10px;align-items:center;">
+            ${CONSOLE_COLORS.map(c => `
+              <span class="color-dot ${cf.color === c.id ? 'selected' : ''}" style="background:${c.id};" title="${c.name}" onclick="setConsoleForm('color','${c.id}')"></span>
+            `).join('')}
+          </div>
+        </div>
+
+        <div class="field">
+          <label>Processor (CPU)</label>
+          <div class="chip-grid">
+            ${CONSOLE_CPUS.filter(c => d.year >= c.year - 2).map(c => {
+              const eraOk = d.year >= c.year;
+              const unlocked = state.unlockedHwParts.includes(c.id);
+              return `<button class="choice-chip ${cf.cpu === c.id ? 'selected' : ''} ${eraOk && unlocked ? '' : 'locked'}" onclick="pickHwPart('cpu','${c.id}',${c.year},${c.rp})">
+                ${!eraOk ? `⏳ ${c.name} (${c.year})` : (!unlocked ? `🔬 ${c.name} (${c.rp} RP)` : `${c.name} • Pwr ${c.power}`)}
+              </button>`;
+            }).join('')}
+          </div>
+        </div>
+
+        <div class="field">
+          <label>Graphics Chip (GPU)</label>
+          <div class="chip-grid">
+            ${CONSOLE_GPUS.filter(g => d.year >= g.year - 2).map(g => {
+              const eraOk = d.year >= g.year;
+              const unlocked = state.unlockedHwParts.includes(g.id);
+              return `<button class="choice-chip ${cf.gpu === g.id ? 'selected' : ''} ${eraOk && unlocked ? '' : 'locked'}" onclick="pickHwPart('gpu','${g.id}',${g.year},${g.rp})">
+                ${!eraOk ? `⏳ ${g.name} (${g.year})` : (!unlocked ? `🔬 ${g.name} (${g.rp} RP)` : `${g.name} • Pwr ${g.power}`)}
+              </button>`;
+            }).join('')}
+          </div>
+        </div>
+
+        <div class="field">
+          <label>Media &amp; Storage</label>
+          <div class="chip-grid">
+            ${CONSOLE_MEDIA.filter(m => d.year >= m.year - 2).map(m => {
+              const eraOk = d.year >= m.year;
+              const unlocked = state.unlockedHwParts.includes(m.id);
+              return `<button class="choice-chip ${cf.media === m.id ? 'selected' : ''} ${eraOk && unlocked ? '' : 'locked'}" onclick="pickHwPart('media','${m.id}',${m.year},${m.rp})">
+                ${!eraOk ? `⏳ ${m.name} (${m.year})` : (!unlocked ? `🔬 ${m.name} (${m.rp} RP)` : `${m.name} • Pwr ${m.power}`)}
+              </button>`;
+            }).join('')}
+          </div>
+        </div>
+
+        <div class="slider-row">
+          <div class="slider-head">
+            <span>Retail Price: <strong>$${cf.price}</strong></span>
+            <span class="pill ${unitMargin >= 0 ? 'green' : 'amber'}">${unitMargin >= 0 ? `+$${unitMargin}/unit` : `-$${Math.abs(unitMargin)}/unit (Loss Leader)`}</span>
+          </div>
+          <input type="range" min="${minPrice}" max="${maxPrice}" step="10" value="${cf.price}" oninput="setConsolePrice(this.value)">
+          <div class="small muted">Manufacturing cost: <strong>$${unitCost}/unit</strong>. Lower prices sell faster &amp; grow 3rd-party game royalties!</div>
+        </div>
+
+        <div class="divider"></div>
+        <div class="row" style="margin-bottom:10px;">
+          <span class="muted">Hardware R&amp;D Budget</span>
+          <strong style="font-size:1.05rem;color:${state.cash >= rdCost ? '#15803d' : '#dc2626'}">${fmtCash(rdCost)}</strong>
+        </div>
+        <button class="btn btn-teal btn-block" onclick="beginConsoleDevelopment()" ${state.cash < rdCost ? 'disabled' : ''}>
+          🕹️ Start Hardware R&amp;D (${rdWeeks} Weeks)
+        </button>
+      </div>
+    `;
+  }
+
+  window.setFormTitle = function(v) { state.form.title = v; };
+  window.setConsoleName = function(v) { state.consoleForm.name = v; };
 
   window.randomizeTitle = function() {
     SFX.click();
     state.form.title = randTitle();
+    state.form.ipId = '';
+    renderDevelopTab();
+  };
+
+  window.randomizeConsoleName = function() {
+    SFX.click();
+    state.consoleForm.name = randConsoleName();
     renderDevelopTab();
   };
 
   window.setForm = function(k, v) {
     SFX.click();
     state.form[k] = v;
+    renderDevelopTab();
+  };
+
+  window.setConsoleForm = function(k, v) {
+    SFX.click();
+    state.consoleForm[k] = v;
+    renderDevelopTab();
+  };
+
+  window.setConsolePrice = function(v) {
+    state.consoleForm.price = Number(v);
+    renderDevelopTab();
+  };
+
+  window.pickConsoleType = function(id) {
+    const t = CONSOLE_TYPES.find(x => x.id === id);
+    if (!t) return;
+    if (getDateParts().year < t.unlockY) {
+      showToast(`${t.name} hardware unlocks in ${t.unlockY}!`);
+      return;
+    }
+    SFX.click();
+    state.consoleForm.type = id;
+    renderDevelopTab();
+  };
+
+  window.pickHwPart = function(slot, id, unlockY, rpCost) {
+    if (getDateParts().year < unlockY) {
+      showToast(`This component becomes available in ${unlockY}!`);
+      return;
+    }
+    if (state.unlockedHwParts.includes(id)) {
+      SFX.click();
+      state.consoleForm[slot] = id;
+      renderDevelopTab();
+      return;
+    }
+    if (state.rp < rpCost) {
+      showToast(`Need ${rpCost} RP to research this hardware part!`);
+      return;
+    }
+    state.rp -= rpCost;
+    state.unlockedHwParts.push(id);
+    state.consoleForm[slot] = id;
+    SFX.coin();
+    showToast('Researched new console component!');
+    saveGame();
+    renderAll();
+  };
+
+  window.pickFranchiseIP = function(ipId) {
+    SFX.click();
+    state.form.ipId = ipId;
+    if (!ipId) {
+      state.form.title = randTitle();
+      renderDevelopTab();
+      return;
+    }
+    if (ipId.startsWith('orig_')) {
+      const g = state.games.find(x => x.id === ipId.slice(5));
+      if (g) {
+        const nextNum = (g.seqCount || 1) + 1;
+        state.form.title = `${g.title} ${toRoman(nextNum)}`;
+        state.form.topic = g.topic;
+        state.form.genre = g.genre;
+        state.form.audience = g.audience;
+      }
+    } else {
+      const ip = state.ownedIPs.find(x => x.id === ipId);
+      if (ip) {
+        const nextNum = (ip.seqNum || 1) + 1;
+        state.form.title = `${ip.name} ${toRoman(nextNum)}`;
+        if (!state.unlockedTopics.includes(ip.topic)) state.unlockedTopics.push(ip.topic);
+        state.form.topic = ip.topic;
+        state.form.genre = ip.genre;
+        state.form.audience = ip.audience;
+      }
+    }
+    renderDevelopTab();
+  };
+
+  window.togglePlatform = function(id) {
+    SFX.click();
+    const list = state.form.platforms || [];
+    const idx = list.indexOf(id);
+    if (idx !== -1) {
+      if (list.length === 1) { showToast('Select at least 1 console!'); return; }
+      list.splice(idx, 1);
+    } else {
+      if (list.length >= 4) { showToast('Maximum 4 consoles per game!'); return; }
+      list.push(id);
+    }
+    state.form.platforms = list;
     renderDevelopTab();
   };
 
@@ -1608,10 +2317,7 @@
     }
     const t = TOPICS.find(x => x.id === id);
     if (!t) return;
-    if (state.rp < t.rp) {
-      showToast(`Need ${t.rp} RP to research ${t.name}!`);
-      return;
-    }
+    if (state.rp < t.rp) { showToast(`Need ${t.rp} RP to research ${t.name}!`); return; }
     SFX.coin();
     state.rp -= t.rp;
     state.unlockedTopics.push(id);
@@ -1624,44 +2330,67 @@
   window.beginGameDevelopment = function() {
     const f = state.form;
     const title = (f.title || '').trim() || randTitle();
+    const availPlats = getAvailablePlatforms();
+    const selectedPlats = (f.platforms || []).map(id => availPlats.find(p => p.id === id)).filter(Boolean);
+    if (selectedPlats.length === 0) return;
+
     const sizeObj = SIZES[f.size];
     const mktObj = MARKETING.find(m => m.id === f.marketing) || MARKETING[0];
-    const platObj = PLATFORMS.find(p => p.id === f.platform);
-    const needLicense = !state.unlockedPlatforms.includes(f.platform);
-    const totalCost = sizeObj.cost + mktObj.cost + (needLicense ? platObj.license : 0);
+    let licenseCost = 0;
+    const newlyLicensed = [];
+    selectedPlats.forEach(p => {
+      if (!p.isCustom && !state.unlockedPlatforms.includes(p.id)) {
+        licenseCost += p.license;
+        newlyLicensed.push(p);
+      }
+    });
 
-    if (state.cash < totalCost) {
-      showToast('Not enough cash for this project!');
-      return;
-    }
+    const extraPlats = Math.max(0, selectedPlats.length - 1);
+    const portCost = Math.round(sizeObj.cost * 0.25 * extraPlats);
+    const totalWeeks = sizeObj.weeks + extraPlats * 2;
+    const totalCost = sizeObj.cost + portCost + mktObj.cost + licenseCost;
+
+    if (state.cash < totalCost) { showToast('Not enough cash for this project!'); return; }
 
     state.cash -= totalCost;
-    if (needLicense) {
-      state.unlockedPlatforms.push(f.platform);
-      showToast(`Acquired ${platObj.name} dev license!`);
+    newlyLicensed.forEach(p => state.unlockedPlatforms.push(p.id));
+    if (newlyLicensed.length > 0) showToast(`Licensed ${newlyLicensed.map(p => p.name).join(', ')}!`);
+
+    // Franchise sequel hype bonus
+    let ipHype = 0;
+    if (f.ipId) {
+      if (f.ipId.startsWith('orig_')) {
+        ipHype = 28;
+      } else {
+        const ip = state.ownedIPs.find(x => x.id === f.ipId);
+        if (ip) ipHype = ip.hypeBonus || 25;
+      }
     }
 
+    const mktMult = 1 + ((state.upgrades.marketing || 1) - 1) * 0.16;
     const boothHype = (state.expoBooth && state.expoBooth.year === getDateParts().year) ? state.expoBooth.hype : 0;
 
     state.activeProject = {
       id: 'g_' + Date.now(),
       isEdition: false,
+      isConsole: false,
       title,
+      ipId: f.ipId || '',
       topic: f.topic,
       genre: f.genre,
       audience: f.audience,
       size: f.size,
-      platform: f.platform,
+      platforms: selectedPlats.map(p => p.id),
       engineId: f.engineId,
       cost: totalCost,
-      totalWeeks: sizeObj.weeks,
+      totalWeeks,
       progress: 0,
       stage: 0,
       sliders: [55, 55, 55, 55, 55, 55, 55, 55, 55],
       designPts: 0,
       techPts: 0,
       bugs: 0,
-      hype: mktObj.hype + Math.min(40, state.fans / 400) + boothHype,
+      hype: (mktObj.hype + Math.min(45, state.fans / 350) + boothHype + ipHype) * mktMult,
       polishing: false,
       awaitingSliders: true
     };
@@ -1669,6 +2398,57 @@
     SFX.pop();
     switchTab('studio');
     openSliderModal(0);
+    saveGame();
+  };
+
+  window.beginConsoleDevelopment = function() {
+    const cf = state.consoleForm;
+    const name = (cf.name || '').trim() || randConsoleName();
+    const typeObj = CONSOLE_TYPES.find(t => t.id === cf.type) || CONSOLE_TYPES[0];
+    const cpuObj = CONSOLE_CPUS.find(c => c.id === cf.cpu) || CONSOLE_CPUS[0];
+    const gpuObj = CONSOLE_GPUS.find(g => g.id === cf.gpu) || CONSOLE_GPUS[0];
+    const medObj = CONSOLE_MEDIA.find(m => m.id === cf.media) || CONSOLE_MEDIA[0];
+
+    const rdCost = typeObj.baseRD + cpuObj.rd + gpuObj.rd + medObj.rd;
+    const unitCost = typeObj.unitOverhead + cpuObj.unitCost + gpuObj.unitCost + medObj.unitCost;
+    const totalPower = cpuObj.power + gpuObj.power + medObj.power;
+    const rdWeeks = Math.max(10, Math.round(18 - ((state.upgrades.hardwarelab || 1) - 1) * 1.5));
+
+    if (state.cash < rdCost) { showToast(`Need ${fmtCash(rdCost)} for Hardware R&D!`); return; }
+
+    state.cash -= rdCost;
+    const mktMult = 1 + ((state.upgrades.marketing || 1) - 1) * 0.16;
+
+    state.activeProject = {
+      id: 'con_' + Date.now(),
+      isConsole: true,
+      isEdition: false,
+      title: name,
+      type: cf.type,
+      typeName: typeObj.name,
+      color: cf.color,
+      cpuName: cpuObj.name,
+      gpuName: gpuObj.name,
+      mediaName: medObj.name,
+      power: totalPower,
+      unitCost,
+      price: cf.price,
+      shareMult: typeObj.shareMult,
+      cost: rdCost,
+      totalWeeks: rdWeeks,
+      progress: 0,
+      stage: 0,
+      designPts: 10,
+      techPts: 10,
+      bugs: 0,
+      hype: (35 + Math.min(60, state.fans / 250)) * mktMult,
+      polishing: false,
+      awaitingSliders: false
+    };
+
+    SFX.fanfare();
+    switchTab('studio');
+    showToast(`Started Hardware R&D for ${name}!`);
     saveGame();
   };
 
@@ -1695,8 +2475,7 @@
             <span>${label} <span class="hint-badge ${h.cls}">${h.text}</span></span>
             <span id="slVal_${idx}">${val}%</span>
           </div>
-          <input type="range" min="10" max="100" step="5" value="${val}"
-            oninput="updateSlider(${idx}, this.value)">
+          <input type="range" min="10" max="100" step="5" value="${val}" oninput="updateSlider(${idx}, this.value)">
         </div>
       `;
     }).join('');
@@ -1708,9 +2487,7 @@
       </div>
       <p class="muted" style="margin-top:0;">Allocate focus for <strong>${escapeHtml(p.title)}</strong>. Generate Game Reports in Library to permanently reveal <code>+++</code> / <code>--</code> genre hints.</p>
       ${rowsHtml}
-      <button class="btn btn-primary btn-block" onclick="confirmSliders(${stageIdx})">
-        ✅ Confirm Stage ${stageIdx + 1} Focus
-      </button>
+      <button class="btn btn-primary btn-block" onclick="confirmSliders(${stageIdx})">✅ Confirm Stage ${stageIdx + 1} Focus</button>
     `);
   }
 
@@ -1732,48 +2509,134 @@
   };
 
   /* =========================================================
-     RELEASE & 4-CRITIC REVIEW SYSTEM
+     RELEASE & 4-CRITIC REVIEW SYSTEM (GAMES, EDITIONS, CONSOLES)
      ========================================================= */
   window.releaseActiveProject = function() {
     const p = state.activeProject;
     if (!p) return;
 
+    const nowW = state.totalWeeks;
+    const d = getDateParts(nowW);
+    const storeMult = 1 + ((state.upgrades.digitalstore || 1) - 1) * 0.09;
+    const mktLegBonus = Math.round(((state.upgrades.marketing || 1) - 1) * 2);
+
+    if (p.isConsole) {
+      // CUSTOM CONSOLE HARDWARE LAUNCH
+      const hwBonus = 1 + ((state.upgrades.hardwarelab || 1) - 1) * 0.12;
+      const eraRatio = Math.min(1.45, (p.power * hwBonus) / Math.max(15, d.era.techStd));
+      const priceRatio = p.price / Math.max(40, p.unitCost);
+      const valueMod = priceRatio <= 1.15 ? 1.12 : (priceRatio <= 1.55 ? 1.0 : (priceRatio <= 1.9 ? 0.88 : 0.72));
+      const craftBonus = Math.min(1.4, (p.designPts + p.techPts) / 110);
+      const bugPenalty = Math.min(2.4, p.bugs * 0.15);
+
+      const raw = (3.4 + eraRatio * 3.8 + craftBonus) * valueMod - bugPenalty;
+      const score = Math.max(2.0, Math.min(10.0, Number(raw.toFixed(1))));
+
+      const consoleObj = {
+        id: p.id,
+        name: p.title,
+        type: p.type,
+        typeName: p.typeName,
+        color: p.color,
+        cpuName: p.cpuName,
+        gpuName: p.gpuName,
+        mediaName: p.mediaName,
+        power: p.power,
+        unitCost: p.unitCost,
+        price: p.price,
+        score,
+        rdCost: p.cost,
+        units: 0,
+        profit: -p.cost,
+        royaltiesEarned: 0,
+        popularity: Math.min(100, Math.round(52 + score * 4.5 + p.hype * 0.2)),
+        decayRate: score >= 8.5 ? 0.34 : (score >= 7.0 ? 0.55 : 0.95),
+        onMarket: true,
+        retired: false,
+        weeksOnMarket: 0,
+        weeklySales: [],
+        releaseWeek: nowW,
+        releaseYear: d.year,
+        shareMult: p.shareMult
+      };
+
+      state.customConsoles.unshift(consoleObj);
+      state.fans += Math.round(600 * (score / 6));
+      state.activeProject = null;
+      SFX.fanfare();
+      saveGame();
+      showReviewModal(consoleObj, 'console');
+      renderAll();
+      return;
+    }
+
     let score = 5.0;
     let releaseObj;
-    const nowW = state.totalWeeks;
 
     if (!p.isEdition) {
       const genre = GENRES.find(g => g.id === p.genre);
       const sizeObj = SIZES[p.size];
-      const platObj = PLATFORMS.find(pl => pl.id === p.platform);
       const topicObj = TOPICS.find(t => t.id === p.topic);
       const engObj = state.engines.find(e => e.id === p.engineId) || { tech: 10 };
+      const availPlats = getAvailablePlatforms();
+      const selPlats = p.platforms.map(id => availPlats.find(x => x.id === id)).filter(Boolean);
 
       let diffSum = 0;
-      for (let i = 0; i < 9; i++) {
-        diffSum += Math.abs(p.sliders[i] - genre.weights[i]);
-      }
+      for (let i = 0; i < 9; i++) diffSum += Math.abs(p.sliders[i] - genre.weights[i]);
       const sliderAccuracy = Math.max(0.35, 1 - diffSum / 600);
 
       const totalQuality = p.designPts + p.techPts + engObj.tech * 0.6;
       const qualityRatio = Math.min(1.45, totalQuality / sizeObj.targetPts);
-
       const combo = getComboMultiplier(p.topic, p.genre);
       state.comboMemory[`${p.topic}_${p.genre}`] = combo.label;
 
-      const platBonus = platObj.genres.includes(p.genre) ? 1.08 : 0.96;
+      const anyGenreMatch = selPlats.some(pl => pl.genres.includes(p.genre));
+      const platBonus = anyGenreMatch ? 1.07 : 0.97;
       const audBonus = topicObj.aud === p.audience ? 1.07 : 0.97;
       const bugPenalty = Math.min(2.6, p.bugs * 0.14);
 
       const raw = (2.8 + qualityRatio * 4.5) * sliderAccuracy * combo.mult * platBonus * audBonus - bugPenalty;
       score = Math.max(1.5, Math.min(10.0, Number(raw.toFixed(1))));
 
+      // Multi-platform combined market reach
+      selPlats.sort((a, b) => b.share - a.share);
+      let combinedShare = 0;
+      selPlats.forEach((pl, i) => {
+        combinedShare += pl.share * (i === 0 ? 1.0 : (i === 1 ? 0.8 : (i === 2 ? 0.65 : 0.55)));
+      });
+      if (combinedShare < 20) combinedShare = 24;
+
       const baseUnits = Math.round(
-        (2200 + state.fans * 1.45 + p.hype * 140) *
+        (2400 + state.fans * 1.45 + p.hype * 150) *
         sizeObj.mult *
-        (platObj.share / 30) *
+        (combinedShare / 28) *
         Math.pow(score / 6.2, 2.2)
       );
+
+      // Update sequel counter if built on an owned IP
+      if (p.ipId) {
+        if (p.ipId.startsWith('orig_')) {
+          const orig = state.games.find(x => x.id === p.ipId.slice(5));
+          if (orig) orig.seqCount = (orig.seqCount || 1) + 1;
+        } else {
+          const ip = state.ownedIPs.find(x => x.id === p.ipId);
+          if (ip) ip.seqNum = (ip.seqNum || 1) + 1;
+        }
+      }
+
+      // Boost your own console's popularity if released on it (bigger boost for Exclusives!)
+      const customHits = selPlats.filter(pl => pl.isCustom);
+      if (customHits.length > 0 && score >= 7.0) {
+        const isExcl = selPlats.length === 1;
+        customHits.forEach(ch => {
+          const con = state.customConsoles.find(c => c.id === ch.id);
+          if (con && con.onMarket) {
+            const boost = (isExcl ? 24 : 11) * (score / 8);
+            con.popularity = Math.min(100, con.popularity + boost);
+            showToast(`🔥 ${p.title} boosted ${con.name} popularity (+${Math.round(boost)}%)!`);
+          }
+        });
+      }
 
       releaseObj = {
         id: p.id,
@@ -1782,29 +2645,32 @@
         genre: p.genre,
         audience: p.audience,
         size: p.size,
-        platform: p.platform,
+        platforms: p.platforms,
+        platform: p.platforms[0],
         score,
         cost: p.cost,
         units: 0,
         revenue: 0,
-        targetUnits: Math.max(800, baseUnits),
-        unitPrice: 12 + p.size * 10,
+        targetUnits: Math.max(900, baseUnits),
+        unitPrice: Math.round((12 + p.size * 10) * storeMult),
         onMarket: true,
         weeksOnMarket: 0,
-        maxSalesWeeks: 14 + p.size * 2,
+        maxSalesWeeks: 14 + p.size * 2 + mktLegBonus,
         weeklySales: [],
         releaseWeek: nowW,
-        releaseYear: getDateParts(nowW).year,
+        releaseYear: d.year,
         reportDone: false,
         wonGOTY: false,
+        seqCount: 1,
         editions: []
       };
 
       state.games.unshift(releaseObj);
-      const fanGain = Math.round((score >= 7.5 ? 240 : 40) * (score / 5) * sizeObj.mult);
-      state.fans += fanGain;
+      state.fans += Math.round((score >= 7.5 ? 250 : 45) * (score / 5) * sizeObj.mult * (1 + (selPlats.length - 1) * 0.25));
+      state.form.ipId = '';
       window.GameBridge.submitScore('top_game_score', Math.round(score * 10));
     } else {
+      // EDITION RE-RELEASE
       const parent = state.games.find(g => g.id === p.parentId);
       const edDef = EDITION_DEFS.find(e => e.id === p.editionId);
       const existingCount = parent ? parent.editions.length : 0;
@@ -1818,7 +2684,7 @@
       score = Math.max(3.0, Math.min(10.0, Number(raw.toFixed(1))));
 
       let targetUnits = Math.round((parent ? parent.targetUnits : 15000) * edDef.salesMult * (score / 7.5));
-      let unitPrice = 18 + (parent ? parent.size * 9 : 10);
+      let unitPrice = Math.round((18 + (parent ? parent.size * 9 : 10)) * storeMult);
       if (p.printRun) {
         targetUnits = Math.min(p.printRun.qty, Math.round(p.printRun.qty * Math.min(1.0, (score / 7.8) * (0.65 + state.fans / 25000))));
         unitPrice = p.printRun.marginPerUnit + 25;
@@ -1840,33 +2706,44 @@
         printRunQty: p.printRun ? p.printRun.qty : null,
         onMarket: true,
         weeksOnMarket: 0,
-        maxSalesWeeks: 12,
+        maxSalesWeeks: 12 + mktLegBonus,
         weeklySales: [],
         releaseWeek: nowW,
-        releaseYear: getDateParts(nowW).year
+        releaseYear: d.year
       };
 
       if (parent) parent.editions.push(releaseObj);
-      const fanGain = Math.round(350 * edDef.fanBoost * (score / 7));
-      state.fans += fanGain;
+      state.fans += Math.round(350 * edDef.fanBoost * (score / 7));
       if (p.editionId === 'goty') window.GameBridge.unlockAchievement('released_goty_edition');
     }
 
     state.activeProject = null;
     SFX.fanfare();
     saveGame();
-    showReviewModal(releaseObj, p.isEdition);
+    showReviewModal(releaseObj, p.isEdition ? 'edition' : 'game');
     renderAll();
   };
 
-  function showReviewModal(release, isEdition) {
-    const quotesGood = isEdition
-      ? ['An essential re-release that honors a modern classic!', 'Packed with value—fans will double-dip gladly.', 'Golden polish from start to finish.', 'Sets the gold standard for special editions.']
-      : ['Instant classic—couldn’t put the controller down!', 'Brilliant design synergy and crisp execution.', 'A defining triumph for this studio.', 'Pure magic from opening screen to credits.'];
-    const quotesMid = isEdition
-      ? ['Solid extras for dedicated fans.', 'Nice upgrades, though familiar territory.', 'A worthwhile package if you missed launch.', 'Polished presentation with minor fatigue.']
-      : ['Fun core loop with a few rough edges.', 'A respectable effort with real charm.', 'Good bones—sequel potential is huge.', 'Enjoyable ride despite minor pacing dips.'];
-    const quotesBad = ['Needed more time in the oven.', 'Clashing mechanics hold this back.', 'Buggy launch dampens the fun.', 'Ambitious, but misses the mark.'];
+  function showReviewModal(release, mode) {
+    const title = release.title || release.name;
+    let badgeText = '🗞️ LAUNCH REVIEWS';
+    let badgeCls = 'amber';
+    if (mode === 'edition') { badgeText = '✨ EDITION LAUNCH REVIEWS'; badgeCls = 'gold'; }
+    if (mode === 'console') { badgeText = '🕹️ HARDWARE LAUNCH REVIEWS'; badgeCls = 'teal'; }
+
+    const quotesGood = mode === 'console'
+      ? ['A generational leap in hardware engineering!', 'Incredible power for the price—flying off shelves!', 'Every third-party studio wants to build for this.', 'Future classic hardware with years of life ahead.']
+      : (mode === 'edition'
+        ? ['An essential re-release that honors a modern classic!', 'Packed with value—fans will double-dip gladly.', 'Golden polish from start to finish.', 'Sets the gold standard for special editions.']
+        : ['Instant classic—couldn’t put the controller down!', 'Brilliant design synergy and crisp execution.', 'A defining triumph for this studio.', 'Pure magic from opening screen to credits.']);
+
+    const quotesMid = mode === 'console'
+      ? ['Solid console, though slightly pricey for its era.', 'Good specs—needs killer exclusives to soar.', 'Reliable hardware with respectable appeal.', 'A strong contender in a crowded market.']
+      : ['Fun experience with a few rough edges.', 'A respectable effort with real charm.', 'Good bones—sequel potential is huge.', 'Enjoyable ride despite minor dips.'];
+
+    const quotesBad = mode === 'console'
+      ? ['Underpowered for this year’s tech standards.', 'Overpriced hardware struggles to win buyers.', 'Early hardware glitches hurt launch hype.', 'Tough sell against rival consoles.']
+      : ['Needed more time in the oven.', 'Clashing mechanics hold this back.', 'Buggy launch dampens the fun.', 'Ambitious, but misses the mark.'];
 
     const scores = CRITICS.map((c, i) => {
       const jitter = (i % 2 === 0 ? 0.4 : -0.3) + (Math.random() * 0.8 - 0.4);
@@ -1877,8 +2754,8 @@
 
     openModal(`
       <div style="text-align:center;margin-bottom:10px;">
-        <span class="pill ${isEdition ? 'gold' : 'amber'}">${isEdition ? '✨ EDITION LAUNCH REVIEWS' : '🗞️ LAUNCH REVIEWS'}</span>
-        <h2 style="margin:6px 0 2px;font-size:1.25rem;">${escapeHtml(release.title)}</h2>
+        <span class="pill ${badgeCls}">${badgeText}</span>
+        <h2 style="margin:6px 0 2px;font-size:1.22rem;">${escapeHtml(title)}</h2>
         <div class="muted">Overall Critic Rating: <strong style="color:var(--ink);font-size:1rem;">${release.score.toFixed(1)} / 10</strong></div>
       </div>
       <div id="criticList">
@@ -1905,7 +2782,7 @@
   }
 
   /* =========================================================
-     TAB 3: LIBRARY & 7 GAME EDITIONS SYSTEM
+     TAB 3: LIBRARY (GAMES + CUSTOM CONSOLES + OWNED IPS)
      ========================================================= */
   function getAllReleases() {
     const out = [];
@@ -1938,12 +2815,84 @@
 
   function renderLibraryTab() {
     const el = document.getElementById('libraryContent');
+
+    if (libSub === 'consoles') {
+      if (state.customConsoles.length === 0) {
+        el.innerHTML = `
+          <div class="card" style="text-align:center;">
+            <h3 class="card-title" style="margin-bottom:6px;">No Custom Consoles Yet</h3>
+            <p class="muted">Build your own gaming console to earn hardware profits, 3rd-party game royalties, and release $0-license exclusives!</p>
+            <button class="btn btn-teal" onclick="openDevelopSub('console')">🕹️ Design Your First Console</button>
+          </div>
+        `;
+        return;
+      }
+      el.innerHTML = state.customConsoles.map(c => `
+        <div class="card" style="border-left:5px solid ${c.color};">
+          <div class="card-header" style="margin-bottom:6px;">
+            <div>
+              <h3 class="card-title">🕹️ ${escapeHtml(c.name)}</h3>
+              <div class="small muted">${c.typeName} • Launched ${c.releaseYear} • $${c.price} (Cost $${c.unitCost})</div>
+            </div>
+            <span class="pill ${c.onMarket ? 'teal' : ''}">${c.onMarket ? `Active • ${Math.round(c.popularity)}%` : 'Retired'}</span>
+          </div>
+          <div class="small muted" style="margin-bottom:8px;">${c.cpuName} • ${c.gpuName} • ${c.mediaName}</div>
+          <div class="grid-3 small" style="margin-bottom:8px;">
+            <div><div class="muted">Units Sold</div><strong>${fmtNum(c.units)}</strong></div>
+            <div><div class="muted">3rd-Party Royalties</div><strong style="color:#2563eb">${fmtCash(c.royaltiesEarned || 0)}</strong></div>
+            <div><div class="muted">Net Profit</div><strong style="color:${c.profit >= 0 ? '#15803d' : '#dc2626'}">${fmtCash(c.profit)}</strong></div>
+          </div>
+          ${c.onMarket ? `
+            <div class="grid-2">
+              <button class="btn btn-primary btn-sm" onclick="boostConsoleMarketing('${c.id}')" ${state.cash < 35000 ? 'disabled' : ''}>📣 Ad Push ($35K)</button>
+              <button class="btn btn-secondary btn-sm" onclick="retireConsole('${c.id}')">📦 Retire Console</button>
+            </div>
+          ` : ''}
+        </div>
+      `).join('');
+      return;
+    }
+
+    if (libSub === 'ips') {
+      if (state.ownedIPs.length === 0) {
+        el.innerHTML = `
+          <div class="card" style="text-align:center;">
+            <h3 class="card-title" style="margin-bottom:6px;">IP Vault Empty</h3>
+            <p class="muted">Buy rival publishers in <strong>Empire → Publishers</strong> to take over their legendary franchises and develop official sequels!</p>
+            <button class="btn btn-primary" onclick="openEmpireSub('publishers')">🏢 Browse Rival Publishers</button>
+          </div>
+        `;
+        return;
+      }
+      el.innerHTML = state.ownedIPs.map(ip => {
+        const topic = TOPICS.find(t => t.id === ip.topic);
+        const genre = GENRES.find(g => g.id === ip.genre);
+        return `
+          <div class="card" style="border-left:5px solid #7c3aed;">
+            <div class="card-header" style="margin-bottom:6px;">
+              <div>
+                <h3 class="card-title">💎 ${escapeHtml(ip.name)}</h3>
+                <div class="small muted">Acquired from ${escapeHtml(ip.fromPublisher)} • ${topic ? topic.name : ip.topic} ${genre ? genre.name : ip.genre}</div>
+              </div>
+              <span class="pill purple">+${ip.hypeBonus} Hype</span>
+            </div>
+            <div class="row">
+              <span class="small muted">Next Installment: <strong>${escapeHtml(ip.name)} ${toRoman((ip.seqNum || 1) + 1)}</strong></span>
+              <button class="btn btn-primary btn-sm" onclick="launchIPSequel('${ip.id}')">🎮 Make Sequel</button>
+            </div>
+          </div>
+        `;
+      }).join('');
+      return;
+    }
+
+    // GAMES LIBRARY
     if (state.games.length === 0) {
       el.innerHTML = `
         <div class="card" style="text-align:center;">
           <h3 class="card-title" style="margin-bottom:6px;">Your Game Library is Empty</h3>
           <p class="muted">Ship your first game to unlock Game Reports, franchise stats, and 7 special Game Editions!</p>
-          <button class="btn btn-primary" onclick="switchTab('develop')">🎮 Create Your First Game</button>
+          <button class="btn btn-primary" onclick="openDevelopSub('game')">🎮 Create Your First Game</button>
         </div>
       `;
       return;
@@ -1953,7 +2902,7 @@
     el.innerHTML = state.games.map(g => {
       const genre = GENRES.find(x => x.id === g.genre);
       const topic = TOPICS.find(x => x.id === g.topic);
-      const plat = PLATFORMS.find(x => x.id === g.platform);
+      const platNames = (g.platforms || [g.platform]).map(getPlatformName).join(', ');
       const eds = g.editions || [];
       const combUnits = g.units + eds.reduce((a, e) => a + e.units, 0);
       const combRev = g.revenue + eds.reduce((a, e) => a + e.revenue, 0);
@@ -1964,7 +2913,8 @@
           <div class="card-header" style="margin-bottom:6px;">
             <div>
               <h3 class="card-title">${g.wonGOTY ? '🏆 ' : ''}${escapeHtml(g.title)}</h3>
-              <div class="small muted">${topic ? topic.name : ''} • ${genre ? genre.name : ''} • ${plat ? plat.name : ''} • Y${g.releaseYear}</div>
+              <div class="small muted">${topic ? topic.name : ''} • ${genre ? genre.name : ''} • ${g.releaseYear}</div>
+              <div class="small muted">Consoles: <strong>${escapeHtml(platNames)}</strong></div>
             </div>
             <span class="pill ${g.score >= 8.5 ? 'green' : (g.score >= 7 ? 'amber' : 'red')}">${g.score.toFixed(1)}/10</span>
           </div>
@@ -1976,8 +2926,7 @@
           </div>
 
           <div class="grid-2">
-            <button class="btn ${readyEds.some(e => e.id === 'goty') ? 'btn-gold' : 'btn-primary'} btn-sm"
-              onclick="openEditionsModal('${g.id}')">
+            <button class="btn ${readyEds.some(e => e.id === 'goty') ? 'btn-gold' : 'btn-primary'} btn-sm" onclick="openEditionsModal('${g.id}')">
               ✨ Editions ${readyEds.length > 0 ? `(${readyEds.length} Ready)` : ''}
             </button>
             ${!g.reportDone
@@ -2004,6 +2953,34 @@
       `;
     }).join('');
   }
+
+  window.boostConsoleMarketing = function(id) {
+    const c = state.customConsoles.find(x => x.id === id);
+    if (!c || !c.onMarket || state.cash < 35000) return;
+    state.cash -= 35000;
+    c.profit -= 35000;
+    c.popularity = Math.min(100, c.popularity + 26);
+    SFX.coin();
+    showToast(`📣 Ad campaign boosted ${c.name} popularity!`);
+    saveGame();
+    renderAll();
+  };
+
+  window.retireConsole = function(id) {
+    const c = state.customConsoles.find(x => x.id === id);
+    if (!c) return;
+    c.onMarket = false;
+    c.retired = true;
+    SFX.click();
+    showToast(`Retired ${c.name} (${fmtNum(c.units)} lifetime units).`);
+    saveGame();
+    renderAll();
+  };
+
+  window.launchIPSequel = function(ipId) {
+    pickFranchiseIP(ipId);
+    openDevelopSub('game');
+  };
 
   window.generateGameReport = function(gameId) {
     const g = state.games.find(x => x.id === gameId);
@@ -2088,43 +3065,33 @@
         <h3 class="card-title">✨ Editions — ${escapeHtml(g.title)}</h3>
         <button class="icon-btn" onclick="closeModal()">✕</button>
       </div>
-      ${hasFatigue ? `<div class="fatigue-banner">⚠️ Fan Fatigue Warning: Releasing another edition of ${escapeHtml(g.title)} so soon will reduce critic scores! Wait a few months for full hype.</div>` : ''}
+      ${hasFatigue ? `<div class="fatigue-banner">⚠️ Fan Fatigue Warning: Releasing another edition of ${escapeHtml(g.title)} so soon will reduce critic scores!</div>` : ''}
       ${state.activeProject || state.activeContract ? `<div class="fatigue-banner" style="background:#fef3c7;border-color:#f59e0b;color:#92400e;">Finish your current active project before launching an edition.</div>` : ''}
       ${listHtml}
     `);
   };
 
   window.startEditionProject = function(gameId, editionId, printRunId = null) {
-    if (state.activeProject || state.activeContract) {
-      showToast('Finish your current active project first!');
-      return;
-    }
+    if (state.activeProject || state.activeContract) { showToast('Finish your current active project first!'); return; }
     const g = state.games.find(x => x.id === gameId);
     const ed = EDITION_DEFS.find(x => x.id === editionId);
     if (!g || !ed) return;
 
     const printRun = printRunId ? PRINT_RUNS.find(pr => pr.id === printRunId) : null;
     const cost = printRun ? printRun.cost : Math.round(SIZES[g.size].cost * ed.costFactor);
-
-    if (state.cash < cost) {
-      showToast(`Need ${fmtCash(cost)} to produce ${ed.name}!`);
-      return;
-    }
+    if (state.cash < cost) { showToast(`Need ${fmtCash(cost)} to produce ${ed.name}!`); return; }
 
     state.cash -= cost;
     const suffixMap = {
-      deluxe: 'Deluxe Edition',
-      directors: "Director's Cut",
-      goty: 'GOTY Edition',
-      collectors: "Collector's Edition",
-      complete: 'Complete Edition',
-      remastered: 'Remastered',
-      anniversary: 'Anniversary Edition'
+      deluxe: 'Deluxe Edition', directors: "Director's Cut", goty: 'GOTY Edition',
+      collectors: "Collector's Edition", complete: 'Complete Edition',
+      remastered: 'Remastered', anniversary: 'Anniversary Edition'
     };
 
     state.activeProject = {
       id: 'edp_' + Date.now(),
       isEdition: true,
+      isConsole: false,
       parentId: g.id,
       editionId: ed.id,
       editionName: ed.name,
@@ -2153,43 +3120,141 @@
   };
 
   /* =========================================================
-     TAB 4: TEAM & RESEARCH
+     TAB 4: EMPIRE (UPGRADES + PUBLISHERS M&A + TEAM)
      ========================================================= */
-  function refreshCandidates() {
-    const colors = ['#2563eb', '#16a34a', '#7c3aed', '#db2777', '#0891b2', '#ea580c'];
-    const tierMult = 1 + state.tier * 0.45;
-    state.candidates = Array.from({ length: 3 }, (_, i) => {
-      const name = CANDIDATE_NAMES[Math.floor(Math.random() * CANDIDATE_NAMES.length)];
-      const role = CANDIDATE_ROLES[Math.floor(Math.random() * CANDIDATE_ROLES.length)];
-      const design = Math.round((16 + Math.random() * 22) * tierMult);
-      const tech = Math.round((16 + Math.random() * 22) * tierMult);
-      const speed = Math.round((16 + Math.random() * 20) * tierMult);
-      const research = Math.round((14 + Math.random() * 18) * tierMult);
-      const power = design + tech + speed + research;
-      return {
-        id: 'cand_' + Date.now() + '_' + i,
-        name,
-        role,
-        design,
-        tech,
-        speed,
-        research,
-        hireCost: Math.round(power * 180),
-        salary: Math.round(power * 28),
-        avatar: colors[Math.floor(Math.random() * colors.length)]
-      };
-    });
+  function renderEmpireTab() {
+    const el = document.getElementById('empireContent');
+    if (empSub === 'upgrades') renderUpgradesSub(el);
+    else if (empSub === 'publishers') renderPublishersSub(el);
+    else renderTeamSub(el);
   }
 
-  function renderTeamTab() {
-    const el = document.getElementById('teamContent');
+  function renderUpgradesSub(el) {
     const tier = STUDIO_TIERS[state.tier];
-    const stats = getStudioStats();
+    const nextTier = STUDIO_TIERS[state.tier + 1];
+    const canExpand = (state.extraDesks || 0) < tier.maxExpand;
+    const expandCost = Math.round(tier.expandCost * Math.pow(1.6, state.extraDesks || 0));
 
     el.innerHTML = `
       <div class="card">
         <div class="card-header">
-          <h3 class="card-title">👥 Your Team (${state.staff.length}/${tier.maxStaff})</h3>
+          <h3 class="card-title">${tier.icon} ${tier.name}</h3>
+          <span class="pill amber">${state.staff.length}/${getMaxStaff()} Desks</span>
+        </div>
+        <div class="small muted" style="margin-bottom:10px;">
+          Expand your current workspace for more desks, or move into a larger headquarters to unlock bigger projects.
+        </div>
+        <div class="grid-2">
+          <button class="btn btn-primary btn-sm" onclick="expandOffice()" ${!canExpand || state.cash < expandCost ? 'disabled' : ''}>
+            ${canExpand ? `📐 Enlarge +1 Desk (${fmtCash(expandCost)})` : '✅ Floor Maxed'}
+          </button>
+          <button class="btn btn-gold btn-sm" onclick="buyStudioUpgrade()" ${!nextTier || state.cash < nextTier.cost ? 'disabled' : ''}>
+            ${nextTier ? `🏢 ${nextTier.name} (${fmtCash(nextTier.cost)})` : '🏛️ Max HQ Reached'}
+          </button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <h3 class="card-title">🔧 Studio Department Upgrades</h3>
+          <span class="pill">Lv. 1–5</span>
+        </div>
+        ${DEPT_UPGRADES.map(def => {
+          const lv = state.upgrades[def.id] || 1;
+          const maxed = lv >= def.maxLv;
+          const cost = getDeptUpgradeCost(def, lv);
+          return `
+            <div style="background:var(--bg);border:1px solid var(--card-border);border-radius:12px;padding:10px;margin-bottom:8px;">
+              <div class="row">
+                <div>
+                  <strong>${def.icon} ${def.name} <span class="pill blue">Lv.${lv}</span></strong>
+                  <div class="small muted" style="margin-top:2px;">${def.desc}</div>
+                </div>
+                <button class="btn btn-primary btn-sm" onclick="buyDeptUpgrade('${def.id}')" ${maxed || state.cash < cost ? 'disabled' : ''}>
+                  ${maxed ? 'MAX' : fmtCash(cost)}
+                </button>
+              </div>
+            </div>
+          `;
+        }).join('')}
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <h3 class="card-title">🔬 Engine Tech Research</h3>
+          <span class="pill purple">${state.rp} RP</span>
+        </div>
+        <div class="chip-grid">
+          ${ENGINE_FEATURES.map(ef => {
+            const owned = state.unlockedFeatures.includes(ef.id);
+            return `<button class="choice-chip ${owned ? 'selected' : ''}" onclick="researchFeature('${ef.id}')">
+              ${owned ? '✅ ' : '🔬 '}${ef.name}${owned ? '' : ` (${ef.rp} RP)`}
+            </button>`;
+          }).join('')}
+        </div>
+        <button class="btn btn-secondary btn-block" style="margin-top:10px;" onclick="openEngineModal()">⚙️ Build Custom Engine</button>
+      </div>
+    `;
+  }
+
+  function renderPublishersSub(el) {
+    const y = getDateParts().year;
+    const stats = getStudioStats();
+
+    el.innerHTML = `
+      <div class="card" style="border-color:#7c3aed;">
+        <div class="card-header">
+          <h3 class="card-title">🏢 Publisher Acquisitions (M&amp;A)</h3>
+          <span class="pill green">+${fmtCash(stats.subRoyalties)}/mo</span>
+        </div>
+        <p class="small muted" style="margin:0;">Buy rival game publishers to collect monthly catalog royalties and take over all of their iconic IPs to build hit sequels!</p>
+      </div>
+
+      ${INITIAL_PUBLISHERS.map(pub => {
+        const owned = state.acquiredPublishers.includes(pub.id);
+        const active = y >= pub.founded;
+        const price = getPublisherValuation(pub);
+
+        return `
+          <div class="card" style="border-left:5px solid ${pub.color};${!active ? 'opacity:0.6;' : ''}">
+            <div class="card-header" style="margin-bottom:6px;">
+              <div>
+                <h3 class="card-title">${escapeHtml(pub.name)}</h3>
+                <div class="small muted">${active ? `Est. ${pub.founded} • Royalties: ${fmtCash(pub.monthlyRoyalty)}/mo` : `Founds in ${pub.founded}`}</div>
+              </div>
+              ${owned
+                ? `<span class="pill green">✅ SUBSIDIARY</span>`
+                : `<span class="pill amber">${active ? fmtCash(price) : `🔒 ${pub.founded}`}</span>`}
+            </div>
+
+            <div class="small" style="margin-bottom:8px;">
+              <strong>Owned IPs:</strong>
+              <div class="chip-grid" style="margin-top:4px;">
+                ${pub.ips.map(ip => `<span class="pill purple">💎 ${escapeHtml(ip.name)} (${ip.legacyScore})</span>`).join('')}
+              </div>
+            </div>
+
+            ${owned ? `
+              <div class="small muted">All ${pub.ips.length} IPs are in your <strong>Library → Owned IPs</strong> vault!</div>
+            ` : active ? `
+              <button class="btn btn-primary btn-sm btn-block" onclick="acquirePublisher('${pub.id}')" ${state.cash < price ? 'disabled' : ''}>
+                🤝 Acquire Publisher &amp; Take Over IPs (${fmtCash(price)})
+              </button>
+            ` : ''}
+          </div>
+        `;
+      }).join('')}
+    `;
+  }
+
+  function renderTeamSub(el) {
+    const stats = getStudioStats();
+    const maxStaff = getMaxStaff();
+
+    el.innerHTML = `
+      <div class="card">
+        <div class="card-header">
+          <h3 class="card-title">👥 Your Team (${state.staff.length}/${maxStaff})</h3>
           <span class="pill amber">Payroll: ${fmtCash(stats.payroll)}/mo</span>
         </div>
         ${state.staff.map(s => `
@@ -2215,8 +3280,13 @@
 
       <div class="card">
         <div class="card-header">
-          <h3 class="card-title">🧑‍💻 Hire Talent</h3>
-          <button class="btn btn-secondary btn-sm" onclick="scoutCandidates()">🔄 Scout ($5K)</button>
+          <h3 class="card-title">🧑‍💻 Talent Recruiting</h3>
+        </div>
+        <div class="small muted" style="margin-bottom:8px;">Spend more on scouting to attract senior AAA &amp; hardware engineers:</div>
+        <div class="grid-3" style="margin-bottom:10px;">
+          <button class="btn btn-secondary btn-sm" onclick="scoutCandidates(1, 3000)" ${state.cash < 3000 ? 'disabled' : ''}>Local<br>$3K</button>
+          <button class="btn btn-secondary btn-sm" onclick="scoutCandidates(2, 18000)" ${state.cash < 18000 ? 'disabled' : ''}>Agency<br>$18K</button>
+          <button class="btn btn-primary btn-sm" onclick="scoutCandidates(3, 65000)" ${state.cash < 65000 ? 'disabled' : ''}>Elite<br>$65K</button>
         </div>
         ${state.candidates.map(c => `
           <div style="background:var(--bg);border:1px solid var(--card-border);border-radius:12px;padding:10px;margin-bottom:8px;">
@@ -2226,7 +3296,7 @@
                 <div class="small muted">${c.role} • ${fmtCash(c.salary)}/mo</div>
               </div>
               <button class="btn btn-primary btn-sm" onclick="hireCandidate('${c.id}')"
-                ${state.staff.length >= tier.maxStaff || state.cash < c.hireCost ? 'disabled' : ''}>
+                ${state.staff.length >= maxStaff || state.cash < c.hireCost ? 'disabled' : ''}>
                 Hire ${fmtCash(c.hireCost)}
               </button>
             </div>
@@ -2238,33 +3308,112 @@
           </div>
         `).join('')}
       </div>
-
-      <div class="card">
-        <div class="card-header">
-          <h3 class="card-title">🔬 Engine Tech Research</h3>
-          <span class="pill purple">${state.rp} RP</span>
-        </div>
-        <div class="chip-grid">
-          ${ENGINE_FEATURES.map(ef => {
-            const owned = state.unlockedFeatures.includes(ef.id);
-            return `<button class="choice-chip ${owned ? 'selected' : ''}" onclick="researchFeature('${ef.id}')">
-              ${owned ? '✅ ' : '🔬 '}${ef.name}${owned ? '' : ` (${ef.rp} RP)`}
-            </button>`;
-          }).join('')}
-        </div>
-        <button class="btn btn-secondary btn-block" style="margin-top:10px;" onclick="openEngineModal()">⚙️ Build Custom Engine</button>
-      </div>
     `;
   }
+
+  window.expandOffice = function() {
+    const tier = STUDIO_TIERS[state.tier];
+    if ((state.extraDesks || 0) >= tier.maxExpand) return;
+    const cost = Math.round(tier.expandCost * Math.pow(1.6, state.extraDesks || 0));
+    if (state.cash < cost) return;
+    state.cash -= cost;
+    state.extraDesks = (state.extraDesks || 0) + 1;
+    SFX.fanfare();
+    showToast(`📐 Enlarged office! Added +1 developer workstation.`);
+    saveGame();
+    renderAll();
+  };
+
+  window.buyStudioUpgrade = function() {
+    const next = STUDIO_TIERS[state.tier + 1];
+    if (!next || state.cash < next.cost) return;
+    state.cash -= next.cost;
+    state.tier++;
+    state.extraDesks = 0;
+    SFX.fanfare();
+    showToast(`🏢 Moved into ${next.name}!`);
+    saveGame();
+    renderAll();
+  };
+
+  window.buyDeptUpgrade = function(id) {
+    const def = DEPT_UPGRADES.find(d => d.id === id);
+    if (!def) return;
+    const lv = state.upgrades[id] || 1;
+    if (lv >= def.maxLv) return;
+    const cost = getDeptUpgradeCost(def, lv);
+    if (state.cash < cost) return;
+    state.cash -= cost;
+    state.upgrades[id] = lv + 1;
+    SFX.coin();
+    showToast(`${def.icon} Upgraded ${def.name} to Lv.${lv + 1}!`);
+    saveGame();
+    renderAll();
+  };
+
+  window.acquirePublisher = function(pubId) {
+    if (state.acquiredPublishers.includes(pubId)) return;
+    const pub = INITIAL_PUBLISHERS.find(p => p.id === pubId);
+    if (!pub) return;
+    const price = getPublisherValuation(pub);
+    if (state.cash < price) { showToast(`Need ${fmtCash(price)} to acquire ${pub.name}!`); return; }
+
+    state.cash -= price;
+    state.acquiredPublishers.push(pub.id);
+    state.fans += pub.fansBonus;
+    state.rp += pub.rpBonus;
+
+    pub.ips.forEach(ip => {
+      if (!state.ownedIPs.some(x => x.id === ip.id)) {
+        state.ownedIPs.push({ ...ip, fromPublisher: pub.name });
+      }
+      if (!state.unlockedTopics.includes(ip.topic)) {
+        state.unlockedTopics.push(ip.topic);
+      }
+    });
+
+    SFX.fanfare();
+    window.GameBridge.unlockAchievement('acquired_publisher');
+    showToast(`🤝 Acquired ${pub.name}! Took over ${pub.ips.length} IPs!`);
+    saveGame();
+    renderAll();
+  };
+
+  function refreshCandidates(qualityTier = 1) {
+    const colors = ['#2563eb', '#16a34a', '#7c3aed', '#db2777', '#0891b2', '#ea580c'];
+    const tierMult = (1 + state.tier * 0.4) * (qualityTier === 3 ? 1.85 : (qualityTier === 2 ? 1.35 : 1.0));
+    state.candidates = Array.from({ length: 3 }, (_, i) => {
+      const name = CANDIDATE_NAMES[Math.floor(Math.random() * CANDIDATE_NAMES.length)];
+      const role = CANDIDATE_ROLES[Math.floor(Math.random() * CANDIDATE_ROLES.length)];
+      const design = Math.round((16 + Math.random() * 22) * tierMult);
+      const tech = Math.round((16 + Math.random() * 22) * tierMult);
+      const speed = Math.round((16 + Math.random() * 20) * tierMult);
+      const research = Math.round((14 + Math.random() * 18) * tierMult);
+      const power = design + tech + speed + research;
+      return {
+        id: 'cand_' + Date.now() + '_' + i,
+        name, role, design, tech, speed, research,
+        hireCost: Math.round(power * 185),
+        salary: Math.round(power * 28),
+        avatar: colors[Math.floor(Math.random() * colors.length)]
+      };
+    });
+  }
+
+  window.scoutCandidates = function(tier, cost) {
+    if (state.cash < cost) { showToast(`Need ${fmtCash(cost)} for this search!`); return; }
+    state.cash -= cost;
+    refreshCandidates(tier);
+    SFX.click();
+    showToast('Found 3 new candidates!');
+    renderAll();
+  };
 
   window.trainStaff = function(id) {
     const s = state.staff.find(x => x.id === id);
     if (!s || state.rp < 12) return;
     state.rp -= 12;
-    s.design += 5;
-    s.tech += 5;
-    s.speed += 4;
-    s.research += 4;
+    s.design += 5; s.tech += 5; s.speed += 4; s.research += 4;
     SFX.pop();
     showToast(`${s.name} leveled up!`);
     saveGame();
@@ -2278,17 +3427,8 @@
     renderAll();
   };
 
-  window.scoutCandidates = function() {
-    if (state.cash < 5000) { showToast('Need $5K to scout new applicants!'); return; }
-    state.cash -= 5000;
-    refreshCandidates();
-    SFX.click();
-    renderAll();
-  };
-
   window.hireCandidate = function(id) {
-    const tier = STUDIO_TIERS[state.tier];
-    if (state.staff.length >= tier.maxStaff) { showToast('Upgrade your studio for more desks!'); return; }
+    if (state.staff.length >= getMaxStaff()) { showToast('Enlarge or upgrade your office for more desks!'); return; }
     const idx = state.candidates.findIndex(c => c.id === id);
     if (idx === -1) return;
     const c = state.candidates[idx];
@@ -2296,7 +3436,7 @@
     state.cash -= c.hireCost;
     state.staff.push({ ...c });
     state.candidates.splice(idx, 1);
-    if (state.candidates.length < 2) refreshCandidates();
+    if (state.candidates.length < 2) refreshCandidates(1);
     SFX.coin();
     showToast(`Hired ${c.name}!`);
     saveGame();
@@ -2317,7 +3457,7 @@
   };
 
   /* =========================================================
-     TAB 5: GAMEEXPO & AWARDS CEREMONY
+     TAB 5: GAMEEXPO, AWARDS & HISTORICAL ERA START
      ========================================================= */
   function renderExpoTab() {
     const el = document.getElementById('expoContent');
@@ -2326,18 +3466,18 @@
     const booked = state.expoBooth && state.expoBooth.year === d.year;
 
     const booths = [
-      { id: 'indie', name: 'Indie Corner Booth', cost: 15000, hype: 25, fans: 400 },
-      { id: 'main', name: 'Main Floor Showcase', cost: 75000, hype: 55, fans: 1800 },
-      { id: 'keynote', name: 'Keynote Mega-Stage', cost: 250000, hype: 110, fans: 6500 }
+      { id: 'indie', name: 'Indie Corner Booth', cost: 15000, hype: 25, fans: 450 },
+      { id: 'main', name: 'Main Floor Showcase', cost: 75000, hype: 55, fans: 2000 },
+      { id: 'keynote', name: 'Keynote Mega-Stage', cost: 250000, hype: 115, fans: 7200 }
     ];
 
     el.innerHTML = `
       <div class="card" style="border-color:#eab308;background:linear-gradient(180deg,#fffdf2 0%,#fffdf9 100%);">
         <div class="card-header">
-          <h3 class="card-title">🏆 Annual GameExpo (Year ${d.year})</h3>
-          <span class="pill gold">${monthsUntil === 0 ? 'THIS MONTH!' : `In ${monthsUntil} mo`}</span>
+          <h3 class="card-title">🏆 GameExpo ${d.year}</h3>
+          <span class="pill gold">${monthsUntil === 0 ? 'JUNE — LIVE!' : `In ${monthsUntil} mo`}</span>
         </div>
-        <p class="small muted" style="margin-top:0;">Held every <strong>Month 6</strong>. Book a booth to skyrocket hype &amp; fans, and compete for <strong>Game of the Year</strong> to unlock gold GOTY Editions!</p>
+        <p class="small muted" style="margin-top:0;">Held every <strong>June</strong>. Book a booth to boost game &amp; console hype, and win <strong>Game of the Year</strong> to unlock gold GOTY Editions!</p>
         ${booked ? `
           <div class="pill green">✅ Booked: ${state.expoBooth.name} (+${state.expoBooth.hype} Hype)</div>
         ` : `
@@ -2357,14 +3497,14 @@
           <h3 class="card-title">🥇 Trophy &amp; Awards Shelf</h3>
           <span class="pill gold">${state.trophies.length} Trophies</span>
         </div>
-        ${state.trophies.length === 0 ? `<div class="muted">Win awards at GameExpo (score 8.0+ on a release!) to display gold trophies on your studio shelf.</div>` : `
+        ${state.trophies.length === 0 ? `<div class="muted">Win awards at GameExpo (score 8.2+ on a release!) to display gold trophies on your studio shelf.</div>` : `
           ${state.trophies.map(t => `
             <div style="background:var(--bg);border:1px solid var(--card-border);border-radius:10px;padding:8px 10px;margin-bottom:6px;" class="row">
               <div>
                 <strong>🏆 ${escapeHtml(t.award)}</strong>
-                <div class="small muted">${escapeHtml(t.gameTitle)} • Year ${t.year}</div>
+                <div class="small muted">${escapeHtml(t.gameTitle)} • ${t.year}</div>
               </div>
-              <span class="pill gold">Y${t.year}</span>
+              <span class="pill gold">${t.year}</span>
             </div>
           `).join('')}
         `}
@@ -2372,12 +3512,15 @@
 
       <div class="card">
         <div class="card-header">
-          <h3 class="card-title">⚙️ Studio Settings &amp; Save</h3>
+          <h3 class="card-title">📅 New Career Start Era</h3>
         </div>
-        <div class="grid-2">
-          <button class="btn btn-secondary btn-sm" onclick="renameStudio()">✏️ Rename Studio</button>
-          <button class="btn btn-danger btn-sm" onclick="confirmReset()">🗑️ Reset Save</button>
+        <div class="small muted" style="margin-bottom:8px;">Start a fresh career in any gaming era (resets current save):</div>
+        <div class="grid-3" style="margin-bottom:10px;">
+          <button class="btn btn-secondary btn-sm" onclick="startNewEra(1980)">1980<br>8-Bit</button>
+          <button class="btn btn-secondary btn-sm" onclick="startNewEra(1995)">1995<br>3D Era</button>
+          <button class="btn btn-secondary btn-sm" onclick="startNewEra(2012)">2012<br>Modern</button>
         </div>
+        <button class="btn btn-secondary btn-sm btn-block" onclick="renameStudio()">✏️ Rename Studio</button>
       </div>
     `;
   }
@@ -2432,7 +3575,7 @@
     openModal(`
       <div style="text-align:center;">
         <div style="font-size:2.4rem;line-height:1;">🏆</div>
-        <h2 style="margin:6px 0 4px;">GameExpo Year ${year} Awards</h2>
+        <h2 style="margin:6px 0 4px;">GameExpo ${year} Awards</h2>
         ${boothMsg}
       </div>
       ${gotyWinner ? `
@@ -2440,9 +3583,7 @@
           <div class="pill gold" style="margin-bottom:6px;">👑 GAME OF THE YEAR WINNER</div>
           <h3 style="margin:4px 0;font-size:1.2rem;">${escapeHtml(gotyWinner.title)}</h3>
           <div class="small muted">Rated ${gotyWinner.score.toFixed(1)}/10 • Gold Trophy added to your Studio Shelf!</div>
-          <div class="small" style="font-weight:800;color:#854d0e;margin-top:6px;">
-            ✨ Unlocked: Game of the Year Edition!
-          </div>
+          <div class="small" style="font-weight:800;color:#854d0e;margin-top:6px;">✨ Unlocked: Game of the Year Edition!</div>
           ${!gotyAlreadyEd ? `
             <button class="btn btn-gold btn-block" style="margin-top:10px;" onclick="launchGOTYFromCeremony('${gotyWinner.id}')">
               🏆 Release GOTY Edition Now
@@ -2453,12 +3594,12 @@
         <div class="card" style="text-align:center;margin-top:8px;">
           <span class="pill amber">🎖️ BEST INDIE CRAFT</span>
           <h3 style="margin:6px 0 2px;">${escapeHtml(bestDesignWinner.title)}</h3>
-          <div class="small muted">Score 8.2+ next year to take home Game of the Year!</div>
+          <div class="small muted">Score 8.2+ next year to win Game of the Year!</div>
         </div>
       ` : `
         <div class="card" style="text-align:center;margin-top:8px;">
           <div style="font-weight:800;margin-bottom:4px;">Rival Studio Won GOTY</div>
-          <div class="small muted">Ship a high-scoring hit (8.2+/10) before next Year's Month 6 Expo to claim the golden crown!</div>
+          <div class="small muted">Ship an 8.2+/10 hit before next June's GameExpo to take the golden crown!</div>
         </div>
       `}
       <button class="btn btn-secondary btn-block" style="margin-top:8px;" onclick="closeCeremony(${prevPaused})">Continue</button>
@@ -2478,58 +3619,17 @@
   };
 
   /* =========================================================
-     AUXILIARY MODALS: UPGRADES, CONTRACTS, ENGINES, LOANS
+     AUXILIARY MODALS: CONTRACTS, ENGINES, LOANS
      ========================================================= */
-  window.openUpgradeModal = function() {
-    const next = STUDIO_TIERS[state.tier + 1];
-    if (!next) {
-      openModal(`
-        <h3 class="card-title">🏛️ AAA Campus Maxed!</h3>
-        <p class="muted">You already own the ultimate studio headquarters.</p>
-        <button class="btn btn-primary btn-block" onclick="closeModal()">Awesome</button>
-      `);
-      return;
-    }
-    openModal(`
-      <div class="card-header">
-        <h3 class="card-title">🏢 Upgrade Headquarters</h3>
-        <button class="icon-btn" onclick="closeModal()">✕</button>
-      </div>
-      <div class="card" style="background:var(--bg);">
-        <div style="font-size:1.1rem;font-weight:900;">${next.icon} ${next.name}</div>
-        <div class="small muted" style="margin:6px 0;">
-          • Max Staff: <strong>${next.maxStaff} devs</strong><br>
-          • Monthly Rent: <strong>${fmtCash(next.rent)}</strong><br>
-          • Unlocks up to <strong>${SIZES[next.maxSize].name}</strong> games
-        </div>
-        <button class="btn btn-primary btn-block" onclick="buyStudioUpgrade()" ${state.cash < next.cost ? 'disabled' : ''}>
-          Move In (${fmtCash(next.cost)})
-        </button>
-      </div>
-    `);
-  };
-
-  window.buyStudioUpgrade = function() {
-    const next = STUDIO_TIERS[state.tier + 1];
-    if (!next || state.cash < next.cost) return;
-    state.cash -= next.cost;
-    state.tier++;
-    SFX.fanfare();
-    closeModal();
-    showToast(`Moved into ${next.name}!`);
-    saveGame();
-    renderAll();
-  };
-
   function refreshContracts() {
-    const names = ['Port UI Toolkit', 'Fix Physics Bug', 'Soundtrack Mastering', 'Mobile Shader Pass', 'QA Stress Test', 'Localization Pack'];
-    const mult = 1 + state.tier * 1.4;
+    const names = ['Port UI Toolkit', 'Fix Physics Engine', 'Chipset Optimization', 'Audio Mastering', 'QA Stress Test', 'Localization Pack'];
+    const mult = 1 + state.tier * 1.5;
     state.contracts = Array.from({ length: 3 }, (_, i) => ({
       id: 'con_' + Date.now() + '_' + i,
       title: names[Math.floor(Math.random() * names.length)],
       weeks: 3 + Math.floor(Math.random() * 4),
-      pay: Math.round((14000 + Math.random() * 18000) * mult),
-      rp: 8 + Math.floor(Math.random() * 10)
+      pay: Math.round((15000 + Math.random() * 19000) * mult),
+      rp: 9 + Math.floor(Math.random() * 10)
     }));
   }
 
@@ -2618,7 +3718,8 @@
   window.openBankModal = function() {
     const offers = [
       { amt: 50000, repay: 60000, monthly: 5000 },
-      { amt: 200000, repay: 240000, monthly: 20000 }
+      { amt: 250000, repay: 300000, monthly: 25000 },
+      { amt: 1000000, repay: 1200000, monthly: 100000 }
     ];
     openModal(`
       <div class="card-header">
@@ -2663,15 +3764,15 @@
     }
   };
 
-  window.confirmReset = function() {
-    if (confirm('Reset all Gaming Tycoon progress?')) {
+  window.startNewEra = function(year) {
+    if (confirm(`Start a brand-new Gaming Tycoon career in ${year}? This resets your current studio.`)) {
       localStorage.removeItem(SAVE_KEY);
-      state = createDefaultState();
-      refreshCandidates();
+      state = createDefaultState(year);
+      refreshCandidates(1);
       refreshContracts();
       saveGame();
-      renderAll();
-      showToast('Started a fresh studio!');
+      switchTab('studio');
+      showToast(`Welcome to ${year}! Build your empire.`);
     }
   };
 
@@ -2684,9 +3785,21 @@
 
     state.totalWeeks++;
     const d = getDateParts();
+    const qaLevel = state.upgrades.qalab || 1;
+    const storeMult = 1 + ((state.upgrades.digitalstore || 1) - 1) * 0.09;
 
+    // Historical Era milestone notifications
+    if (d.month === 1 && d.week === 1) {
+      const eraStart = ERAS.find(e => e.startY === d.year);
+      if (eraStart) showToast(`📅 ${d.year}: Entered the ${eraStart.name}! New tech unlocked.`);
+      if (d.year === 1989) showToast('📱 1989: Handheld Console R&D is now unlocked!');
+      if (d.year === 2016) showToast('🥽 2016: Hybrid & VR Console R&D is now unlocked!');
+    }
+
+    // Monthly upkeep, subsidiary royalties & loans (Week 1 of each month)
     if (d.week === 1) {
       const stats = getStudioStats();
+      state.cash += stats.subRoyalties;
       state.cash -= stats.upkeep;
       state.loans.forEach(l => {
         const pay = Math.min(l.remaining, l.monthly);
@@ -2699,28 +3812,30 @@
       }
     }
 
+    // Active Game / Edition / Console R&D progress
     if (state.activeProject) {
       const p = state.activeProject;
       const stats = getStudioStats();
-      const speedFactor = 0.75 + stats.speed / 120;
+      const speedFactor = 0.78 + stats.speed / 115;
 
       if (!p.polishing) {
         p.progress += speedFactor;
-        const dGain = (stats.design / 16) * (0.8 + Math.random() * 0.45);
-        const tGain = (stats.tech / 16) * (0.8 + Math.random() * 0.45);
+        const dGain = (stats.design / 15) * (0.82 + Math.random() * 0.42);
+        const tGain = (stats.tech / 15) * (0.82 + Math.random() * 0.42);
         p.designPts += dGain;
         p.techPts += tGain;
 
-        if (Math.random() < 0.42) p.bugs += 1 + Math.floor(Math.random() * 2);
-        if (Math.random() < 0.35) state.rp += Math.max(1, Math.round(stats.research / 30));
+        const bugChance = Math.max(0.12, 0.42 - (qaLevel - 1) * 0.065);
+        if (Math.random() < bugChance) p.bugs += 1 + Math.floor(Math.random() * 2);
+        if (Math.random() < 0.36) state.rp += Math.max(1, Math.round(stats.research / 28));
 
         spawnBubble('design', '+' + Math.max(1, Math.round(dGain)));
         if (Math.random() < 0.75) spawnBubble('tech', '+' + Math.max(1, Math.round(tGain)));
-        if (Math.random() < 0.4) spawnBubble('bug', '🐛');
-        if (Math.random() < 0.3) spawnBubble('rp', '+RP');
+        if (Math.random() < bugChance) spawnBubble('bug', '🐛');
+        if (Math.random() < 0.32) spawnBubble('rp', '+RP');
 
         const ratio = p.progress / p.totalWeeks;
-        if (!p.isEdition) {
+        if (!p.isEdition && !p.isConsole) {
           if (p.stage === 0 && ratio >= 0.34) {
             p.stage = 1;
             openSliderModal(1);
@@ -2733,17 +3848,18 @@
           p.progress = p.totalWeeks;
           p.polishing = true;
           SFX.pop();
-          showToast(`✨ ${p.title} ready for bug-squashing & launch!`);
+          showToast(`✨ ${p.title} is ready for final QA & launch!`);
         }
       } else {
         if (p.bugs > 0) {
-          const fixed = Math.min(p.bugs, Math.max(1, Math.ceil(stats.tech / 35)));
+          const fixed = Math.min(p.bugs, Math.max(1, Math.ceil((stats.tech / 32) * (1 + (qaLevel - 1) * 0.3))));
           p.bugs -= fixed;
           spawnBubble('bug', '✓');
         }
       }
     }
 
+    // Active Side Contract
     if (state.activeContract) {
       state.activeContract.done++;
       if (state.activeContract.done >= state.activeContract.weeks) {
@@ -2756,6 +3872,7 @@
       }
     }
 
+    // Weekly Game & Edition Sales
     getAllReleases().forEach(r => {
       if (!r.onMarket) return;
       r.weeksOnMarket++;
@@ -2774,8 +3891,37 @@
       }
     });
 
+    // Weekly Custom Console Sales & 3rd-Party Royalties (multi-year lifecycle)
+    state.customConsoles.forEach(c => {
+      if (!c.onMarket) return;
+      c.weeksOnMarket++;
+      const popFactor = Math.max(0, c.popularity) / 100;
+      const wkUnits = Math.max(15, Math.round((1400 + state.fans * 0.35) * (c.score / 6.5) * popFactor * (c.shareMult || 1) * (0.9 + Math.random() * 0.2)));
+      const hwMargin = (c.price - c.unitCost) * storeMult;
+      const hwProfit = Math.round(wkUnits * hwMargin);
+      // 3rd-party software licensing royalties scale with your console's installed base
+      const thirdPartyRoyalty = Math.round((c.units * 0.045) * (0.4 + popFactor * 0.6) * storeMult);
+
+      c.units += wkUnits;
+      c.royaltiesEarned = (c.royaltiesEarned || 0) + thirdPartyRoyalty;
+      c.profit += hwProfit + thirdPartyRoyalty;
+      c.weeklySales.push(wkUnits);
+      if (c.weeklySales.length > 60) c.weeklySales.shift();
+      state.cash += hwProfit + thirdPartyRoyalty;
+
+      // High-rated consoles decay slowly so they sell for years
+      const mktDamp = Math.max(0.65, 1 - ((state.upgrades.marketing || 1) - 1) * 0.08);
+      c.popularity = Math.max(0, c.popularity - c.decayRate * mktDamp);
+
+      if (c.popularity <= 2 || c.weeksOnMarket >= 288) {
+        c.onMarket = false;
+        showToast(`🕹️ ${c.name} finished its retail cycle (${fmtNum(c.units)} consoles sold!)`);
+      }
+    });
+
     checkEditionUnlocks();
 
+    // Annual GameExpo in June, Week 1
     if (d.month === 6 && d.week === 1 && state.lastExpoYear < d.year) {
       runGameExpoCeremony(d.year);
     }
@@ -2788,12 +3934,12 @@
   let lastFrame = performance.now();
 
   /* =========================================================
-     HD LIVING STUDIO CANVAS + TROPHY & COLLECTOR SHELF
+     HD LIVING STUDIO CANVAS + TROPHY, EDITION & CONSOLE SHELVES
      ========================================================= */
   const canvas = document.getElementById('studioCanvas');
   const ctx = canvas.getContext('2d');
   const bubbles = [];
-  let cw = 360, ch = 220, dpr = 1;
+  let cw = 360, ch = 224, dpr = 1;
 
   function syncCanvasSize() {
     const rect = canvas.getBoundingClientRect();
@@ -2881,10 +4027,10 @@
 
     const tier = STUDIO_TIERS[state.tier];
     const W = cw, H = ch;
-    const splitY = Math.round(H * 0.55);
+    const splitY = Math.round(H * 0.54);
     ctx.clearRect(0, 0, W, H);
 
-    // 1. WALL GRADIENT & BASEBOARD TRIM
+    // 1. WALL GRADIENT & BASEBOARD
     const wallGrad = ctx.createLinearGradient(0, 0, 0, splitY);
     wallGrad.addColorStop(0, tier.wall);
     wallGrad.addColorStop(1, '#e6d7c3');
@@ -2912,17 +4058,17 @@
       ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W, y); ctx.stroke();
     }
 
-    const rugW = Math.min(W * 0.72, 290);
+    const rugW = Math.min(W * 0.74, 300);
     const rugX = (W - rugW) / 2;
-    rRect(rugX, splitY + 18, rugW, H - splitY - 28, 10);
+    rRect(rugX, splitY + 18, rugW, H - splitY - 26, 10);
     ctx.fillStyle = 'rgba(217, 119, 6, 0.14)';
     ctx.fill();
     ctx.strokeStyle = 'rgba(180, 83, 9, 0.25)';
     ctx.lineWidth = 1.5;
     ctx.stroke();
 
-    // 3. DAYLIGHT WINDOW WITH SKY, CLOUDS & SUNBEAM
-    const winX = 16, winY = 34, winW = 68, winH = 54;
+    // 3. DAYLIGHT WINDOW WITH CLOUDS & SUNBEAM
+    const winX = 16, winY = 34, winW = 66, winH = 52;
     ctx.fillStyle = 'rgba(0,0,0,0.12)';
     rRect(winX + 2, winY + 3, winW, winH, 4);
     ctx.fill();
@@ -2936,9 +4082,9 @@
     const cloudX = winX + 12 + ((now / 120) % (winW - 24));
     ctx.fillStyle = 'rgba(255,255,255,0.85)';
     ctx.beginPath();
-    ctx.arc(cloudX, winY + 18, 6, 0, Math.PI * 2);
-    ctx.arc(cloudX + 7, winY + 17, 7, 0, Math.PI * 2);
-    ctx.arc(cloudX + 14, winY + 19, 5, 0, Math.PI * 2);
+    ctx.arc(cloudX, winY + 17, 5.5, 0, Math.PI * 2);
+    ctx.arc(cloudX + 7, winY + 16, 6.5, 0, Math.PI * 2);
+    ctx.arc(cloudX + 13, winY + 18, 4.5, 0, Math.PI * 2);
     ctx.fill();
 
     ctx.strokeStyle = '#78350f';
@@ -2982,9 +4128,9 @@
     ctx.fillStyle = '#22c55e';
     ctx.beginPath(); ctx.ellipse(plX, plY - 15, 4.5, 10, 0, 0, Math.PI * 2); ctx.fill();
 
-    // 5. TROPHY & COLLECTOR EDITION SHELVES
-    const shelfX = Math.max(106, Math.round(W * 0.34));
-    const shelfW = W - shelfX - 16;
+    // 5. TROPHY, EDITION & CUSTOM CONSOLE SHELVES
+    const shelfX = Math.max(102, Math.round(W * 0.32));
+    const shelfW = W - shelfX - 14;
 
     function drawWoodShelf(y) {
       ctx.fillStyle = 'rgba(0,0,0,0.12)';
@@ -2997,77 +4143,86 @@
       rRect(shelfX, y, shelfW, 7, 2);
       ctx.fill();
       ctx.fillStyle = '#57280a';
-      ctx.fillRect(shelfX + 10, y + 7, 6, 7);
-      ctx.fillRect(shelfX + shelfW - 16, y + 7, 6, 7);
+      ctx.fillRect(shelfX + 10, y + 7, 6, 6);
+      ctx.fillRect(shelfX + shelfW - 16, y + 7, 6, 6);
     }
 
-    drawWoodShelf(56);
-    drawWoodShelf(96);
+    drawWoodShelf(55);
+    drawWoodShelf(95);
 
-    // Metallic Gold Trophies on Top Shelf
-    const trophyStep = 28;
-    const trophyCap = Math.min(Math.floor((shelfW - 14) / trophyStep), state.trophies.length);
+    // Top Shelf: Gold Trophies + Mini Custom Console Models
+    const trophyStep = 26;
+    const trophyCap = Math.min(Math.floor((shelfW * 0.55) / trophyStep), state.trophies.length);
     for (let i = 0; i < trophyCap; i++) {
-      const tx = shelfX + 18 + i * trophyStep;
+      const tx = shelfX + 16 + i * trophyStep;
       ctx.fillStyle = '#451a03';
-      rRect(tx - 6, 51, 12, 5, 1); ctx.fill();
+      rRect(tx - 6, 50, 12, 5, 1); ctx.fill();
       ctx.strokeStyle = '#eab308';
-      ctx.lineWidth = 1.8;
+      ctx.lineWidth = 1.6;
       ctx.beginPath();
-      ctx.arc(tx - 7, 41, 3.5, Math.PI * 0.5, Math.PI * 1.5);
-      ctx.stroke();
+      ctx.arc(tx - 6.5, 40, 3.2, Math.PI * 0.5, Math.PI * 1.5); ctx.stroke();
       ctx.beginPath();
-      ctx.arc(tx + 7, 41, 3.5, Math.PI * 1.5, Math.PI * 0.5);
-      ctx.stroke();
-      const cg = ctx.createLinearGradient(tx - 7, 0, tx + 7, 0);
-      cg.addColorStop(0, '#ca8a04');
-      cg.addColorStop(0.45, '#fef08a');
-      cg.addColorStop(1, '#a16207');
+      ctx.arc(tx + 6.5, 40, 3.2, Math.PI * 1.5, Math.PI * 0.5); ctx.stroke();
+      const cg = ctx.createLinearGradient(tx - 6, 0, tx + 6, 0);
+      cg.addColorStop(0, '#ca8a04'); cg.addColorStop(0.45, '#fef08a'); cg.addColorStop(1, '#a16207');
       ctx.fillStyle = cg;
       ctx.beginPath();
-      ctx.moveTo(tx - 7, 36); ctx.lineTo(tx + 7, 36);
-      ctx.quadraticCurveTo(tx + 6, 46, tx, 47);
-      ctx.quadraticCurveTo(tx - 6, 46, tx - 7, 36);
+      ctx.moveTo(tx - 6.5, 35); ctx.lineTo(tx + 6.5, 35);
+      ctx.quadraticCurveTo(tx + 5.5, 45, tx, 46);
+      ctx.quadraticCurveTo(tx - 5.5, 45, tx - 6.5, 35);
       ctx.fill();
-      ctx.fillRect(tx - 2, 46, 4, 5);
+      ctx.fillRect(tx - 2, 45, 4, 5);
     }
 
-    // Framed Edition Collector Boxes on Lower Shelf
+    // Mini Custom Consoles on right half of top shelf
+    const conCap = Math.min(3, state.customConsoles.length);
+    for (let i = 0; i < conCap; i++) {
+      const con = state.customConsoles[i];
+      const cx = shelfX + shelfW - 30 - i * 32;
+      ctx.fillStyle = con.color || '#292524';
+      rRect(cx, 41, 24, 14, 3); ctx.fill();
+      ctx.fillStyle = 'rgba(255,255,255,0.22)';
+      ctx.fillRect(cx + 2, 43, 20, 3);
+      ctx.fillStyle = '#22c55e';
+      ctx.beginPath(); ctx.arc(cx + 20, 50, 1.8, 0, Math.PI * 2); ctx.fill();
+    }
+
+    // Lower Shelf: Framed Edition Collector Boxes
     const allEds = [];
     state.games.forEach(g => (g.editions || []).forEach(e => allEds.push(e)));
-    const boxStep = 24;
+    const boxStep = 23;
     const edCap = Math.min(Math.floor((shelfW - 12) / boxStep), allEds.length);
     for (let i = 0; i < edCap; i++) {
       const ed = allEds[i];
       const bx = shelfX + 10 + i * boxStep;
       ctx.fillStyle = 'rgba(0,0,0,0.15)';
-      rRect(bx + 2, 73, 18, 23, 2); ctx.fill();
+      rRect(bx + 2, 72, 18, 23, 2); ctx.fill();
       ctx.fillStyle = ed.editionColor || '#d97706';
-      rRect(bx, 71, 18, 25, 2); ctx.fill();
+      rRect(bx, 70, 18, 25, 2); ctx.fill();
       ctx.strokeStyle = ed.editionId === 'goty' ? '#fef08a' : 'rgba(255,255,255,0.85)';
       ctx.lineWidth = 1.5;
       ctx.stroke();
       ctx.fillStyle = 'rgba(255,255,255,0.9)';
-      ctx.fillRect(bx + 3, 75, 12, 4);
+      ctx.fillRect(bx + 3, 74, 12, 4);
       ctx.fillStyle = 'rgba(255,255,255,0.45)';
-      ctx.fillRect(bx + 3, 82, 9, 2);
-      ctx.fillRect(bx + 3, 86, 12, 2);
+      ctx.fillRect(bx + 3, 81, 9, 2);
+      ctx.fillRect(bx + 3, 85, 12, 2);
     }
 
-    if (trophyCap === 0 && edCap === 0) {
+    if (trophyCap === 0 && edCap === 0 && conCap === 0) {
       ctx.fillStyle = 'rgba(120, 113, 108, 0.72)';
-      ctx.font = '700 9.5px -apple-system, BlinkMacSystemFont, sans-serif';
+      ctx.font = '700 9px -apple-system, BlinkMacSystemFont, sans-serif';
       ctx.textAlign = 'center';
-      ctx.fillText('TROPHY & EDITION SHELF', shelfX + shelfW / 2, 48);
+      ctx.fillText('TROPHIES • CONSOLES • EDITIONS', shelfX + shelfW / 2, 47);
       ctx.textAlign = 'left';
     }
 
-    // 6. RESPONSIVE WORKSTATIONS & DEVELOPERS
-    const maxShow = STUDIO_TIERS[state.tier].maxStaff;
+    // 6. RESPONSIVE WORKSTATIONS & DEVELOPERS (UP TO 12 DESKS)
+    const maxShow = Math.min(8, getMaxStaff());
     const row1Count = Math.min(4, maxShow);
     const row2Count = Math.max(0, maxShow - 4);
     const deskSlots = [];
-    const padX = Math.max(54, W * 0.16);
+    const padX = Math.max(50, W * 0.15);
 
     function addRow(count, y) {
       if (count <= 0) return;
@@ -3080,78 +4235,61 @@
       }
     }
 
-    addRow(row1Count, row2Count > 0 ? Math.round(H * 0.67) : Math.round(H * 0.76));
+    addRow(row1Count, row2Count > 0 ? Math.round(H * 0.66) : Math.round(H * 0.76));
     addRow(row2Count, Math.round(H * 0.89));
 
     const working = !!(state.activeProject || state.activeContract);
+    const isConsoleWork = !!(state.activeProject && state.activeProject.isConsole);
 
     for (let i = 0; i < deskSlots.length; i++) {
       const slot = deskSlots[i];
       const dev = state.staff[i];
       const dx = slot.x, dy = slot.y;
 
-      // Desk floor shadow
       ctx.fillStyle = 'rgba(41, 37, 36, 0.16)';
-      rRect(dx - 32, dy + 14, 64, 9, 4);
-      ctx.fill();
+      rRect(dx - 31, dy + 14, 62, 8, 4); ctx.fill();
 
-      // Ergonomic chair behind desk
       ctx.fillStyle = '#44403c';
-      rRect(dx - 11, dy - 26, 22, 18, 5);
-      ctx.fill();
+      rRect(dx - 11, dy - 26, 22, 18, 5); ctx.fill();
 
-      // Animated Developer
       if (dev) {
         const bob = working ? Math.sin(now / 130 + i * 1.7) * 1.8 : 0;
         ctx.fillStyle = dev.avatar || '#d97706';
-        rRect(dx - 10, dy - 22 + bob, 20, 19, 6);
-        ctx.fill();
+        rRect(dx - 10, dy - 22 + bob, 20, 19, 6); ctx.fill();
         ctx.fillStyle = '#fcd39d';
-        ctx.beginPath();
-        ctx.arc(dx, dy - 29 + bob, 8.2, 0, Math.PI * 2);
-        ctx.fill();
+        ctx.beginPath(); ctx.arc(dx, dy - 29 + bob, 8.2, 0, Math.PI * 2); ctx.fill();
         ctx.fillStyle = '#292524';
-        ctx.beginPath();
-        ctx.arc(dx, dy - 31 + bob, 8.4, Math.PI * 0.95, Math.PI * 2.05);
-        ctx.fill();
+        ctx.beginPath(); ctx.arc(dx, dy - 31 + bob, 8.4, Math.PI * 0.95, Math.PI * 2.05); ctx.fill();
         ctx.strokeStyle = '#1c1917';
         ctx.lineWidth = 2;
-        ctx.beginPath();
-        ctx.arc(dx, dy - 30 + bob, 9.2, Math.PI * 1.05, Math.PI * 1.95);
-        ctx.stroke();
+        ctx.beginPath(); ctx.arc(dx, dy - 30 + bob, 9.2, Math.PI * 1.05, Math.PI * 1.95); ctx.stroke();
         ctx.fillStyle = '#ef4444';
         rRect(dx - 10.5, dy - 31 + bob, 3, 6, 1.5); ctx.fill();
         rRect(dx + 7.5, dy - 31 + bob, 3, 6, 1.5); ctx.fill();
       }
 
-      // Wood desk surface + front bevel
       const deskGrad = ctx.createLinearGradient(0, dy - 2, 0, dy + 15);
       deskGrad.addColorStop(0, '#c6996c');
       deskGrad.addColorStop(1, '#a6784c');
       ctx.fillStyle = deskGrad;
-      rRect(dx - 31, dy - 2, 62, 16, 3);
-      ctx.fill();
+      rRect(dx - 30, dy - 2, 60, 16, 3); ctx.fill();
       ctx.fillStyle = '#7c5531';
-      ctx.fillRect(dx - 29, dy + 13, 58, 4);
+      ctx.fillRect(dx - 28, dy + 13, 56, 4);
 
-      // Keyboard & coffee mug
       ctx.fillStyle = '#e7e5e4';
       rRect(dx - 11, dy + 2, 18, 4.5, 1.5); ctx.fill();
       ctx.fillStyle = '#fffdf9';
-      rRect(dx + 17, dy - 1, 6, 6, 1.5); ctx.fill();
+      rRect(dx + 16, dy - 1, 6, 6, 1.5); ctx.fill();
 
-      // Monitor stand & bezel
       ctx.fillStyle = '#44403c';
       ctx.fillRect(dx - 3, dy - 5, 6, 6);
       ctx.fillStyle = '#1c1917';
-      rRect(dx - 15, dy - 21, 30, 18, 3);
-      ctx.fill();
+      rRect(dx - 15, dy - 21, 30, 18, 3); ctx.fill();
 
-      // Monitor screen glow
       if (dev && working) {
         const sg = ctx.createLinearGradient(dx - 12, dy - 18, dx + 12, dy - 6);
-        sg.addColorStop(0, '#0ea5e9');
-        sg.addColorStop(1, '#38bdf8');
+        sg.addColorStop(0, isConsoleWork ? '#0d9488' : '#0ea5e9');
+        sg.addColorStop(1, isConsoleWork ? '#2dd4bf' : '#38bdf8');
         ctx.fillStyle = sg;
         ctx.fillRect(dx - 12, dy - 18, 24, 12);
         const shift = Math.floor(now / 260 + i) % 3;
